@@ -3,7 +3,7 @@
 The Python client for the [Infinovae](https://www.infinovae.com) REST API.
 
 - **Every public operation, typed**: `client.invoice.list()`, `client.invoice.validate(id, body)`,
-  `client.thirdparty.customers.create(body)`: 4,276 operations in 126 modules, named after the
+  `client.thirdparty.customers.create(body)`: more than 4,000 operations in over 120 modules, named after the
   API's `operationId`s, with their bodies, queries and answers as `TypedDict`s and their
   enumerations as `Literal`s, from Infinovae's public OpenAPI contract, for mypy, pyright and your
   IDE.
