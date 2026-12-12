@@ -3,9 +3,9 @@
 The version of this library is the version of Infinovae whose public
 contract it was generated from.
 
-## 0.49.0
+## 0.50.0 — 2026-12-12
 
-First release, generated from Infinovae 0.49.0's public contract.
+First release, generated from Infinovae 0.50.0's public contract.
 
 - Every public operation (more than 4,000 in over 120 modules) as a method named after its
   `operationId` in snake_case: `client.invoice.validate(id, body)`, with
