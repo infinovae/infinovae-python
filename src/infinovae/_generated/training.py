@@ -3834,9 +3834,9 @@ class TrainingImportApi(SyncNamespace):
 class TrainingPathEnrolmentsAttestationApi(SyncNamespace):
     """``client.training.path_enrolments.attestation``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, query: TrainingPathEnrolmentsAttestationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: TrainingPathEnrolmentsAttestationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/path-enrolments/{id}/attestation`` · ``training:read``"""
-        self._c._call("training.pathEnrolments.attestation.get", "GET", "/training/path-enrolments/{id}/attestation", {"id": id}, query, None, options, 16)
+        return self._c._call("training.pathEnrolments.attestation.get", "GET", "/training/path-enrolments/{id}/attestation", {"id": id}, query, None, options, 16)
 
 
 class TrainingPathEnrolmentsApi(SyncNamespace):
@@ -4009,17 +4009,17 @@ class TrainingRegistrationsAttachmentsApi(SyncNamespace):
 class TrainingRegistrationsCepAttendanceApi(SyncNamespace):
     """``client.training.registrations.cep.attendance``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, period: PathParam, query: TrainingRegistrationsCepAttendanceGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, period: PathParam, query: TrainingRegistrationsCepAttendanceGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/cep/attendance/{period}`` · ``training:read``"""
-        self._c._call("training.registrations.cep.attendance.get", "GET", "/training/registrations/{id}/cep/attendance/{period}", {"id": id, "period": period}, query, None, options, 16)
+        return self._c._call("training.registrations.cep.attendance.get", "GET", "/training/registrations/{id}/cep/attendance/{period}", {"id": id, "period": period}, query, None, options, 16)
 
 
 class TrainingRegistrationsCepRegistrationApi(SyncNamespace):
     """``client.training.registrations.cep.registration``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, query: TrainingRegistrationsCepRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: TrainingRegistrationsCepRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/cep/registration`` · ``training:read``"""
-        self._c._call("training.registrations.cep.registration.get", "GET", "/training/registrations/{id}/cep/registration", {"id": id}, query, None, options, 16)
+        return self._c._call("training.registrations.cep.registration.get", "GET", "/training/registrations/{id}/cep/registration", {"id": id}, query, None, options, 16)
 
 
 class TrainingRegistrationsCepApi(SyncNamespace):
@@ -4043,9 +4043,9 @@ class TrainingRegistrationsCepApi(SyncNamespace):
 class TrainingRegistrationsDocumentsApi(SyncNamespace):
     """``client.training.registrations.documents``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, kind: PathParam, query: TrainingRegistrationsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, kind: PathParam, query: TrainingRegistrationsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/documents/{kind}`` · ``training:read``"""
-        self._c._call("training.registrations.documents.get", "GET", "/training/registrations/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
+        return self._c._call("training.registrations.documents.get", "GET", "/training/registrations/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
 
 
 class TrainingRegistrationsExportDataFieldsApi(SyncNamespace):
@@ -4104,17 +4104,17 @@ class TrainingRegistrationsRecordTagValuesApi(SyncNamespace):
 class TrainingRegistrationsVovCompletionApi(SyncNamespace):
     """``client.training.registrations.vov.completion``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, query: TrainingRegistrationsVovCompletionGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: TrainingRegistrationsVovCompletionGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/vov/completion`` · ``training:write``"""
-        self._c._call("training.registrations.vov.completion.get", "GET", "/training/registrations/{id}/vov/completion", {"id": id}, query, None, options, 16)
+        return self._c._call("training.registrations.vov.completion.get", "GET", "/training/registrations/{id}/vov/completion", {"id": id}, query, None, options, 16)
 
 
 class TrainingRegistrationsVovRegistrationApi(SyncNamespace):
     """``client.training.registrations.vov.registration``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, query: TrainingRegistrationsVovRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: TrainingRegistrationsVovRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/vov/registration`` · ``training:read``"""
-        self._c._call("training.registrations.vov.registration.get", "GET", "/training/registrations/{id}/vov/registration", {"id": id}, query, None, options, 16)
+        return self._c._call("training.registrations.vov.registration.get", "GET", "/training/registrations/{id}/vov/registration", {"id": id}, query, None, options, 16)
 
 
 class TrainingRegistrationsVovApi(SyncNamespace):
@@ -4324,9 +4324,9 @@ class TrainingSessionsCostsApi(SyncNamespace):
 class TrainingSessionsDocumentsApi(SyncNamespace):
     """``client.training.sessions.documents``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, kind: PathParam, query: TrainingSessionsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, kind: PathParam, query: TrainingSessionsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/documents/{kind}`` · ``training:read``"""
-        self._c._call("training.sessions.documents.get", "GET", "/training/sessions/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
+        return self._c._call("training.sessions.documents.get", "GET", "/training/sessions/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
 
 
 class TrainingSessionsDuplicateApi(SyncNamespace):
@@ -4340,9 +4340,9 @@ class TrainingSessionsDuplicateApi(SyncNamespace):
 class TrainingSessionsEvaluationFormApi(SyncNamespace):
     """``client.training.sessions.evaluation_form``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, phase: PathParam, query: TrainingSessionsEvaluationFormGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, phase: PathParam, query: TrainingSessionsEvaluationFormGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/evaluation-form/{phase}`` · ``training:read``"""
-        self._c._call("training.sessions.evaluationForm.get", "GET", "/training/sessions/{id}/evaluation-form/{phase}", {"id": id, "phase": phase}, query, None, options, 16)
+        return self._c._call("training.sessions.evaluationForm.get", "GET", "/training/sessions/{id}/evaluation-form/{phase}", {"id": id, "phase": phase}, query, None, options, 16)
 
 
 class TrainingSessionsEvaluationsApi(SyncNamespace):
@@ -4401,9 +4401,9 @@ class TrainingSessionsInvoicingApi(SyncNamespace):
 class TrainingSessionsLettersApi(SyncNamespace):
     """``client.training.sessions.letters``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, purpose: PathParam, query: TrainingSessionsLettersGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, purpose: PathParam, query: TrainingSessionsLettersGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/letters/{purpose}`` · ``training:read``"""
-        self._c._call("training.sessions.letters.get", "GET", "/training/sessions/{id}/letters/{purpose}", {"id": id, "purpose": purpose}, query, None, options, 16)
+        return self._c._call("training.sessions.letters.get", "GET", "/training/sessions/{id}/letters/{purpose}", {"id": id, "purpose": purpose}, query, None, options, 16)
 
     def list(self, id: PathParam, **options: Unpack[RequestOptions]) -> TrainingSessionsLettersListResult:
         """``GET /training/sessions/{id}/letters`` · ``training:read``"""
@@ -4526,17 +4526,17 @@ class TrainingSessionsTrainersConvocationApi(SyncNamespace):
         """``POST /training/sessions/{id}/trainers/{trainer}/convocation`` · ``training:write``"""
         return self._c._call("training.sessions.trainers.convocation.create", "POST", "/training/sessions/{id}/trainers/{trainer}/convocation", {"id": id, "trainer": trainer}, query, None, options, 16)
 
-    def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersConvocationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersConvocationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/trainers/{trainer}/convocation`` · ``training:read``"""
-        self._c._call("training.sessions.trainers.convocation.get", "GET", "/training/sessions/{id}/trainers/{trainer}/convocation", {"id": id, "trainer": trainer}, query, None, options, 16)
+        return self._c._call("training.sessions.trainers.convocation.get", "GET", "/training/sessions/{id}/trainers/{trainer}/convocation", {"id": id, "trainer": trainer}, query, None, options, 16)
 
 
 class TrainingSessionsTrainersMissionApi(SyncNamespace):
     """``client.training.sessions.trainers.mission``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersMissionGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersMissionGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/trainers/{trainer}/mission`` · ``training:read``"""
-        self._c._call("training.sessions.trainers.mission.get", "GET", "/training/sessions/{id}/trainers/{trainer}/mission", {"id": id, "trainer": trainer}, query, None, options, 16)
+        return self._c._call("training.sessions.trainers.mission.get", "GET", "/training/sessions/{id}/trainers/{trainer}/mission", {"id": id, "trainer": trainer}, query, None, options, 16)
 
 
 class TrainingSessionsTrainersStatusApi(SyncNamespace):
@@ -4550,9 +4550,9 @@ class TrainingSessionsTrainersStatusApi(SyncNamespace):
 class TrainingSessionsTrainersSubcontractApi(SyncNamespace):
     """``client.training.sessions.trainers.subcontract``: operations of the ``training`` module."""
 
-    def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersSubcontractGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersSubcontractGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/trainers/{trainer}/subcontract`` · ``training:read``"""
-        self._c._call("training.sessions.trainers.subcontract.get", "GET", "/training/sessions/{id}/trainers/{trainer}/subcontract", {"id": id, "trainer": trainer}, query, None, options, 16)
+        return self._c._call("training.sessions.trainers.subcontract.get", "GET", "/training/sessions/{id}/trainers/{trainer}/subcontract", {"id": id, "trainer": trainer}, query, None, options, 16)
 
 
 class TrainingSessionsTrainersApi(SyncNamespace):
@@ -4810,9 +4810,9 @@ class TrainingSitesApi(SyncNamespace):
 class TrainingSlotsAttendanceDrawingApi(SyncNamespace):
     """``client.training.slots.attendance.drawing``: operations of the ``training`` module."""
 
-    def get(self, slot: PathParam, registration: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, slot: PathParam, registration: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/slots/{slot}/attendance/{registration}/drawing`` · ``training:read``"""
-        self._c._call("training.slots.attendance.drawing.get", "GET", "/training/slots/{slot}/attendance/{registration}/drawing", {"slot": slot, "registration": registration}, None, None, options, 0)
+        return self._c._call("training.slots.attendance.drawing.get", "GET", "/training/slots/{slot}/attendance/{registration}/drawing", {"slot": slot, "registration": registration}, None, None, options, 0)
 
 
 class TrainingSlotsAttendanceApi(SyncNamespace):
@@ -5520,9 +5520,9 @@ class AsyncTrainingImportApi(AsyncNamespace):
 class AsyncTrainingPathEnrolmentsAttestationApi(AsyncNamespace):
     """``client.training.path_enrolments.attestation``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, query: TrainingPathEnrolmentsAttestationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: TrainingPathEnrolmentsAttestationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/path-enrolments/{id}/attestation`` · ``training:read``"""
-        await self._c._call("training.pathEnrolments.attestation.get", "GET", "/training/path-enrolments/{id}/attestation", {"id": id}, query, None, options, 16)
+        return await self._c._call("training.pathEnrolments.attestation.get", "GET", "/training/path-enrolments/{id}/attestation", {"id": id}, query, None, options, 16)
 
 
 class AsyncTrainingPathEnrolmentsApi(AsyncNamespace):
@@ -5695,17 +5695,17 @@ class AsyncTrainingRegistrationsAttachmentsApi(AsyncNamespace):
 class AsyncTrainingRegistrationsCepAttendanceApi(AsyncNamespace):
     """``client.training.registrations.cep.attendance``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, period: PathParam, query: TrainingRegistrationsCepAttendanceGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, period: PathParam, query: TrainingRegistrationsCepAttendanceGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/cep/attendance/{period}`` · ``training:read``"""
-        await self._c._call("training.registrations.cep.attendance.get", "GET", "/training/registrations/{id}/cep/attendance/{period}", {"id": id, "period": period}, query, None, options, 16)
+        return await self._c._call("training.registrations.cep.attendance.get", "GET", "/training/registrations/{id}/cep/attendance/{period}", {"id": id, "period": period}, query, None, options, 16)
 
 
 class AsyncTrainingRegistrationsCepRegistrationApi(AsyncNamespace):
     """``client.training.registrations.cep.registration``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, query: TrainingRegistrationsCepRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: TrainingRegistrationsCepRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/cep/registration`` · ``training:read``"""
-        await self._c._call("training.registrations.cep.registration.get", "GET", "/training/registrations/{id}/cep/registration", {"id": id}, query, None, options, 16)
+        return await self._c._call("training.registrations.cep.registration.get", "GET", "/training/registrations/{id}/cep/registration", {"id": id}, query, None, options, 16)
 
 
 class AsyncTrainingRegistrationsCepApi(AsyncNamespace):
@@ -5729,9 +5729,9 @@ class AsyncTrainingRegistrationsCepApi(AsyncNamespace):
 class AsyncTrainingRegistrationsDocumentsApi(AsyncNamespace):
     """``client.training.registrations.documents``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, kind: PathParam, query: TrainingRegistrationsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, kind: PathParam, query: TrainingRegistrationsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/documents/{kind}`` · ``training:read``"""
-        await self._c._call("training.registrations.documents.get", "GET", "/training/registrations/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
+        return await self._c._call("training.registrations.documents.get", "GET", "/training/registrations/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
 
 
 class AsyncTrainingRegistrationsExportDataFieldsApi(AsyncNamespace):
@@ -5790,17 +5790,17 @@ class AsyncTrainingRegistrationsRecordTagValuesApi(AsyncNamespace):
 class AsyncTrainingRegistrationsVovCompletionApi(AsyncNamespace):
     """``client.training.registrations.vov.completion``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, query: TrainingRegistrationsVovCompletionGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: TrainingRegistrationsVovCompletionGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/vov/completion`` · ``training:write``"""
-        await self._c._call("training.registrations.vov.completion.get", "GET", "/training/registrations/{id}/vov/completion", {"id": id}, query, None, options, 16)
+        return await self._c._call("training.registrations.vov.completion.get", "GET", "/training/registrations/{id}/vov/completion", {"id": id}, query, None, options, 16)
 
 
 class AsyncTrainingRegistrationsVovRegistrationApi(AsyncNamespace):
     """``client.training.registrations.vov.registration``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, query: TrainingRegistrationsVovRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: TrainingRegistrationsVovRegistrationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/registrations/{id}/vov/registration`` · ``training:read``"""
-        await self._c._call("training.registrations.vov.registration.get", "GET", "/training/registrations/{id}/vov/registration", {"id": id}, query, None, options, 16)
+        return await self._c._call("training.registrations.vov.registration.get", "GET", "/training/registrations/{id}/vov/registration", {"id": id}, query, None, options, 16)
 
 
 class AsyncTrainingRegistrationsVovApi(AsyncNamespace):
@@ -6010,9 +6010,9 @@ class AsyncTrainingSessionsCostsApi(AsyncNamespace):
 class AsyncTrainingSessionsDocumentsApi(AsyncNamespace):
     """``client.training.sessions.documents``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, kind: PathParam, query: TrainingSessionsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, kind: PathParam, query: TrainingSessionsDocumentsGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/documents/{kind}`` · ``training:read``"""
-        await self._c._call("training.sessions.documents.get", "GET", "/training/sessions/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
+        return await self._c._call("training.sessions.documents.get", "GET", "/training/sessions/{id}/documents/{kind}", {"id": id, "kind": kind}, query, None, options, 16)
 
 
 class AsyncTrainingSessionsDuplicateApi(AsyncNamespace):
@@ -6026,9 +6026,9 @@ class AsyncTrainingSessionsDuplicateApi(AsyncNamespace):
 class AsyncTrainingSessionsEvaluationFormApi(AsyncNamespace):
     """``client.training.sessions.evaluation_form``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, phase: PathParam, query: TrainingSessionsEvaluationFormGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, phase: PathParam, query: TrainingSessionsEvaluationFormGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/evaluation-form/{phase}`` · ``training:read``"""
-        await self._c._call("training.sessions.evaluationForm.get", "GET", "/training/sessions/{id}/evaluation-form/{phase}", {"id": id, "phase": phase}, query, None, options, 16)
+        return await self._c._call("training.sessions.evaluationForm.get", "GET", "/training/sessions/{id}/evaluation-form/{phase}", {"id": id, "phase": phase}, query, None, options, 16)
 
 
 class AsyncTrainingSessionsEvaluationsApi(AsyncNamespace):
@@ -6087,9 +6087,9 @@ class AsyncTrainingSessionsInvoicingApi(AsyncNamespace):
 class AsyncTrainingSessionsLettersApi(AsyncNamespace):
     """``client.training.sessions.letters``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, purpose: PathParam, query: TrainingSessionsLettersGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, purpose: PathParam, query: TrainingSessionsLettersGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/letters/{purpose}`` · ``training:read``"""
-        await self._c._call("training.sessions.letters.get", "GET", "/training/sessions/{id}/letters/{purpose}", {"id": id, "purpose": purpose}, query, None, options, 16)
+        return await self._c._call("training.sessions.letters.get", "GET", "/training/sessions/{id}/letters/{purpose}", {"id": id, "purpose": purpose}, query, None, options, 16)
 
     async def list(self, id: PathParam, **options: Unpack[RequestOptions]) -> TrainingSessionsLettersListResult:
         """``GET /training/sessions/{id}/letters`` · ``training:read``"""
@@ -6212,17 +6212,17 @@ class AsyncTrainingSessionsTrainersConvocationApi(AsyncNamespace):
         """``POST /training/sessions/{id}/trainers/{trainer}/convocation`` · ``training:write``"""
         return await self._c._call("training.sessions.trainers.convocation.create", "POST", "/training/sessions/{id}/trainers/{trainer}/convocation", {"id": id, "trainer": trainer}, query, None, options, 16)
 
-    async def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersConvocationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersConvocationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/trainers/{trainer}/convocation`` · ``training:read``"""
-        await self._c._call("training.sessions.trainers.convocation.get", "GET", "/training/sessions/{id}/trainers/{trainer}/convocation", {"id": id, "trainer": trainer}, query, None, options, 16)
+        return await self._c._call("training.sessions.trainers.convocation.get", "GET", "/training/sessions/{id}/trainers/{trainer}/convocation", {"id": id, "trainer": trainer}, query, None, options, 16)
 
 
 class AsyncTrainingSessionsTrainersMissionApi(AsyncNamespace):
     """``client.training.sessions.trainers.mission``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersMissionGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersMissionGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/trainers/{trainer}/mission`` · ``training:read``"""
-        await self._c._call("training.sessions.trainers.mission.get", "GET", "/training/sessions/{id}/trainers/{trainer}/mission", {"id": id, "trainer": trainer}, query, None, options, 16)
+        return await self._c._call("training.sessions.trainers.mission.get", "GET", "/training/sessions/{id}/trainers/{trainer}/mission", {"id": id, "trainer": trainer}, query, None, options, 16)
 
 
 class AsyncTrainingSessionsTrainersStatusApi(AsyncNamespace):
@@ -6236,9 +6236,9 @@ class AsyncTrainingSessionsTrainersStatusApi(AsyncNamespace):
 class AsyncTrainingSessionsTrainersSubcontractApi(AsyncNamespace):
     """``client.training.sessions.trainers.subcontract``: operations of the ``training`` module."""
 
-    async def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersSubcontractGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, trainer: PathParam, query: TrainingSessionsTrainersSubcontractGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/sessions/{id}/trainers/{trainer}/subcontract`` · ``training:read``"""
-        await self._c._call("training.sessions.trainers.subcontract.get", "GET", "/training/sessions/{id}/trainers/{trainer}/subcontract", {"id": id, "trainer": trainer}, query, None, options, 16)
+        return await self._c._call("training.sessions.trainers.subcontract.get", "GET", "/training/sessions/{id}/trainers/{trainer}/subcontract", {"id": id, "trainer": trainer}, query, None, options, 16)
 
 
 class AsyncTrainingSessionsTrainersApi(AsyncNamespace):
@@ -6496,9 +6496,9 @@ class AsyncTrainingSitesApi(AsyncNamespace):
 class AsyncTrainingSlotsAttendanceDrawingApi(AsyncNamespace):
     """``client.training.slots.attendance.drawing``: operations of the ``training`` module."""
 
-    async def get(self, slot: PathParam, registration: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, slot: PathParam, registration: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /training/slots/{slot}/attendance/{registration}/drawing`` · ``training:read``"""
-        await self._c._call("training.slots.attendance.drawing.get", "GET", "/training/slots/{slot}/attendance/{registration}/drawing", {"slot": slot, "registration": registration}, None, None, options, 0)
+        return await self._c._call("training.slots.attendance.drawing.get", "GET", "/training/slots/{slot}/attendance/{registration}/drawing", {"slot": slot, "registration": registration}, None, None, options, 0)
 
 
 class AsyncTrainingSlotsAttendanceApi(AsyncNamespace):

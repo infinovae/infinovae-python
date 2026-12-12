@@ -3596,9 +3596,9 @@ class ComplianceBindersChoicesApi(SyncNamespace):
 class ComplianceBindersDownloadApi(SyncNamespace):
     """``client.compliance.binders.download``: operations of the ``compliance`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /compliance-binders/{id}/download`` · ``compliance:export``"""
-        self._c._call("compliance.binders.download.get", "GET", "/compliance-binders/{id}/download", {"id": id}, None, None, options, 0)
+        return self._c._call("compliance.binders.download.get", "GET", "/compliance-binders/{id}/download", {"id": id}, None, None, options, 0)
 
 
 class ComplianceBindersApi(SyncNamespace):
@@ -3955,9 +3955,9 @@ class ComplianceContinuityTestsApi(SyncNamespace):
 class ComplianceEnsCategoriesDeclarationApi(SyncNamespace):
     """``client.compliance.ens_categories.declaration``: operations of the ``compliance`` module."""
 
-    def get(self, id: PathParam, query: ComplianceEnsCategoriesDeclarationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: ComplianceEnsCategoriesDeclarationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /compliance-ens-categories/{id}/declaration`` · ``compliance:read``"""
-        self._c._call("compliance.ensCategories.declaration.get", "GET", "/compliance-ens-categories/{id}/declaration", {"id": id}, query, None, options, 16)
+        return self._c._call("compliance.ensCategories.declaration.get", "GET", "/compliance-ens-categories/{id}/declaration", {"id": id}, query, None, options, 16)
 
 
 class ComplianceEnsCategoriesOverviewApi(SyncNamespace):
@@ -5180,9 +5180,9 @@ class AsyncComplianceBindersChoicesApi(AsyncNamespace):
 class AsyncComplianceBindersDownloadApi(AsyncNamespace):
     """``client.compliance.binders.download``: operations of the ``compliance`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /compliance-binders/{id}/download`` · ``compliance:export``"""
-        await self._c._call("compliance.binders.download.get", "GET", "/compliance-binders/{id}/download", {"id": id}, None, None, options, 0)
+        return await self._c._call("compliance.binders.download.get", "GET", "/compliance-binders/{id}/download", {"id": id}, None, None, options, 0)
 
 
 class AsyncComplianceBindersApi(AsyncNamespace):
@@ -5539,9 +5539,9 @@ class AsyncComplianceContinuityTestsApi(AsyncNamespace):
 class AsyncComplianceEnsCategoriesDeclarationApi(AsyncNamespace):
     """``client.compliance.ens_categories.declaration``: operations of the ``compliance`` module."""
 
-    async def get(self, id: PathParam, query: ComplianceEnsCategoriesDeclarationGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: ComplianceEnsCategoriesDeclarationGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /compliance-ens-categories/{id}/declaration`` · ``compliance:read``"""
-        await self._c._call("compliance.ensCategories.declaration.get", "GET", "/compliance-ens-categories/{id}/declaration", {"id": id}, query, None, options, 16)
+        return await self._c._call("compliance.ensCategories.declaration.get", "GET", "/compliance-ens-categories/{id}/declaration", {"id": id}, query, None, options, 16)
 
 
 class AsyncComplianceEnsCategoriesOverviewApi(AsyncNamespace):

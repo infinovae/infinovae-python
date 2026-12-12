@@ -41,7 +41,7 @@ class LoanCreateBodyDeferral(TypedDict):
 
 class LoanCreateBodyInsurance(TypedDict):
     mode: Literal["none", "fixed", "initial", "remaining"]
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     rate: NotRequired[int]
 
 
@@ -53,7 +53,7 @@ class LoanCreateBodyAccounts(TypedDict, total=False):
 
 class LoanCreateBody(TypedDict):
     entity: NotRequired[str]
-    capital: int
+    capital: int  # money, in minor units at scale 2
     rate: int
     profile: Literal["annuity", "linear", "bullet"]
     frequency: Literal[1, 3, 6, 12]
@@ -90,10 +90,10 @@ class LoanDeferResult(TypedDict):
 class LoanEarlyRepaymentBody(TypedDict):
     version: int
     date: str
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     mode: NotRequired[Literal["shorterTerm", "smallerInstallment"]]
-    interest: NotRequired[int]
-    penalty: NotRequired[int]
+    interest: NotRequired[int]  # money, in minor units at scale 2
+    penalty: NotRequired[int]  # money, in minor units at scale 2
     note: NotRequired[str]
 
 
@@ -117,8 +117,8 @@ class LoanGetResult(TypedDict):
 class LoanInstallmentsPayBody(TypedDict):
     version: int
     date: NotRequired[str]
-    interest: NotRequired[int]
-    insurance: NotRequired[int]
+    interest: NotRequired[int]  # money, in minor units at scale 2
+    insurance: NotRequired[int]  # money, in minor units at scale 2
 
 
 class LoanInstallmentsPayResult(TypedDict):
@@ -151,7 +151,7 @@ class LoanListResultDataItemDeferral(TypedDict):
 
 class LoanListResultDataItemInsurance(TypedDict):
     mode: Literal["none", "fixed", "initial", "remaining"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     rate: int
 
 
@@ -163,14 +163,14 @@ class LoanListResultDataItemAccounts(TypedDict):
 
 class LoanListResultDataItemNext(TypedDict):
     dueDate: str
-    total: int
+    total: int  # money, in minor units at scale 2
 
 
 class LoanListResultDataItemTotals(TypedDict):
-    capital: int
-    interest: int
-    insurance: int
-    total: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    insurance: int  # money, in minor units at scale 2
+    total: int  # money, in minor units at scale 2
 
 
 class LoanListResultDataItem(TypedDict):
@@ -183,7 +183,7 @@ class LoanListResultDataItem(TypedDict):
     lenderRef: str
     bankAccount: str
     status: Literal["draft", "active", "repaid"]
-    capital: int
+    capital: int  # money, in minor units at scale 2
     rate: int
     profile: Literal["annuity", "linear", "bullet"]
     frequency: Literal[1, 3, 6, 12]
@@ -194,9 +194,9 @@ class LoanListResultDataItem(TypedDict):
     insurance: LoanListResultDataItemInsurance
     paymentMode: Literal["auto", "manual"]
     accounts: LoanListResultDataItemAccounts
-    outstanding: int
+    outstanding: int  # money, in minor units at scale 2
     currentRate: int
-    earlyCosts: int
+    earlyCosts: int  # money, in minor units at scale 2
     next: LoanListResultDataItemNext | None
     totals: LoanListResultDataItemTotals
     note: str
@@ -227,7 +227,7 @@ class LoanListItemDeferral(TypedDict):
 
 class LoanListItemInsurance(TypedDict):
     mode: Literal["none", "fixed", "initial", "remaining"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     rate: int
 
 
@@ -239,14 +239,14 @@ class LoanListItemAccounts(TypedDict):
 
 class LoanListItemNext(TypedDict):
     dueDate: str
-    total: int
+    total: int  # money, in minor units at scale 2
 
 
 class LoanListItemTotals(TypedDict):
-    capital: int
-    interest: int
-    insurance: int
-    total: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    insurance: int  # money, in minor units at scale 2
+    total: int  # money, in minor units at scale 2
 
 
 class LoanListItem(TypedDict):
@@ -259,7 +259,7 @@ class LoanListItem(TypedDict):
     lenderRef: str
     bankAccount: str
     status: Literal["draft", "active", "repaid"]
-    capital: int
+    capital: int  # money, in minor units at scale 2
     rate: int
     profile: Literal["annuity", "linear", "bullet"]
     frequency: Literal[1, 3, 6, 12]
@@ -270,9 +270,9 @@ class LoanListItem(TypedDict):
     insurance: LoanListItemInsurance
     paymentMode: Literal["auto", "manual"]
     accounts: LoanListItemAccounts
-    outstanding: int
+    outstanding: int  # money, in minor units at scale 2
     currentRate: int
-    earlyCosts: int
+    earlyCosts: int  # money, in minor units at scale 2
     next: LoanListItemNext | None
     totals: LoanListItemTotals
     note: str
@@ -289,8 +289,8 @@ class LoanOverviewGetQuery(TypedDict, total=False):
 
 
 class LoanOverviewGetResultDataPaidThisYear(TypedDict):
-    capital: int
-    interest: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
 
 
 class LoanOverviewGetResultDataUpcomingItem(TypedDict):
@@ -299,13 +299,13 @@ class LoanOverviewGetResultDataUpcomingItem(TypedDict):
     label: str
     number: int
     dueDate: str
-    total: int
+    total: int  # money, in minor units at scale 2
     auto: bool
 
 
 class LoanOverviewGetResultData(TypedDict):
     count: int
-    outstanding: int
+    outstanding: int  # money, in minor units at scale 2
     paidThisYear: LoanOverviewGetResultDataPaidThisYear
     upcoming: list[LoanOverviewGetResultDataUpcomingItem]
     more: int
@@ -335,12 +335,12 @@ class LoanPreviewBodyDeferral(TypedDict):
 
 class LoanPreviewBodyInsurance(TypedDict):
     mode: Literal["none", "fixed", "initial", "remaining"]
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     rate: NotRequired[int]
 
 
 class LoanPreviewBody(TypedDict):
-    capital: int
+    capital: int  # money, in minor units at scale 2
     rate: int
     profile: Literal["annuity", "linear", "bullet"]
     frequency: Literal[1, 3, 6, 12]
@@ -353,19 +353,19 @@ class LoanPreviewBody(TypedDict):
 class LoanPreviewResultDataInstallmentsItem(TypedDict):
     number: int
     dueDate: str
-    capital: int
-    interest: int
-    insurance: int
-    total: int
-    remaining: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    insurance: int  # money, in minor units at scale 2
+    total: int  # money, in minor units at scale 2
+    remaining: int  # money, in minor units at scale 2
     deferred: Literal["partial", "total"] | None
 
 
 class LoanPreviewResultDataTotals(TypedDict):
-    capital: int
-    interest: int
-    insurance: int
-    total: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    insurance: int  # money, in minor units at scale 2
+    total: int  # money, in minor units at scale 2
 
 
 class LoanPreviewResultData(TypedDict):
@@ -413,7 +413,7 @@ class LoanUpdateBodyDeferral(TypedDict):
 
 class LoanUpdateBodyInsurance(TypedDict):
     mode: Literal["none", "fixed", "initial", "remaining"]
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     rate: NotRequired[int]
 
 
@@ -425,7 +425,7 @@ class LoanUpdateBodyAccounts(TypedDict, total=False):
 
 class LoanUpdateBody(TypedDict):
     version: int
-    capital: NotRequired[int]
+    capital: NotRequired[int]  # money, in minor units at scale 2
     rate: NotRequired[int]
     profile: NotRequired[Literal["annuity", "linear", "bullet"]]
     frequency: NotRequired[Literal[1, 3, 6, 12]]
@@ -477,7 +477,10 @@ class LoanInstallmentsApi(SyncNamespace):
     """``client.loan.installments``: operations of the ``loan`` module."""
 
     def pay(self, id: PathParam, number: PathParam, body: LoanInstallmentsPayBody, **options: Unpack[RequestOptions]) -> LoanInstallmentsPayResult:
-        """``POST /loans/{id}/installments/{number}/pay`` · ``loan:pay``"""
+        """``POST /loans/{id}/installments/{number}/pay`` · ``loan:pay``
+
+        In minor units (``Money``): ``interest`` (amount, scale 2), ``insurance`` (amount, scale 2).
+        """
         return self._c._call("loan.installments.pay", "POST", "/loans/{id}/installments/{number}/pay", {"id": id, "number": number}, None, body, options, 1)
 
     def unpay(self, id: PathParam, number: PathParam, body: LoanInstallmentsUnpayBody, **options: Unpack[RequestOptions]) -> LoanInstallmentsUnpayResult:
@@ -517,7 +520,10 @@ class LoanApi(SyncNamespace):
         return self._c._call("loan.activate", "POST", "/loans/{id}/activate", {"id": id}, None, body, options, 1)
 
     def create(self, body: LoanCreateBody, **options: Unpack[RequestOptions]) -> LoanCreateResult:
-        """``POST /loans`` · ``loan:write``"""
+        """``POST /loans`` · ``loan:write``
+
+        In minor units (``Money``): ``capital`` (amount, scale 2), ``insurance.amount`` (amount, scale 2).
+        """
         return self._c._call("loan.create", "POST", "/loans", {}, None, body, options, 1)
 
     def defer(self, id: PathParam, body: LoanDeferBody, **options: Unpack[RequestOptions]) -> LoanDeferResult:
@@ -529,7 +535,10 @@ class LoanApi(SyncNamespace):
         self._c._call("loan.delete", "DELETE", "/loans/{id}", {"id": id}, None, None, options, 0)
 
     def early_repayment(self, id: PathParam, body: LoanEarlyRepaymentBody, **options: Unpack[RequestOptions]) -> LoanEarlyRepaymentResult:
-        """``POST /loans/{id}/early-repayment`` · ``loan:pay``"""
+        """``POST /loans/{id}/early-repayment`` · ``loan:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``interest`` (amount, scale 2), ``penalty`` (amount, scale 2).
+        """
         return self._c._call("loan.earlyRepayment", "POST", "/loans/{id}/early-repayment", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -572,7 +581,10 @@ class LoanApi(SyncNamespace):
         return LoanPdfApi(self._c)
 
     def preview(self, body: LoanPreviewBody, **options: Unpack[RequestOptions]) -> LoanPreviewResult:
-        """``POST /loans/preview`` · ``loan:read``"""
+        """``POST /loans/preview`` · ``loan:read``
+
+        In minor units (``Money``): ``capital`` (amount, scale 2), ``insurance.amount`` (amount, scale 2).
+        """
         return self._c._call("loan.preview", "POST", "/loans/preview", {}, None, body, options, 1)
 
     def rate(self, id: PathParam, body: LoanRateBody, **options: Unpack[RequestOptions]) -> LoanRateResult:
@@ -585,7 +597,10 @@ class LoanApi(SyncNamespace):
         return LoanRecordLabelsApi(self._c)
 
     def update(self, id: PathParam, body: LoanUpdateBody, **options: Unpack[RequestOptions]) -> LoanUpdateResult:
-        """``PATCH /loans/{id}`` · ``loan:write``"""
+        """``PATCH /loans/{id}`` · ``loan:write``
+
+        In minor units (``Money``): ``capital`` (amount, scale 2), ``insurance.amount`` (amount, scale 2).
+        """
         return self._c._call("loan.update", "PATCH", "/loans/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -618,7 +633,10 @@ class AsyncLoanInstallmentsApi(AsyncNamespace):
     """``client.loan.installments``: operations of the ``loan`` module."""
 
     async def pay(self, id: PathParam, number: PathParam, body: LoanInstallmentsPayBody, **options: Unpack[RequestOptions]) -> LoanInstallmentsPayResult:
-        """``POST /loans/{id}/installments/{number}/pay`` · ``loan:pay``"""
+        """``POST /loans/{id}/installments/{number}/pay`` · ``loan:pay``
+
+        In minor units (``Money``): ``interest`` (amount, scale 2), ``insurance`` (amount, scale 2).
+        """
         return await self._c._call("loan.installments.pay", "POST", "/loans/{id}/installments/{number}/pay", {"id": id, "number": number}, None, body, options, 1)
 
     async def unpay(self, id: PathParam, number: PathParam, body: LoanInstallmentsUnpayBody, **options: Unpack[RequestOptions]) -> LoanInstallmentsUnpayResult:
@@ -658,7 +676,10 @@ class AsyncLoanApi(AsyncNamespace):
         return await self._c._call("loan.activate", "POST", "/loans/{id}/activate", {"id": id}, None, body, options, 1)
 
     async def create(self, body: LoanCreateBody, **options: Unpack[RequestOptions]) -> LoanCreateResult:
-        """``POST /loans`` · ``loan:write``"""
+        """``POST /loans`` · ``loan:write``
+
+        In minor units (``Money``): ``capital`` (amount, scale 2), ``insurance.amount`` (amount, scale 2).
+        """
         return await self._c._call("loan.create", "POST", "/loans", {}, None, body, options, 1)
 
     async def defer(self, id: PathParam, body: LoanDeferBody, **options: Unpack[RequestOptions]) -> LoanDeferResult:
@@ -670,7 +691,10 @@ class AsyncLoanApi(AsyncNamespace):
         await self._c._call("loan.delete", "DELETE", "/loans/{id}", {"id": id}, None, None, options, 0)
 
     async def early_repayment(self, id: PathParam, body: LoanEarlyRepaymentBody, **options: Unpack[RequestOptions]) -> LoanEarlyRepaymentResult:
-        """``POST /loans/{id}/early-repayment`` · ``loan:pay``"""
+        """``POST /loans/{id}/early-repayment`` · ``loan:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``interest`` (amount, scale 2), ``penalty`` (amount, scale 2).
+        """
         return await self._c._call("loan.earlyRepayment", "POST", "/loans/{id}/early-repayment", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -713,7 +737,10 @@ class AsyncLoanApi(AsyncNamespace):
         return AsyncLoanPdfApi(self._c)
 
     async def preview(self, body: LoanPreviewBody, **options: Unpack[RequestOptions]) -> LoanPreviewResult:
-        """``POST /loans/preview`` · ``loan:read``"""
+        """``POST /loans/preview`` · ``loan:read``
+
+        In minor units (``Money``): ``capital`` (amount, scale 2), ``insurance.amount`` (amount, scale 2).
+        """
         return await self._c._call("loan.preview", "POST", "/loans/preview", {}, None, body, options, 1)
 
     async def rate(self, id: PathParam, body: LoanRateBody, **options: Unpack[RequestOptions]) -> LoanRateResult:
@@ -726,5 +753,8 @@ class AsyncLoanApi(AsyncNamespace):
         return AsyncLoanRecordLabelsApi(self._c)
 
     async def update(self, id: PathParam, body: LoanUpdateBody, **options: Unpack[RequestOptions]) -> LoanUpdateResult:
-        """``PATCH /loans/{id}`` · ``loan:write``"""
+        """``PATCH /loans/{id}`` · ``loan:write``
+
+        In minor units (``Money``): ``capital`` (amount, scale 2), ``insurance.amount`` (amount, scale 2).
+        """
         return await self._c._call("loan.update", "PATCH", "/loans/{id}", {"id": id}, None, body, options, 1)

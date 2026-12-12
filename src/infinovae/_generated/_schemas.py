@@ -535,7 +535,7 @@ class BankAccountAddress(TypedDict):
 class BankAccountSynced(TypedDict):
     provider: str
     at: str
-    balance: int | None
+    balance: int | None  # money, in minor units at scale 2
     day: str | None
 
 
@@ -551,7 +551,7 @@ class BankAccountBalanceCheckAgreedStatement(TypedDict):
 
 class BankAccountBalanceCheckAgreed(TypedDict):
     day: str
-    bank: int
+    bank: int  # money, in minor units at scale 2
     source: Literal["sync", "statement"]
     provider: str
     statement: BankAccountBalanceCheckAgreedStatement | None
@@ -573,19 +573,19 @@ class BankAccountBalanceCheckAlikeItemStatementsItem(TypedDict):
 
 class BankAccountBalanceCheckAlikeItem(TypedDict):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     statements: list[BankAccountBalanceCheckAlikeItemStatementsItem]
 
 
 class BankAccountBalanceCheck(TypedDict):
     day: str
-    bank: int
+    bank: int  # money, in minor units at scale 2
     source: Literal["sync", "statement"]
     provider: str
     statement: BankAccountBalanceCheckStatement | None
-    books: int
-    gap: int
+    books: int  # money, in minor units at scale 2
+    gap: int  # money, in minor units at scale 2
     lines: int
     firstLine: str | None
     lastLine: str | None
@@ -599,23 +599,23 @@ class BankAccountSummaryLastStatement(TypedDict):
     id: str
     reference: str
     to: str | None
-    closingBalance: int | None
+    closingBalance: int | None  # money, in minor units at scale 2
 
 
 BankAccountSummaryMonth = TypedDict(
     "BankAccountSummaryMonth",
     {
         "month": "str",
-        "in": "int",
-        "out": "int",
+        "in": "int",  # money, in minor units at scale 2
+        "out": "int",  # money, in minor units at scale 2
     },
 )
 
 
 class BankAccountSummary(TypedDict):
-    unreconciledAmount: int
+    unreconciledAmount: int  # money, in minor units at scale 2
     lateToReconcile: int
-    reconciledBalance: int
+    reconciledBalance: int  # money, in minor units at scale 2
     lastStatement: BankAccountSummaryLastStatement | None
     month: BankAccountSummaryMonth
 
@@ -640,9 +640,9 @@ class BankAccount(TypedDict):
     notes: str
     accountingAccount: str
     entity: str
-    openingBalance: int
+    openingBalance: int  # money, in minor units at scale 2
     openingDate: str | None
-    balance: int
+    balance: int  # money, in minor units at scale 2
     unreconciled: int
     csvMapping: dict[str, Any] | None
     synced: BankAccountSynced | None
@@ -677,7 +677,7 @@ class BankCard(TypedDict):
     debitDay: int | None
     accountingAccount: str
     notes: str
-    outstanding: int | None
+    outstanding: int | None  # money, in minor units at scale 2
     cycle: BankCardCycle | None
 
 
@@ -706,7 +706,7 @@ class BankEntry(TypedDict):
     method: str
     issuerBank: str
     categories: list[str]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     counterAccount: str
     label: str
@@ -721,7 +721,7 @@ class BankEntry(TypedDict):
     receipt: NotRequired[bool]
     cardSettlement: str | None
     takenOver: BankEntryTakenOver | None
-    balanceAfter: int | None
+    balanceAfter: int | None  # money, in minor units at scale 2
     lateToReconcile: bool
     lateToDeposit: bool
 
@@ -741,7 +741,7 @@ class BankStatementLinesItemEntrySource(TypedDict):
 class BankStatementLinesItemEntry(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -760,7 +760,7 @@ class BankStatementLinesItemEntriesItemSource(TypedDict):
 class BankStatementLinesItemEntriesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -774,7 +774,7 @@ class BankStatementLinesItemDeposit(TypedDict):
     id: str
     ref: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
 
 
@@ -782,7 +782,7 @@ class BankStatementLinesItemDepositCandidatesItem(TypedDict):
     id: str
     ref: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
 
 
@@ -795,7 +795,7 @@ class BankStatementLinesItemCandidatesItemSource(TypedDict):
 class BankStatementLinesItemCandidatesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -814,7 +814,7 @@ BankStatementLinesItemCardCyclesItem = TypedDict(
         "from": "str",
         "closes": "str",
         "debit": "str",
-        "total": "int",
+        "total": "int",  # money, in minor units at scale 2
         "count": "int",
         "receipts": "int",
         "exact": "bool",
@@ -827,7 +827,7 @@ class BankStatementLinesItemClaimsItem(TypedDict):
     id: str
     ref: str
     label: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     dueDate: str
     named: bool
 
@@ -837,7 +837,7 @@ class BankStatementLinesItemSuggestionsItemDocumentsItem(TypedDict):
     ref: str
     party: str
     partyLabel: str
-    remaining: int
+    remaining: int  # money, in minor units at scale 2
     date: str
     dueDate: str
 
@@ -847,7 +847,7 @@ class BankStatementLinesItemSuggestionsItem(TypedDict):
     kind: Literal["exact", "group", "party"]
     party: str
     partyLabel: str
-    total: int
+    total: int  # money, in minor units at scale 2
     what: NotRequired[str]
     whole: NotRequired[bool]
     beyond: NotRequired[bool]
@@ -858,7 +858,7 @@ class BankStatementLinesItem(TypedDict):
     id: str
     date: str
     valueDate: str | None
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -885,8 +885,8 @@ BankStatement = TypedDict(
         "filename": "str",
         "from": "str | None",
         "to": "str | None",
-        "openingBalance": "int | None",
-        "closingBalance": "int | None",
+        "openingBalance": "int | None",  # money, in minor units at scale 2
+        "closingBalance": "int | None",  # money, in minor units at scale 2
         "duplicates": "int",
         "matched": "int",
         "createdAt": "str",
@@ -2065,7 +2065,7 @@ class ContractLineSelfAssessedVat(TypedDict):
 class ContractLineRental(TypedDict):
     unit: Literal["hour", "day", "week", "month"]
     count: int
-    base: int
+    base: int  # money, in minor units at scale 5
     rate: int
     extends: NotRequired[str | None]
     repriced: NotRequired[bool]
@@ -2086,7 +2086,7 @@ class ContractLineDeposit(TypedDict):
 
 class ContractLineProgress(TypedDict):
     line: str
-    total: int
+    total: int  # money, in minor units at scale 2
     cumulative: int
     previous: int
 
@@ -2095,21 +2095,21 @@ class ContractLineRevision(TypedDict):
     month: str
     coefficient: int
     provisional: bool
-    base: int
+    base: int  # money, in minor units at scale 2
     of: str | None
     ofRef: str
 
 
 class ContractLineCost(TypedDict):
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: Literal["cost", "average", "supplier", "manual", "purchase", "components", "work"]
     at: str
 
 
 class ContractLineMargin(TypedDict):
-    net: int
-    cost: int
-    margin: int
+    net: int  # money, in minor units at scale 2
+    cost: int  # money, in minor units at scale 2
+    margin: int  # money, in minor units at scale 2
     marginRate: int | None
     markRate: int | None
 
@@ -2125,9 +2125,9 @@ ContractLineWork = TypedDict(
         "role": "Literal[\"work\", \"component\"]",
         "printMode": "Literal[\"all\", \"hidePrices\", \"hideQuantities\", \"workOnly\"]",
         "priceForced": "bool",
-        "reference": "int",
+        "reference": "int",  # quantity, in minor units at scale 3
         "indivisible": "bool",
-        "perUnit": "int",
+        "perUnit": "int",  # quantity, in minor units at scale 3
         "fixed": "bool",
         "optional": "bool",
         "included": "bool",
@@ -2143,7 +2143,7 @@ class ContractLineMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class ContractLineMeasure(TypedDict):
@@ -2162,8 +2162,8 @@ class ContractLineEco(TypedDict):
     code: str
     scheme: str
     product: str | None
-    perUnit: int
-    amount: int
+    perUnit: int  # quantity, in minor units at scale 3
+    amount: int  # money, in minor units at scale 5
     organisation: str
     upstream: NotRequired[bool]
 
@@ -2203,9 +2203,9 @@ class ContractLine(TypedDict):
     productKind: Literal["product", "service"]
     label: str
     description: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vat: ContractLineVat
     selfAssessedVat: ContractLineSelfAssessedVat | None
@@ -2213,7 +2213,7 @@ class ContractLine(TypedDict):
     periodStart: str | None
     periodEnd: str | None
     rental: ContractLineRental | None
-    net: int
+    net: int  # money, in minor units at scale 2
     source: ContractLineSource | None
     deposit: ContractLineDeposit | None
     progress: ContractLineProgress | None
@@ -2513,7 +2513,7 @@ class CustomerCredit(TypedDict):
     customer: str
     customerLabel: str
     currency: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     creditNote: CustomerCreditCreditNote | None
     payment: CustomerCreditPayment | None
     approval: Literal["pending", "approved", "refused"] | None
@@ -3573,8 +3573,8 @@ class ExpenseReportLinesItemMileage(TypedDict):
 
 class ExpenseReportLinesItemLimitsItem(TypedDict):
     period: str
-    amount: int
-    spent: int
+    amount: int  # money, in minor units at scale 2
+    spent: int  # money, in minor units at scale 2
 
 
 class ExpenseReportLinesItem(TypedDict):
@@ -3582,12 +3582,12 @@ class ExpenseReportLinesItem(TypedDict):
     date: str
     type: str
     description: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
-    originalAmount: int | None
+    originalAmount: int | None  # money, in minor units at scale 2
     rate: int | None
     vatRate: int
-    vat: int
+    vat: int  # money, in minor units at scale 2
     vatSector: Literal["", "taxed", "exempt"]
     project: str | None
     receipt: str | None
@@ -3596,10 +3596,10 @@ class ExpenseReportLinesItem(TypedDict):
     km: int | None
     vehicle: str | None
     odometer: int | None
-    litres: int | None
+    litres: int | None  # quantity, in minor units at scale 3
     mileage: ExpenseReportLinesItemMileage | None
-    quantity: int | None
-    unitPrice: int | None
+    quantity: int | None  # quantity, in minor units at scale 3
+    unitPrice: int | None  # money, in minor units at scale 5
     takenOverNumber: str
     limits: list[ExpenseReportLinesItemLimitsItem]
 
@@ -3612,7 +3612,7 @@ class ExpenseReportPaymentsItemWaiver(TypedDict):
 class ExpenseReportPaymentsItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     method: str
     bankAccount: str
     card: str
@@ -3634,11 +3634,11 @@ class ExpenseReport(TypedDict):
     label: str
     currency: str
     lines: list[ExpenseReportLinesItem]
-    total: int
-    totalVat: int
-    totalNet: int
-    due: int
-    cardTotal: int
+    total: int  # money, in minor units at scale 2
+    totalVat: int  # money, in minor units at scale 2
+    totalNet: int  # money, in minor units at scale 2
+    due: int  # money, in minor units at scale 2
+    cardTotal: int  # money, in minor units at scale 2
     periodStart: str | None
     periodEnd: str | None
     project: str | None
@@ -3654,7 +3654,7 @@ class ExpenseReport(TypedDict):
     refusedByLabel: str
     refusal: str
     canceledAt: str | None
-    paid: int
+    paid: int  # money, in minor units at scale 2
     paidAt: str | None
     isLate: bool
     payments: list[ExpenseReportPaymentsItem]
@@ -4277,12 +4277,12 @@ class Inventory(TypedDict):
 
 class InvoicePaidBeforeDetailItem(TypedDict):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     method: str
     reference: str
     payment: str
     account: str
-    total: int
+    total: int  # money, in minor units at scale 2
 
 
 class InvoiceCorrects(TypedDict):
@@ -4315,7 +4315,7 @@ class InvoiceSituation(TypedDict):
 
 class InvoiceRetention(TypedDict):
     rate: int
-    amount: int
+    amount: int  # money, in minor units at scale 2
     months: int | None
     releaseDate: str | None
 
@@ -4323,11 +4323,11 @@ class InvoiceRetention(TypedDict):
 class InvoiceDirectPaymentPartsItem(TypedDict):
     id: str
     label: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class InvoiceDirectPayment(TypedDict):
-    amount: int
+    amount: int  # money, in minor units at scale 2
     parts: list[InvoiceDirectPaymentPartsItem]
 
 
@@ -4335,10 +4335,10 @@ class InvoiceDeposit(TypedDict):
     mode: Literal["percent", "amount"]
     value: int
     includingTax: bool
-    deducted: int
-    credited: int
+    deducted: int  # money, in minor units at scale 2
+    credited: int  # money, in minor units at scale 2
     prepaid: bool
-    left: int
+    left: int  # money, in minor units at scale 2
 
 
 class InvoiceRemindersItem(TypedDict):
@@ -4349,14 +4349,14 @@ class InvoiceRemindersItem(TypedDict):
 class InvoiceAbandon(TypedDict):
     reason: Literal["badDebt", "discount", "difference", "other"]
     note: str
-    amount: int | None
+    amount: int | None  # money, in minor units at scale 2
     at: str
 
 
 class InvoiceAbandonAsked(TypedDict):
     reason: Literal["badDebt", "discount", "difference", "other"]
     note: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     approval: Literal["pending", "refused"]
     at: str
 
@@ -4446,7 +4446,7 @@ class Invoice(TypedDict):
     status: Literal["draft", "validated", "paid", "abandoned", "replaced"]
     isLate: bool
     takenOver: bool
-    paidBefore: int
+    paidBefore: int  # money, in minor units at scale 2
     paidBeforeDetail: list[InvoicePaidBeforeDetailItem]
     corrects: InvoiceCorrects | None
     selfBilled: InvoiceSelfBilled | None
@@ -4456,10 +4456,10 @@ class Invoice(TypedDict):
     retention: InvoiceRetention | None
     directPayment: InvoiceDirectPayment | None
     deposit: InvoiceDeposit | None
-    paid: int
-    credited: int
-    applied: int
-    remaining: int
+    paid: int  # money, in minor units at scale 2
+    credited: int  # money, in minor units at scale 2
+    applied: int  # money, in minor units at scale 2
+    remaining: int  # money, in minor units at scale 2
     reminders: list[InvoiceRemindersItem]
     abandon: InvoiceAbandon | None
     abandonAsked: InvoiceAbandonAsked | None
@@ -4863,9 +4863,9 @@ class LandedCostChargesItem(TypedDict):
     id: str
     label: str
     kind: Literal["freight", "customs", "insurance", "handling", "other"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
-    original: int
+    original: int  # money, in minor units at scale 2
     rate: int
     rateSet: bool
     method: Literal["value", "quantity", "weight", "volume", "equal"]
@@ -4879,12 +4879,12 @@ class LandedCostLinesItem(TypedDict):
     product: str
     productRef: str
     label: str
-    quantity: int
-    value: int
+    quantity: int  # quantity, in minor units at scale 3
+    value: int  # money, in minor units at scale 2
     weight: int
     volume: int
-    amount: int
-    unitCost: int
+    amount: int  # money, in minor units at scale 2
+    unitCost: int  # money, in minor units at scale 5
 
 
 class LandedCost(TypedDict):
@@ -4899,7 +4899,7 @@ class LandedCost(TypedDict):
     receptions: list[LandedCostReceptionsItem]
     charges: list[LandedCostChargesItem]
     lines: list[LandedCostLinesItem]
-    total: int
+    total: int  # money, in minor units at scale 2
     validatedAt: str | None
     canceledAt: str | None
     createdAt: str
@@ -5486,7 +5486,7 @@ class LoanCardDeferral(TypedDict):
 
 class LoanCardInsurance(TypedDict):
     mode: Literal["none", "fixed", "initial", "remaining"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     rate: int
 
 
@@ -5498,25 +5498,25 @@ class LoanCardAccounts(TypedDict):
 
 class LoanCardNext(TypedDict):
     dueDate: str
-    total: int
+    total: int  # money, in minor units at scale 2
 
 
 class LoanCardTotals(TypedDict):
-    capital: int
-    interest: int
-    insurance: int
-    total: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    insurance: int  # money, in minor units at scale 2
+    total: int  # money, in minor units at scale 2
 
 
 class LoanCardInstallmentsItem(TypedDict):
     id: str
     number: int
     dueDate: str
-    capital: int
-    interest: int
-    insurance: int
-    total: int
-    remaining: int
+    capital: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    insurance: int  # money, in minor units at scale 2
+    total: int  # money, in minor units at scale 2
+    remaining: int  # money, in minor units at scale 2
     deferred: Literal["partial", "total"] | None
     status: Literal["pending", "paid"]
     paidAt: str | None
@@ -5527,9 +5527,9 @@ class LoanCardEventsItem(TypedDict):
     id: str
     kind: Literal["earlyRepayment", "rateChange", "deferral"]
     date: str
-    amount: int
-    interest: int
-    penalty: int
+    amount: int  # money, in minor units at scale 2
+    interest: int  # money, in minor units at scale 2
+    penalty: int  # money, in minor units at scale 2
     mode: str | None
     rateBefore: int | None
     rateAfter: int | None
@@ -5551,7 +5551,7 @@ class LoanCard(TypedDict):
     lenderRef: str
     bankAccount: str
     status: Literal["draft", "active", "repaid"]
-    capital: int
+    capital: int  # money, in minor units at scale 2
     rate: int
     profile: Literal["annuity", "linear", "bullet"]
     frequency: Literal[1, 3, 6, 12]
@@ -5562,9 +5562,9 @@ class LoanCard(TypedDict):
     insurance: LoanCardInsurance
     paymentMode: Literal["auto", "manual"]
     accounts: LoanCardAccounts
-    outstanding: int
+    outstanding: int  # money, in minor units at scale 2
     currentRate: int
-    earlyCosts: int
+    earlyCosts: int  # money, in minor units at scale 2
     next: LoanCardNext | None
     totals: LoanCardTotals
     note: str
@@ -6508,7 +6508,7 @@ class PosTicketKitchenItem(TypedDict):
     id: str
     line: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     note: str
     course: int
     station: str | None
@@ -6524,7 +6524,7 @@ class PosTicketReturnOf(TypedDict):
 
 class PosTicketExchangeOf(TypedDict):
     ticket: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     invoiceRef: str
 
 
@@ -6538,31 +6538,31 @@ class PosTicketLinesItem(TypedDict):
     product: str | None
     productRef: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vat: PosTicketLinesItemVat
-    amount: int
-    net: int
-    eco: int
+    amount: int  # money, in minor units at scale 2
+    net: int  # money, in minor units at scale 2
+    eco: int  # money, in minor units at scale 2
     priceSet: bool
 
 
 class PosTicketCheckoutPaymentsItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     giftCard: NotRequired[str]
 
 
 class PosTicketCheckoutSharesItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketCheckoutTip(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketCheckoutCredit(TypedDict):
@@ -6571,12 +6571,12 @@ class PosTicketCheckoutCredit(TypedDict):
 
 
 class PosTicketCheckoutExchange(TypedDict):
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketCheckout(TypedDict):
     payments: list[PosTicketCheckoutPaymentsItem]
-    change: int
+    change: int  # money, in minor units at scale 2
     shares: list[PosTicketCheckoutSharesItem]
     tip: PosTicketCheckoutTip | None
     invoice: str | None
@@ -6778,7 +6778,7 @@ class PriceRequestLineSelfAssessedVat(TypedDict):
 class PriceRequestLineRental(TypedDict):
     unit: Literal["hour", "day", "week", "month"]
     count: int
-    base: int
+    base: int  # money, in minor units at scale 5
     rate: int
     extends: NotRequired[str | None]
     repriced: NotRequired[bool]
@@ -6799,7 +6799,7 @@ class PriceRequestLineDeposit(TypedDict):
 
 class PriceRequestLineProgress(TypedDict):
     line: str
-    total: int
+    total: int  # money, in minor units at scale 2
     cumulative: int
     previous: int
 
@@ -6808,21 +6808,21 @@ class PriceRequestLineRevision(TypedDict):
     month: str
     coefficient: int
     provisional: bool
-    base: int
+    base: int  # money, in minor units at scale 2
     of: str | None
     ofRef: str
 
 
 class PriceRequestLineCost(TypedDict):
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: Literal["cost", "average", "supplier", "manual", "purchase", "components", "work"]
     at: str
 
 
 class PriceRequestLineMargin(TypedDict):
-    net: int
-    cost: int
-    margin: int
+    net: int  # money, in minor units at scale 2
+    cost: int  # money, in minor units at scale 2
+    margin: int  # money, in minor units at scale 2
     marginRate: int | None
     markRate: int | None
 
@@ -6838,9 +6838,9 @@ PriceRequestLineWork = TypedDict(
         "role": "Literal[\"work\", \"component\"]",
         "printMode": "Literal[\"all\", \"hidePrices\", \"hideQuantities\", \"workOnly\"]",
         "priceForced": "bool",
-        "reference": "int",
+        "reference": "int",  # quantity, in minor units at scale 3
         "indivisible": "bool",
-        "perUnit": "int",
+        "perUnit": "int",  # quantity, in minor units at scale 3
         "fixed": "bool",
         "optional": "bool",
         "included": "bool",
@@ -6856,7 +6856,7 @@ class PriceRequestLineMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class PriceRequestLineMeasure(TypedDict):
@@ -6875,8 +6875,8 @@ class PriceRequestLineEco(TypedDict):
     code: str
     scheme: str
     product: str | None
-    perUnit: int
-    amount: int
+    perUnit: int  # quantity, in minor units at scale 3
+    amount: int  # money, in minor units at scale 5
     organisation: str
     upstream: NotRequired[bool]
 
@@ -6894,9 +6894,9 @@ class PriceRequestLine(TypedDict):
     productKind: Literal["product", "service"]
     label: str
     description: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vat: PriceRequestLineVat
     selfAssessedVat: PriceRequestLineSelfAssessedVat | None
@@ -6904,7 +6904,7 @@ class PriceRequestLine(TypedDict):
     periodStart: str | None
     periodEnd: str | None
     rental: PriceRequestLineRental | None
-    net: int
+    net: int  # money, in minor units at scale 2
     source: PriceRequestLineSource | None
     deposit: PriceRequestLineDeposit | None
     progress: PriceRequestLineProgress | None
@@ -7012,7 +7012,7 @@ class ProductWorkLinesItemMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class ProductWorkLinesItemMeasure(TypedDict):
@@ -7070,7 +7070,7 @@ class ProductWorkMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class ProductWorkMeasure(TypedDict):
@@ -8746,7 +8746,7 @@ class SaleLineSelfAssessedVat(TypedDict):
 class SaleLineRental(TypedDict):
     unit: Literal["hour", "day", "week", "month"]
     count: int
-    base: int
+    base: int  # money, in minor units at scale 5
     rate: int
     extends: NotRequired[str | None]
     repriced: NotRequired[bool]
@@ -8767,7 +8767,7 @@ class SaleLineDeposit(TypedDict):
 
 class SaleLineProgress(TypedDict):
     line: str
-    total: int
+    total: int  # money, in minor units at scale 2
     cumulative: int
     previous: int
 
@@ -8776,21 +8776,21 @@ class SaleLineRevision(TypedDict):
     month: str
     coefficient: int
     provisional: bool
-    base: int
+    base: int  # money, in minor units at scale 2
     of: str | None
     ofRef: str
 
 
 class SaleLineCost(TypedDict):
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: Literal["cost", "average", "supplier", "manual", "purchase", "components", "work"]
     at: str
 
 
 class SaleLineMargin(TypedDict):
-    net: int
-    cost: int
-    margin: int
+    net: int  # money, in minor units at scale 2
+    cost: int  # money, in minor units at scale 2
+    margin: int  # money, in minor units at scale 2
     marginRate: int | None
     markRate: int | None
 
@@ -8806,9 +8806,9 @@ SaleLineWork = TypedDict(
         "role": "Literal[\"work\", \"component\"]",
         "printMode": "Literal[\"all\", \"hidePrices\", \"hideQuantities\", \"workOnly\"]",
         "priceForced": "bool",
-        "reference": "int",
+        "reference": "int",  # quantity, in minor units at scale 3
         "indivisible": "bool",
-        "perUnit": "int",
+        "perUnit": "int",  # quantity, in minor units at scale 3
         "fixed": "bool",
         "optional": "bool",
         "included": "bool",
@@ -8824,7 +8824,7 @@ class SaleLineMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class SaleLineMeasure(TypedDict):
@@ -8843,8 +8843,8 @@ class SaleLineEco(TypedDict):
     code: str
     scheme: str
     product: str | None
-    perUnit: int
-    amount: int
+    perUnit: int  # quantity, in minor units at scale 3
+    amount: int  # money, in minor units at scale 5
     organisation: str
     upstream: NotRequired[bool]
 
@@ -8862,9 +8862,9 @@ class SaleLine(TypedDict):
     productKind: Literal["product", "service"]
     label: str
     description: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vat: SaleLineVat
     selfAssessedVat: SaleLineSelfAssessedVat | None
@@ -8872,7 +8872,7 @@ class SaleLine(TypedDict):
     periodStart: str | None
     periodEnd: str | None
     rental: SaleLineRental | None
-    net: int
+    net: int  # money, in minor units at scale 2
     source: SaleLineSource | None
     deposit: SaleLineDeposit | None
     progress: SaleLineProgress | None
@@ -8891,8 +8891,8 @@ class SaleLineDefaultsEcoItem(TypedDict):
     scheme: str
     label: str
     unit: str
-    amount: int
-    perUnit: int
+    amount: int  # money, in minor units at scale 5
+    perUnit: int  # quantity, in minor units at scale 3
     organisation: str
 
 
@@ -8904,14 +8904,14 @@ class SaleLineDefaults(TypedDict):
     productKind: Literal["product", "service"]
     label: str
     description: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vatRate: str
     periodStart: NotRequired[str | None]
     periodEnd: NotRequired[str | None]
-    packaging: NotRequired[int | None]
+    packaging: NotRequired[int | None]  # quantity, in minor units at scale 3
     priceSource: Literal["customer", "level", "base", "supplier", "rule"]
     priceRule: NotRequired[str]
     eco: NotRequired[list[SaleLineDefaultsEcoItem]]
@@ -8927,7 +8927,7 @@ class SaleLineInputSection(TypedDict, total=False):
 class SaleLineInputRental(TypedDict):
     unit: Literal["hour", "day", "week", "month"]
     count: int
-    base: int
+    base: int  # money, in minor units at scale 5
     rate: int
     extends: NotRequired[str | None]
     repriced: NotRequired[bool]
@@ -8957,9 +8957,9 @@ SaleLineInputWork = TypedDict(
         "role": "Literal[\"work\", \"component\"]",
         "printMode": "NotRequired[Literal[\"all\", \"hidePrices\", \"hideQuantities\", \"workOnly\"]]",
         "priceForced": "NotRequired[bool]",
-        "reference": "NotRequired[int]",
+        "reference": "NotRequired[int]",  # quantity, in minor units at scale 3
         "indivisible": "NotRequired[bool]",
-        "perUnit": "NotRequired[int]",
+        "perUnit": "NotRequired[int]",  # quantity, in minor units at scale 3
         "fixed": "NotRequired[bool]",
         "optional": "NotRequired[bool]",
         "included": "NotRequired[bool]",
@@ -8991,14 +8991,14 @@ class SaleLineInputEco(TypedDict):
     code: str
     scheme: NotRequired[str]
     product: NotRequired[str | None]
-    perUnit: NotRequired[int]
-    amount: NotRequired[int]
+    perUnit: NotRequired[int]  # quantity, in minor units at scale 3
+    amount: NotRequired[int]  # money, in minor units at scale 5
     organisation: NotRequired[str]
     upstream: NotRequired[bool]
 
 
 class SaleLineInputCost(TypedDict):
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: NotRequired[Literal["cost", "average", "supplier", "manual", "purchase", "components", "work"]]
     at: NotRequired[str]
 
@@ -9015,9 +9015,9 @@ class SaleLineInput(TypedDict):
     project: NotRequired[str | None]
     label: NotRequired[str]
     description: NotRequired[str]
-    quantity: NotRequired[int]
+    quantity: NotRequired[int]  # quantity, in minor units at scale 3
     unit: NotRequired[str]
-    unitPrice: NotRequired[int]
+    unitPrice: NotRequired[int]  # money, in minor units at scale 5
     discount: NotRequired[int]
     vatRate: NotRequired[str]
     selfAssessedVatRate: NotRequired[str | None]
@@ -9036,25 +9036,25 @@ class SaleLineInput(TypedDict):
 
 
 class SaleMarginsGoods(TypedDict):
-    net: int
-    cost: int
-    margin: int
+    net: int  # money, in minor units at scale 2
+    cost: int  # money, in minor units at scale 2
+    margin: int  # money, in minor units at scale 2
     marginRate: int | None
     markRate: int | None
 
 
 class SaleMarginsServices(TypedDict):
-    net: int
-    cost: int
-    margin: int
+    net: int  # money, in minor units at scale 2
+    cost: int  # money, in minor units at scale 2
+    margin: int  # money, in minor units at scale 2
     marginRate: int | None
     markRate: int | None
 
 
 class SaleMarginsTotal(TypedDict):
-    net: int
-    cost: int
-    margin: int
+    net: int  # money, in minor units at scale 2
+    cost: int  # money, in minor units at scale 2
+    margin: int  # money, in minor units at scale 2
     marginRate: int | None
     markRate: int | None
 
@@ -9070,17 +9070,17 @@ class SaleTotalsGroupsItem(TypedDict):
     rate: int
     category: str
     exemption: str
-    base: int
-    vat: int
-    surcharge: int
+    base: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    surcharge: int  # money, in minor units at scale 2
     surchargeRate: int
 
 
 class SaleTotals(TypedDict):
-    net: int
-    vat: int
-    surcharge: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    surcharge: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
     groups: list[SaleTotalsGroupsItem]
 
 
@@ -9557,7 +9557,7 @@ class SupplierCredit(TypedDict):
     supplier: str
     supplierLabel: str
     currency: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     creditNote: SupplierCreditCreditNote | None
     payment: SupplierCreditPayment | None
     approval: Literal["pending", "approved", "refused"] | None
@@ -9603,46 +9603,46 @@ class SupplierInvoiceDeposit(TypedDict):
     mode: str
     value: int
     includingTax: bool
-    deducted: int
-    credited: int
-    left: int
+    deducted: int  # money, in minor units at scale 2
+    credited: int  # money, in minor units at scale 2
+    left: int  # money, in minor units at scale 2
 
 
 class SupplierInvoicePaidBeforeDetailItem(TypedDict):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     method: str
     reference: str
     payment: str
     account: str
-    total: int
+    total: int  # money, in minor units at scale 2
 
 
 class SupplierInvoiceAbandon(TypedDict):
     reason: Literal["discount", "dispute", "difference", "other"]
     note: str
-    amount: int | None
+    amount: int | None  # money, in minor units at scale 2
     at: str
 
 
 class SupplierInvoiceAbandonAsked(TypedDict):
     reason: Literal["discount", "dispute", "difference", "other"]
     note: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     approval: Literal["pending", "refused"]
     at: str
 
 
 class SupplierInvoiceDeclared(TypedDict):
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierInvoiceGap(TypedDict):
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierInvoice(TypedDict):
@@ -9669,14 +9669,14 @@ class SupplierInvoice(TypedDict):
     cited: list[SupplierInvoiceCitedItem]
     template: SupplierInvoiceTemplate | None
     deposit: SupplierInvoiceDeposit | None
-    paid: int
-    credited: int
-    applied: int
+    paid: int  # money, in minor units at scale 2
+    credited: int  # money, in minor units at scale 2
+    applied: int  # money, in minor units at scale 2
     takenOver: bool
-    paidBefore: int
+    paidBefore: int  # money, in minor units at scale 2
     paidBeforeDetail: list[SupplierInvoicePaidBeforeDetailItem]
-    gross: int
-    remaining: int
+    gross: int  # money, in minor units at scale 2
+    remaining: int  # money, in minor units at scale 2
     abandon: SupplierInvoiceAbandon | None
     abandonAsked: SupplierInvoiceAbandonAsked | None
     supplier: str
@@ -9705,7 +9705,7 @@ class SupplierOrderSuppliesItem(TypedDict):
     ref: str
     line: str
     supplierLine: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierOrderDeliverTo(TypedDict):
@@ -9726,12 +9726,12 @@ class SupplierOrderOrigin(TypedDict):
 
 class SupplierOrderReceivedItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierOrderReceptionsItemLinesItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     lot: str
     eatBy: str | None
     sellBy: str | None

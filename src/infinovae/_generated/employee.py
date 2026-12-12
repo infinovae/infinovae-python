@@ -1558,9 +1558,9 @@ class EmployeeEvaluationsApi(SyncNamespace):
 class EmployeeExportApi(SyncNamespace):
     """``client.employee.export``: operations of the ``employee`` module."""
 
-    def get(self, query: EmployeeExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: EmployeeExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /employees/export`` · ``employee:export``"""
-        self._c._call("employee.export.get", "GET", "/employees/export", {}, query, None, options, 16)
+        return self._c._call("employee.export.get", "GET", "/employees/export", {}, query, None, options, 16)
 
 
 class EmployeeExportDataFieldsApi(SyncNamespace):
@@ -2138,9 +2138,9 @@ class AsyncEmployeeEvaluationsApi(AsyncNamespace):
 class AsyncEmployeeExportApi(AsyncNamespace):
     """``client.employee.export``: operations of the ``employee`` module."""
 
-    async def get(self, query: EmployeeExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: EmployeeExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /employees/export`` · ``employee:export``"""
-        await self._c._call("employee.export.get", "GET", "/employees/export", {}, query, None, options, 16)
+        return await self._c._call("employee.export.get", "GET", "/employees/export", {}, query, None, options, 16)
 
 
 class AsyncEmployeeExportDataFieldsApi(AsyncNamespace):

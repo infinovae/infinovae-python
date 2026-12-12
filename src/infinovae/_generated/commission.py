@@ -637,9 +637,9 @@ class CommissionYearGetResult(TypedDict):
 class CommissionExportApi(SyncNamespace):
     """``client.commission.export``: operations of the ``commission`` module."""
 
-    def get(self, query: CommissionExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: CommissionExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /commissions/export`` · ``commission:read``"""
-        self._c._call("commission.export.get", "GET", "/commissions/export", {}, query, None, options, 16)
+        return self._c._call("commission.export.get", "GET", "/commissions/export", {}, query, None, options, 16)
 
 
 class CommissionInvoiceApi(SyncNamespace):
@@ -828,9 +828,9 @@ class CommissionApi(SyncNamespace):
 class AsyncCommissionExportApi(AsyncNamespace):
     """``client.commission.export``: operations of the ``commission`` module."""
 
-    async def get(self, query: CommissionExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: CommissionExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /commissions/export`` · ``commission:read``"""
-        await self._c._call("commission.export.get", "GET", "/commissions/export", {}, query, None, options, 16)
+        return await self._c._call("commission.export.get", "GET", "/commissions/export", {}, query, None, options, 16)
 
 
 class AsyncCommissionInvoiceApi(AsyncNamespace):

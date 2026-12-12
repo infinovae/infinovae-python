@@ -192,7 +192,7 @@ class InvoiceCreditNoteCreateResult(TypedDict):
 class InvoiceCustomerCreditsApplyBodyUsesItem(TypedDict):
     credit: str
     invoice: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class InvoiceCustomerCreditsApplyBody(TypedDict):
@@ -230,21 +230,21 @@ class InvoiceCustomerCreditsListResult(TypedDict):
 
 class InvoiceCustomerCreditsRefundCreateBody(TypedDict):
     date: str
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     method: NotRequired[str]
     bankAccount: NotRequired[str]
     reference: NotRequired[str]
     note: NotRequired[str]
     rate: NotRequired[int | None]
-    entityAmount: NotRequired[int | None]
+    entityAmount: NotRequired[int | None]  # money, in minor units at scale 2
 
 
 class InvoiceCustomerCreditsRefundCreateResultDataAllocationsItem(TypedDict):
     invoice: str
     ref: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class InvoiceCustomerCreditsRefundCreateResultDataBatch(TypedDict):
@@ -259,11 +259,11 @@ class InvoiceCustomerCreditsRefundCreateResultData(TypedDict):
     kind: Literal["received", "refund", "reversal", "returned"]
     customer: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     reference: str
@@ -271,8 +271,8 @@ class InvoiceCustomerCreditsRefundCreateResultData(TypedDict):
     allocations: list[InvoiceCustomerCreditsRefundCreateResultDataAllocationsItem]
     reverses: str | None
     batch: InvoiceCustomerCreditsRefundCreateResultDataBatch | None
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -285,7 +285,7 @@ class InvoiceCustomerCreditsReleaseResult(TypedDict):
 
 
 class InvoiceCustomerCreditsSplitBody(TypedDict):
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class InvoiceCustomerCreditsSplitResult(TypedDict):
@@ -294,7 +294,7 @@ class InvoiceCustomerCreditsSplitResult(TypedDict):
 
 class InvoiceCustomerCreditsUseBody(TypedDict):
     invoice: str
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
 
 
 class InvoiceCustomerCreditsUseResult(TypedDict):
@@ -331,7 +331,7 @@ class InvoiceDepositCreateBodyOption2(TypedDict):
     kind: Literal["Order", "Quote"]
     id: str
     mode: Literal["amount"]
-    value: int
+    value: int  # money, in minor units at scale 2
     includingTax: bool
 
 
@@ -357,9 +357,9 @@ class InvoiceDepositsListResultDataItem(TypedDict):
     id: str
     ref: str
     date: str
-    net: int
-    left: int
-    deductible: int
+    net: int  # money, in minor units at scale 2
+    left: int  # money, in minor units at scale 2
+    deductible: int  # money, in minor units at scale 2
     origins: list[InvoiceDepositsListResultDataItemOriginsItem]
     sameProject: bool
 
@@ -482,7 +482,7 @@ class InvoiceLineDefaultsBodyRental(TypedDict):
 class InvoiceLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     rental: InvoiceLineDefaultsBodyRental
 
 
@@ -565,8 +565,8 @@ class InvoiceOutstandingListQuery(TypedDict):
 
 class InvoiceOutstandingListResultDataItem(TypedDict):
     currency: str
-    due: int
-    late: int
+    due: int  # money, in minor units at scale 2
+    late: int  # money, in minor units at scale 2
 
 
 class InvoiceOutstandingListResult(TypedDict):
@@ -575,7 +575,7 @@ class InvoiceOutstandingListResult(TypedDict):
 
 class InvoicePartialCreditNoteCreateBodyLinesItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class InvoicePartialCreditNoteCreateBodyOrigin(TypedDict):
@@ -602,7 +602,7 @@ class InvoicePaymentPolicyGetQuery(TypedDict):
 class InvoicePaymentPolicyGetResultData(TypedDict):
     overpayment: Literal["refused", "confirm", "approval"]
     underpayment: Literal["refused", "confirm", "approval"]
-    paymentTolerance: int
+    paymentTolerance: int  # money, in minor units at scale 2
     rate: int | None
 
 
@@ -612,7 +612,7 @@ class InvoicePaymentPolicyGetResult(TypedDict):
 
 class InvoicePaymentsCreateBodyAllocationsItem(TypedDict):
     invoice: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class InvoicePaymentsCreateBodyBatch(TypedDict):
@@ -624,7 +624,7 @@ class InvoicePaymentsCreateBodyBatch(TypedDict):
 class InvoicePaymentsCreateBodyCreditsItem(TypedDict):
     credit: str
     invoice: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class InvoicePaymentsCreateBodyWriteOff(TypedDict):
@@ -641,11 +641,11 @@ class InvoicePaymentsCreateBody(TypedDict):
     reference: NotRequired[str]
     note: NotRequired[str]
     rate: NotRequired[int | None]
-    entityAmount: NotRequired[int | None]
+    entityAmount: NotRequired[int | None]  # money, in minor units at scale 2
     allocations: list[InvoicePaymentsCreateBodyAllocationsItem]
     reverses: NotRequired[str]
     batch: NotRequired[InvoicePaymentsCreateBodyBatch]
-    overpaid: NotRequired[int]
+    overpaid: NotRequired[int]  # money, in minor units at scale 2
     acceptOverpayment: NotRequired[bool]
     credits: NotRequired[list[InvoicePaymentsCreateBodyCreditsItem]]
     writeOff: NotRequired[InvoicePaymentsCreateBodyWriteOff]
@@ -655,9 +655,9 @@ class InvoicePaymentsCreateBody(TypedDict):
 class InvoicePaymentsCreateResultDataAllocationsItem(TypedDict):
     invoice: str
     ref: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class InvoicePaymentsCreateResultDataBatch(TypedDict):
@@ -672,11 +672,11 @@ class InvoicePaymentsCreateResultData(TypedDict):
     kind: Literal["received", "refund", "reversal", "returned"]
     customer: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     reference: str
@@ -684,8 +684,8 @@ class InvoicePaymentsCreateResultData(TypedDict):
     allocations: list[InvoicePaymentsCreateResultDataAllocationsItem]
     reverses: str | None
     batch: InvoicePaymentsCreateResultDataBatch | None
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -716,9 +716,9 @@ class InvoicePaymentsListQuery(TypedDict, total=False):
 class InvoicePaymentsListResultDataItemAllocationsItem(TypedDict):
     invoice: str
     ref: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class InvoicePaymentsListResultDataItemBatch(TypedDict):
@@ -733,11 +733,11 @@ class InvoicePaymentsListResultDataItem(TypedDict):
     kind: Literal["received", "refund", "reversal", "returned"]
     customer: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     reference: str
@@ -745,8 +745,8 @@ class InvoicePaymentsListResultDataItem(TypedDict):
     allocations: list[InvoicePaymentsListResultDataItemAllocationsItem]
     reverses: str | None
     batch: InvoicePaymentsListResultDataItemBatch | None
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -764,9 +764,9 @@ class InvoicePaymentsListResult(TypedDict):
 class InvoicePaymentsListForInvoiceResultDataItemAllocationsItem(TypedDict):
     invoice: str
     ref: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class InvoicePaymentsListForInvoiceResultDataItemBatch(TypedDict):
@@ -781,11 +781,11 @@ class InvoicePaymentsListForInvoiceResultDataItem(TypedDict):
     kind: Literal["received", "refund", "reversal", "returned"]
     customer: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     reference: str
@@ -793,8 +793,8 @@ class InvoicePaymentsListForInvoiceResultDataItem(TypedDict):
     allocations: list[InvoicePaymentsListForInvoiceResultDataItemAllocationsItem]
     reverses: str | None
     batch: InvoicePaymentsListForInvoiceResultDataItemBatch | None
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -842,30 +842,30 @@ class InvoicePaymentsSummaryGetResultDataRowsItem(TypedDict):
     reference: str
     rate: int | None
     category: str
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class InvoicePaymentsSummaryGetResultDataTotalsByRateItem(TypedDict):
     rate: int | None
     category: str
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class InvoicePaymentsSummaryGetResultDataTotalsByMonthItem(TypedDict):
     month: str
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class InvoicePaymentsSummaryGetResultDataTotals(TypedDict):
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
     byRate: list[InvoicePaymentsSummaryGetResultDataTotalsByRateItem]
     byMonth: list[InvoicePaymentsSummaryGetResultDataTotalsByMonthItem]
 
@@ -1035,7 +1035,7 @@ class InvoiceSelfBilledListResultDataItem(TypedDict):
     ref: str
     type: str
     customer: str
-    gross: int
+    gross: int  # money, in minor units at scale 2
 
 
 class InvoiceSelfBilledListResult(TypedDict):
@@ -1051,78 +1051,78 @@ class InvoiceSituationCreateResult(TypedDict):
 
 
 class InvoiceSituationStatementGetResultDataPartsItemBilled(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataPartsItem(TypedDict):
     order: str
     kind: Literal["base", "amendment", "extra"]
     label: str
-    net: int
+    net: int  # money, in minor units at scale 2
     billed: InvoiceSituationStatementGetResultDataPartsItemBilled
-    left: int
+    left: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataMainBilled(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataMain(TypedDict):
-    net: int
+    net: int  # money, in minor units at scale 2
     billed: InvoiceSituationStatementGetResultDataMainBilled
-    left: int
+    left: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataExtraBilled(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataExtra(TypedDict):
-    net: int
+    net: int  # money, in minor units at scale 2
     billed: InvoiceSituationStatementGetResultDataExtraBilled
-    left: int
+    left: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataWorks(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataRevisions(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataDeposits(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataNet(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataVatItemBase(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataVatItemVat(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataVatItem(TypedDict):
@@ -1133,40 +1133,40 @@ class InvoiceSituationStatementGetResultDataVatItem(TypedDict):
 
 
 class InvoiceSituationStatementGetResultDataVatTotal(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataGross(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataRetained(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataDirect(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultDataPayable(TypedDict):
-    previous: int
-    current: int
-    cumulative: int
+    previous: int  # money, in minor units at scale 2
+    current: int  # money, in minor units at scale 2
+    cumulative: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResultData(TypedDict):
     parts: list[InvoiceSituationStatementGetResultDataPartsItem]
     main: InvoiceSituationStatementGetResultDataMain
     extra: InvoiceSituationStatementGetResultDataExtra | None
-    contractNet: int
+    contractNet: int  # money, in minor units at scale 2
     works: InvoiceSituationStatementGetResultDataWorks
     revisions: InvoiceSituationStatementGetResultDataRevisions
     deposits: InvoiceSituationStatementGetResultDataDeposits
@@ -1177,7 +1177,7 @@ class InvoiceSituationStatementGetResultData(TypedDict):
     retained: InvoiceSituationStatementGetResultDataRetained
     direct: InvoiceSituationStatementGetResultDataDirect
     payable: InvoiceSituationStatementGetResultDataPayable
-    leftToBill: int
+    leftToBill: int  # money, in minor units at scale 2
 
 
 class InvoiceSituationStatementGetResult(TypedDict):
@@ -1191,14 +1191,14 @@ class InvoiceStatsAgingListQuery(TypedDict, total=False):
 
 class InvoiceStatsAgingListResultDataItemBucketsItem(TypedDict):
     bucket: Literal["current", "late30", "late60", "late90", "later"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     invoices: int
 
 
 class InvoiceStatsAgingListResultDataItem(TypedDict):
     currency: str
     buckets: list[InvoiceStatsAgingListResultDataItemBucketsItem]
-    late: int
+    late: int  # money, in minor units at scale 2
     lateInvoices: int
 
 
@@ -1214,7 +1214,7 @@ class InvoiceStatsBalancesListResultDataItem(TypedDict):
     entity: str
     customer: str
     currency: str
-    balance: int
+    balance: int  # money, in minor units at scale 2
 
 
 class InvoiceStatsBalancesListResult(TypedDict):
@@ -1230,12 +1230,12 @@ class InvoiceStatsListQuery(TypedDict, total=False):
 
 
 class InvoiceStatsListResultDataItemInvoiced(TypedDict):
-    net: int
+    net: int  # money, in minor units at scale 2
     count: int
 
 
 class InvoiceStatsListResultDataItemCredited(TypedDict):
-    net: int
+    net: int  # money, in minor units at scale 2
     count: int
 
 
@@ -1246,24 +1246,24 @@ class InvoiceStatsListResultDataItemPayDays(TypedDict):
 
 class InvoiceStatsListResultDataItemMonthsItem(TypedDict):
     month: str
-    invoiced: int
-    credited: int
-    settled: int
+    invoiced: int  # money, in minor units at scale 2
+    credited: int  # money, in minor units at scale 2
+    settled: int  # money, in minor units at scale 2
 
 
 class InvoiceStatsListResultDataItemStatusesItem(TypedDict):
     status: str
     count: int
-    net: int
-    due: int
+    net: int  # money, in minor units at scale 2
+    due: int  # money, in minor units at scale 2
     partly: int
-    partlyNet: int
+    partlyNet: int  # money, in minor units at scale 2
 
 
 class InvoiceStatsListResultDataItemPartiesItem(TypedDict):
     party: str
     label: str
-    net: int
+    net: int  # money, in minor units at scale 2
     count: int
 
 
@@ -1271,7 +1271,7 @@ class InvoiceStatsListResultDataItem(TypedDict):
     currency: str
     invoiced: InvoiceStatsListResultDataItemInvoiced
     credited: InvoiceStatsListResultDataItemCredited
-    settled: int
+    settled: int  # money, in minor units at scale 2
     payDays: InvoiceStatsListResultDataItemPayDays
     months: list[InvoiceStatsListResultDataItemMonthsItem]
     statuses: list[InvoiceStatsListResultDataItemStatusesItem]
@@ -1296,8 +1296,8 @@ class InvoiceStatsProductsListResultDataItemProductsItem(TypedDict):
     ref: str
     label: str
     productKind: Literal["product", "service"]
-    net: int
-    quantity: int
+    net: int  # money, in minor units at scale 2
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class InvoiceStatsProductsListResultDataItem(TypedDict):
@@ -1318,8 +1318,8 @@ class InvoiceStatsRevenueListQuery(TypedDict, total=False):
 
 class InvoiceStatsRevenueListResultDataItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
 
 
 class InvoiceStatsRevenueListResultDataItem(TypedDict):
@@ -1580,7 +1580,7 @@ class InvoiceTemplatesImportColumnsGetQuery(TypedDict, total=False):
 class InvoiceTemplatesLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class InvoiceTemplatesLineDefaultsResult(TypedDict):
@@ -1964,7 +1964,10 @@ class InvoiceCustomerCreditsRefundApi(SyncNamespace):
     """``client.invoice.customer_credits.refund``: operations of the ``invoice`` module."""
 
     def create(self, id: PathParam, body: InvoiceCustomerCreditsRefundCreateBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsRefundCreateResult:
-        """``POST /customer-credits/{id}/refund`` · ``invoice:pay``"""
+        """``POST /customer-credits/{id}/refund`` · ``invoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``entityAmount`` (amount, scale 2).
+        """
         return self._c._call("invoice.customerCredits.refund.create", "POST", "/customer-credits/{id}/refund", {"id": id}, None, body, options, 1)
 
 
@@ -1972,7 +1975,10 @@ class InvoiceCustomerCreditsApi(SyncNamespace):
     """``client.invoice.customer_credits``: operations of the ``invoice`` module."""
 
     def apply(self, body: InvoiceCustomerCreditsApplyBody, **options: Unpack[RequestOptions]) -> None:
-        """``POST /customer-credits/apply`` · ``invoice:pay``"""
+        """``POST /customer-credits/apply`` · ``invoice:pay``
+
+        In minor units (``Money``): ``uses[].amount`` (amount, scale 2).
+        """
         self._c._call("invoice.customerCredits.apply", "POST", "/customer-credits/apply", {}, None, body, options, 1)
 
     def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsGetResult:
@@ -2000,11 +2006,17 @@ class InvoiceCustomerCreditsApi(SyncNamespace):
         return self._c._call("invoice.customerCredits.release", "POST", "/customer-credits/{id}/release", {"id": id}, None, None, options, 0)
 
     def split(self, id: PathParam, body: InvoiceCustomerCreditsSplitBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsSplitResult:
-        """``POST /customer-credits/{id}/split`` · ``invoice:pay``"""
+        """``POST /customer-credits/{id}/split`` · ``invoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("invoice.customerCredits.split", "POST", "/customer-credits/{id}/split", {"id": id}, None, body, options, 1)
 
     def use(self, id: PathParam, body: InvoiceCustomerCreditsUseBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsUseResult:
-        """``POST /customer-credits/{id}/use`` · ``invoice:pay``"""
+        """``POST /customer-credits/{id}/use`` · ``invoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("invoice.customerCredits.use", "POST", "/customer-credits/{id}/use", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: InvoiceCustomerCreditsValidateBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsValidateResult:
@@ -2016,7 +2028,10 @@ class InvoiceDepositApi(SyncNamespace):
     """``client.invoice.deposit``: operations of the ``invoice`` module."""
 
     def create(self, body: InvoiceDepositCreateBodyOption1 | InvoiceDepositCreateBodyOption2, **options: Unpack[RequestOptions]) -> InvoiceDepositCreateResult:
-        """``POST /invoices/deposit`` · ``invoice:write``"""
+        """``POST /invoices/deposit`` · ``invoice:write``
+
+        In minor units (``Money``): ``value`` (amount, scale 2).
+        """
         return self._c._call("invoice.deposit.create", "POST", "/invoices/deposit", {}, None, body, options, 1)
 
 
@@ -2198,7 +2213,10 @@ class InvoicePartialCreditNoteApi(SyncNamespace):
     """``client.invoice.partial_credit_note``: operations of the ``invoice`` module."""
 
     def create(self, id: PathParam, body: InvoicePartialCreditNoteCreateBody, **options: Unpack[RequestOptions]) -> InvoicePartialCreditNoteCreateResult:
-        """``POST /invoices/{id}/partial-credit-note`` · ``invoice:write``"""
+        """``POST /invoices/{id}/partial-credit-note`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return self._c._call("invoice.partialCreditNote.create", "POST", "/invoices/{id}/partial-credit-note", {"id": id}, None, body, options, 1)
 
 
@@ -2246,9 +2264,9 @@ class InvoicePaymentsSummaryFileApi(SyncNamespace):
 class InvoicePaymentsSummaryPrintApi(SyncNamespace):
     """``client.invoice.payments.summary.print``: operations of the ``invoice`` module."""
 
-    def get(self, query: InvoicePaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: InvoicePaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /payments/summary/print`` · ``invoice:read``"""
-        self._c._call("invoice.payments.summary.print.get", "GET", "/payments/summary/print", {}, query, None, options, 16)
+        return self._c._call("invoice.payments.summary.print.get", "GET", "/payments/summary/print", {}, query, None, options, 16)
 
 
 class InvoicePaymentsSummaryApi(SyncNamespace):
@@ -2273,7 +2291,10 @@ class InvoicePaymentsApi(SyncNamespace):
     """``client.invoice.payments``: operations of the ``invoice`` module."""
 
     def create(self, body: InvoicePaymentsCreateBody, **options: Unpack[RequestOptions]) -> InvoicePaymentsCreateResult:
-        """``POST /payments`` · ``invoice:pay``"""
+        """``POST /payments`` · ``invoice:pay``
+
+        In minor units (``Money``): ``entityAmount`` (amount, scale 2), ``allocations[].amount`` (amount, scale 2), ``overpaid`` (amount, scale 2), ``credits[].amount`` (amount, scale 2).
+        """
         return self._c._call("invoice.payments.create", "POST", "/payments", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -2513,7 +2534,10 @@ class InvoiceTemplatesApi(SyncNamespace):
     """``client.invoice.templates``: operations of the ``invoice`` module."""
 
     def create(self, body: InvoiceTemplatesCreateBody, **options: Unpack[RequestOptions]) -> InvoiceTemplatesCreateResult:
-        """``POST /invoice-templates`` · ``invoice:write``"""
+        """``POST /invoice-templates`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("invoice.templates.create", "POST", "/invoice-templates", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> InvoiceTemplatesDeleteResult:
@@ -2545,7 +2569,10 @@ class InvoiceTemplatesApi(SyncNamespace):
         return InvoiceTemplatesImportApi(self._c)
 
     def line_defaults(self, id: PathParam, body: InvoiceTemplatesLineDefaultsBody, **options: Unpack[RequestOptions]) -> InvoiceTemplatesLineDefaultsResult:
-        """``POST /invoice-templates/{id}/line-defaults`` · ``invoice:write``"""
+        """``POST /invoice-templates/{id}/line-defaults`` · ``invoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("invoice.templates.lineDefaults", "POST", "/invoice-templates/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     def list(self, query: InvoiceTemplatesListQuery | None = None, **options: Unpack[RequestOptions]) -> InvoiceTemplatesListResult:
@@ -2567,7 +2594,10 @@ class InvoiceTemplatesApi(SyncNamespace):
         return InvoiceTemplatesRecordLabelsApi(self._c)
 
     def update(self, id: PathParam, body: InvoiceTemplatesUpdateBody, **options: Unpack[RequestOptions]) -> InvoiceTemplatesUpdateResult:
-        """``PATCH /invoice-templates/{id}`` · ``invoice:write``"""
+        """``PATCH /invoice-templates/{id}`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("invoice.templates.update", "PATCH", "/invoice-templates/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -2620,7 +2650,10 @@ class InvoiceApi(SyncNamespace):
         return InvoiceCorrectiveApi(self._c)
 
     def create(self, body: InvoiceCreateBody, **options: Unpack[RequestOptions]) -> InvoiceCreateResult:
-        """``POST /invoices`` · ``invoice:write``"""
+        """``POST /invoices`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("invoice.create", "POST", "/invoices", {}, None, body, options, 1)
 
     @cached_property
@@ -2701,7 +2734,10 @@ class InvoiceApi(SyncNamespace):
         return InvoiceImportPaymentsApi(self._c)
 
     def line_defaults(self, id: PathParam, body: InvoiceLineDefaultsBody, **options: Unpack[RequestOptions]) -> InvoiceLineDefaultsResult:
-        """``POST /invoices/{id}/line-defaults`` · ``invoice:write``"""
+        """``POST /invoices/{id}/line-defaults`` · ``invoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("invoice.lineDefaults", "POST", "/invoices/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -2816,7 +2852,10 @@ class InvoiceApi(SyncNamespace):
         return self._c._call("invoice.unconvertCredit", "POST", "/invoices/{id}/unconvert-credit", {"id": id}, None, None, options, 0)
 
     def update(self, id: PathParam, body: InvoiceUpdateBody, **options: Unpack[RequestOptions]) -> InvoiceUpdateResult:
-        """``PATCH /invoices/{id}`` · ``invoice:write``"""
+        """``PATCH /invoices/{id}`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("invoice.update", "PATCH", "/invoices/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: InvoiceValidateBody, **options: Unpack[RequestOptions]) -> InvoiceValidateResult:
@@ -2927,7 +2966,10 @@ class AsyncInvoiceCustomerCreditsRefundApi(AsyncNamespace):
     """``client.invoice.customer_credits.refund``: operations of the ``invoice`` module."""
 
     async def create(self, id: PathParam, body: InvoiceCustomerCreditsRefundCreateBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsRefundCreateResult:
-        """``POST /customer-credits/{id}/refund`` · ``invoice:pay``"""
+        """``POST /customer-credits/{id}/refund`` · ``invoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``entityAmount`` (amount, scale 2).
+        """
         return await self._c._call("invoice.customerCredits.refund.create", "POST", "/customer-credits/{id}/refund", {"id": id}, None, body, options, 1)
 
 
@@ -2935,7 +2977,10 @@ class AsyncInvoiceCustomerCreditsApi(AsyncNamespace):
     """``client.invoice.customer_credits``: operations of the ``invoice`` module."""
 
     async def apply(self, body: InvoiceCustomerCreditsApplyBody, **options: Unpack[RequestOptions]) -> None:
-        """``POST /customer-credits/apply`` · ``invoice:pay``"""
+        """``POST /customer-credits/apply`` · ``invoice:pay``
+
+        In minor units (``Money``): ``uses[].amount`` (amount, scale 2).
+        """
         await self._c._call("invoice.customerCredits.apply", "POST", "/customer-credits/apply", {}, None, body, options, 1)
 
     async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsGetResult:
@@ -2963,11 +3008,17 @@ class AsyncInvoiceCustomerCreditsApi(AsyncNamespace):
         return await self._c._call("invoice.customerCredits.release", "POST", "/customer-credits/{id}/release", {"id": id}, None, None, options, 0)
 
     async def split(self, id: PathParam, body: InvoiceCustomerCreditsSplitBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsSplitResult:
-        """``POST /customer-credits/{id}/split`` · ``invoice:pay``"""
+        """``POST /customer-credits/{id}/split`` · ``invoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("invoice.customerCredits.split", "POST", "/customer-credits/{id}/split", {"id": id}, None, body, options, 1)
 
     async def use(self, id: PathParam, body: InvoiceCustomerCreditsUseBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsUseResult:
-        """``POST /customer-credits/{id}/use`` · ``invoice:pay``"""
+        """``POST /customer-credits/{id}/use`` · ``invoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("invoice.customerCredits.use", "POST", "/customer-credits/{id}/use", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: InvoiceCustomerCreditsValidateBody, **options: Unpack[RequestOptions]) -> InvoiceCustomerCreditsValidateResult:
@@ -2979,7 +3030,10 @@ class AsyncInvoiceDepositApi(AsyncNamespace):
     """``client.invoice.deposit``: operations of the ``invoice`` module."""
 
     async def create(self, body: InvoiceDepositCreateBodyOption1 | InvoiceDepositCreateBodyOption2, **options: Unpack[RequestOptions]) -> InvoiceDepositCreateResult:
-        """``POST /invoices/deposit`` · ``invoice:write``"""
+        """``POST /invoices/deposit`` · ``invoice:write``
+
+        In minor units (``Money``): ``value`` (amount, scale 2).
+        """
         return await self._c._call("invoice.deposit.create", "POST", "/invoices/deposit", {}, None, body, options, 1)
 
 
@@ -3161,7 +3215,10 @@ class AsyncInvoicePartialCreditNoteApi(AsyncNamespace):
     """``client.invoice.partial_credit_note``: operations of the ``invoice`` module."""
 
     async def create(self, id: PathParam, body: InvoicePartialCreditNoteCreateBody, **options: Unpack[RequestOptions]) -> InvoicePartialCreditNoteCreateResult:
-        """``POST /invoices/{id}/partial-credit-note`` · ``invoice:write``"""
+        """``POST /invoices/{id}/partial-credit-note`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return await self._c._call("invoice.partialCreditNote.create", "POST", "/invoices/{id}/partial-credit-note", {"id": id}, None, body, options, 1)
 
 
@@ -3209,9 +3266,9 @@ class AsyncInvoicePaymentsSummaryFileApi(AsyncNamespace):
 class AsyncInvoicePaymentsSummaryPrintApi(AsyncNamespace):
     """``client.invoice.payments.summary.print``: operations of the ``invoice`` module."""
 
-    async def get(self, query: InvoicePaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: InvoicePaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /payments/summary/print`` · ``invoice:read``"""
-        await self._c._call("invoice.payments.summary.print.get", "GET", "/payments/summary/print", {}, query, None, options, 16)
+        return await self._c._call("invoice.payments.summary.print.get", "GET", "/payments/summary/print", {}, query, None, options, 16)
 
 
 class AsyncInvoicePaymentsSummaryApi(AsyncNamespace):
@@ -3236,7 +3293,10 @@ class AsyncInvoicePaymentsApi(AsyncNamespace):
     """``client.invoice.payments``: operations of the ``invoice`` module."""
 
     async def create(self, body: InvoicePaymentsCreateBody, **options: Unpack[RequestOptions]) -> InvoicePaymentsCreateResult:
-        """``POST /payments`` · ``invoice:pay``"""
+        """``POST /payments`` · ``invoice:pay``
+
+        In minor units (``Money``): ``entityAmount`` (amount, scale 2), ``allocations[].amount`` (amount, scale 2), ``overpaid`` (amount, scale 2), ``credits[].amount`` (amount, scale 2).
+        """
         return await self._c._call("invoice.payments.create", "POST", "/payments", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -3476,7 +3536,10 @@ class AsyncInvoiceTemplatesApi(AsyncNamespace):
     """``client.invoice.templates``: operations of the ``invoice`` module."""
 
     async def create(self, body: InvoiceTemplatesCreateBody, **options: Unpack[RequestOptions]) -> InvoiceTemplatesCreateResult:
-        """``POST /invoice-templates`` · ``invoice:write``"""
+        """``POST /invoice-templates`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("invoice.templates.create", "POST", "/invoice-templates", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> InvoiceTemplatesDeleteResult:
@@ -3508,7 +3571,10 @@ class AsyncInvoiceTemplatesApi(AsyncNamespace):
         return AsyncInvoiceTemplatesImportApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: InvoiceTemplatesLineDefaultsBody, **options: Unpack[RequestOptions]) -> InvoiceTemplatesLineDefaultsResult:
-        """``POST /invoice-templates/{id}/line-defaults`` · ``invoice:write``"""
+        """``POST /invoice-templates/{id}/line-defaults`` · ``invoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("invoice.templates.lineDefaults", "POST", "/invoice-templates/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     async def list(self, query: InvoiceTemplatesListQuery | None = None, **options: Unpack[RequestOptions]) -> InvoiceTemplatesListResult:
@@ -3530,7 +3596,10 @@ class AsyncInvoiceTemplatesApi(AsyncNamespace):
         return AsyncInvoiceTemplatesRecordLabelsApi(self._c)
 
     async def update(self, id: PathParam, body: InvoiceTemplatesUpdateBody, **options: Unpack[RequestOptions]) -> InvoiceTemplatesUpdateResult:
-        """``PATCH /invoice-templates/{id}`` · ``invoice:write``"""
+        """``PATCH /invoice-templates/{id}`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("invoice.templates.update", "PATCH", "/invoice-templates/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -3583,7 +3652,10 @@ class AsyncInvoiceApi(AsyncNamespace):
         return AsyncInvoiceCorrectiveApi(self._c)
 
     async def create(self, body: InvoiceCreateBody, **options: Unpack[RequestOptions]) -> InvoiceCreateResult:
-        """``POST /invoices`` · ``invoice:write``"""
+        """``POST /invoices`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("invoice.create", "POST", "/invoices", {}, None, body, options, 1)
 
     @cached_property
@@ -3664,7 +3736,10 @@ class AsyncInvoiceApi(AsyncNamespace):
         return AsyncInvoiceImportPaymentsApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: InvoiceLineDefaultsBody, **options: Unpack[RequestOptions]) -> InvoiceLineDefaultsResult:
-        """``POST /invoices/{id}/line-defaults`` · ``invoice:write``"""
+        """``POST /invoices/{id}/line-defaults`` · ``invoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("invoice.lineDefaults", "POST", "/invoices/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -3779,7 +3854,10 @@ class AsyncInvoiceApi(AsyncNamespace):
         return await self._c._call("invoice.unconvertCredit", "POST", "/invoices/{id}/unconvert-credit", {"id": id}, None, None, options, 0)
 
     async def update(self, id: PathParam, body: InvoiceUpdateBody, **options: Unpack[RequestOptions]) -> InvoiceUpdateResult:
-        """``PATCH /invoices/{id}`` · ``invoice:write``"""
+        """``PATCH /invoices/{id}`` · ``invoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("invoice.update", "PATCH", "/invoices/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: InvoiceValidateBody, **options: Unpack[RequestOptions]) -> InvoiceValidateResult:

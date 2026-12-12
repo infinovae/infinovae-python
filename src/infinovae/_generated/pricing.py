@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._pager import AsyncPager, Pager
 from .._types import PathParam, RequestOptions
@@ -433,9 +434,9 @@ class PricingPriceRulesLastPriceApi(SyncNamespace):
 class PricingPriceRulesPriceListApi(SyncNamespace):
     """``client.pricing.price_rules.price_list``: operations of the ``pricing`` module."""
 
-    def get(self, query: PricingPriceRulesPriceListGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: PricingPriceRulesPriceListGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /price-rules/price-list`` · ``pricing:read``"""
-        self._c._call("pricing.priceRules.priceList.get", "GET", "/price-rules/price-list", {}, query, None, options, 16)
+        return self._c._call("pricing.priceRules.priceList.get", "GET", "/price-rules/price-list", {}, query, None, options, 16)
 
 
 class PricingPriceRulesSimulateApi(SyncNamespace):
@@ -538,9 +539,9 @@ class AsyncPricingPriceRulesLastPriceApi(AsyncNamespace):
 class AsyncPricingPriceRulesPriceListApi(AsyncNamespace):
     """``client.pricing.price_rules.price_list``: operations of the ``pricing`` module."""
 
-    async def get(self, query: PricingPriceRulesPriceListGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: PricingPriceRulesPriceListGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /price-rules/price-list`` · ``pricing:read``"""
-        await self._c._call("pricing.priceRules.priceList.get", "GET", "/price-rules/price-list", {}, query, None, options, 16)
+        return await self._c._call("pricing.priceRules.priceList.get", "GET", "/price-rules/price-list", {}, query, None, options, 16)
 
 
 class AsyncPricingPriceRulesSimulateApi(AsyncNamespace):

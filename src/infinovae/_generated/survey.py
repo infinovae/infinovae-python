@@ -9,6 +9,7 @@ from typing import Any, Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._pager import AsyncPager, Pager
 from .._types import PathParam, RequestOptions
@@ -511,9 +512,9 @@ class SurveyDuplicateApi(SyncNamespace):
 class SurveyExportApi(SyncNamespace):
     """``client.survey.export``: operations of the ``survey`` module."""
 
-    def get(self, id: PathParam, query: SurveyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: SurveyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /surveys/{id}/export`` · ``survey:read``"""
-        self._c._call("survey.export.get", "GET", "/surveys/{id}/export", {"id": id}, query, None, options, 16)
+        return self._c._call("survey.export.get", "GET", "/surveys/{id}/export", {"id": id}, query, None, options, 16)
 
 
 class SurveyInvitationsLinkApi(SyncNamespace):
@@ -735,9 +736,9 @@ class AsyncSurveyDuplicateApi(AsyncNamespace):
 class AsyncSurveyExportApi(AsyncNamespace):
     """``client.survey.export``: operations of the ``survey`` module."""
 
-    async def get(self, id: PathParam, query: SurveyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: SurveyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /surveys/{id}/export`` · ``survey:read``"""
-        await self._c._call("survey.export.get", "GET", "/surveys/{id}/export", {"id": id}, query, None, options, 16)
+        return await self._c._call("survey.export.get", "GET", "/surveys/{id}/export", {"id": id}, query, None, options, 16)
 
 
 class AsyncSurveyInvitationsLinkApi(AsyncNamespace):

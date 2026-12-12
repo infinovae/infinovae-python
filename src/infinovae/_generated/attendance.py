@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._types import PathParam, RequestOptions
 from ._schemas import (
@@ -1796,9 +1797,9 @@ class AttendanceLocksApi(SyncNamespace):
 class AttendanceMonthExportApi(SyncNamespace):
     """``client.attendance.month.export``: operations of the ``attendance`` module."""
 
-    def get(self, query: AttendanceMonthExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AttendanceMonthExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /attendance/month/export`` · ``attendance:export``"""
-        self._c._call("attendance.month.export.get", "GET", "/attendance/month/export", {}, query, None, options, 16)
+        return self._c._call("attendance.month.export.get", "GET", "/attendance/month/export", {}, query, None, options, 16)
 
 
 class AttendanceMonthApi(SyncNamespace):
@@ -1853,9 +1854,9 @@ class AttendancePeopleApi(SyncNamespace):
 class AttendancePhotoApi(SyncNamespace):
     """``client.attendance.photo``: operations of the ``attendance`` module."""
 
-    def get(self, id: PathParam, side: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, side: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /attendance/{id}/photo/{side}`` · ``attendance:read``"""
-        self._c._call("attendance.photo.get", "GET", "/attendance/{id}/photo/{side}", {"id": id, "side": side}, None, None, options, 0)
+        return self._c._call("attendance.photo.get", "GET", "/attendance/{id}/photo/{side}", {"id": id, "side": side}, None, None, options, 0)
 
 
 class AttendanceQrPostersApi(SyncNamespace):
@@ -2381,9 +2382,9 @@ class AsyncAttendanceLocksApi(AsyncNamespace):
 class AsyncAttendanceMonthExportApi(AsyncNamespace):
     """``client.attendance.month.export``: operations of the ``attendance`` module."""
 
-    async def get(self, query: AttendanceMonthExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AttendanceMonthExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /attendance/month/export`` · ``attendance:export``"""
-        await self._c._call("attendance.month.export.get", "GET", "/attendance/month/export", {}, query, None, options, 16)
+        return await self._c._call("attendance.month.export.get", "GET", "/attendance/month/export", {}, query, None, options, 16)
 
 
 class AsyncAttendanceMonthApi(AsyncNamespace):
@@ -2438,9 +2439,9 @@ class AsyncAttendancePeopleApi(AsyncNamespace):
 class AsyncAttendancePhotoApi(AsyncNamespace):
     """``client.attendance.photo``: operations of the ``attendance`` module."""
 
-    async def get(self, id: PathParam, side: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, side: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /attendance/{id}/photo/{side}`` · ``attendance:read``"""
-        await self._c._call("attendance.photo.get", "GET", "/attendance/{id}/photo/{side}", {"id": id, "side": side}, None, None, options, 0)
+        return await self._c._call("attendance.photo.get", "GET", "/attendance/{id}/photo/{side}", {"id": id, "side": side}, None, None, options, 0)
 
 
 class AsyncAttendanceQrPostersApi(AsyncNamespace):

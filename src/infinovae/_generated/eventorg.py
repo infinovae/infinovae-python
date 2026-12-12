@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._pager import AsyncPager, Pager
 from .._types import PathParam, RequestOptions
@@ -965,9 +966,9 @@ class EventorgOrganizedEventsAttendanceApi(SyncNamespace):
 class EventorgOrganizedEventsBadgesApi(SyncNamespace):
     """``client.eventorg.organized_events.badges``: operations of the ``eventorg`` module."""
 
-    def get(self, id: PathParam, query: EventorgOrganizedEventsBadgesGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: EventorgOrganizedEventsBadgesGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /organized-events/{id}/badges`` · ``eventorg:register``"""
-        self._c._call("eventorg.organizedEvents.badges.get", "GET", "/organized-events/{id}/badges", {"id": id}, query, None, options, 16)
+        return self._c._call("eventorg.organizedEvents.badges.get", "GET", "/organized-events/{id}/badges", {"id": id}, query, None, options, 16)
 
 
 class EventorgOrganizedEventsPeopleApi(SyncNamespace):
@@ -1433,9 +1434,9 @@ class AsyncEventorgOrganizedEventsAttendanceApi(AsyncNamespace):
 class AsyncEventorgOrganizedEventsBadgesApi(AsyncNamespace):
     """``client.eventorg.organized_events.badges``: operations of the ``eventorg`` module."""
 
-    async def get(self, id: PathParam, query: EventorgOrganizedEventsBadgesGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: EventorgOrganizedEventsBadgesGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /organized-events/{id}/badges`` · ``eventorg:register``"""
-        await self._c._call("eventorg.organizedEvents.badges.get", "GET", "/organized-events/{id}/badges", {"id": id}, query, None, options, 16)
+        return await self._c._call("eventorg.organizedEvents.badges.get", "GET", "/organized-events/{id}/badges", {"id": id}, query, None, options, 16)
 
 
 class AsyncEventorgOrganizedEventsPeopleApi(AsyncNamespace):

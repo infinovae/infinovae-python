@@ -1307,9 +1307,9 @@ class InterventionCertificateApi(SyncNamespace):
         """``POST /interventions/{id}/certificate`` · ``intervention:write``"""
         return self._c._call("intervention.certificate", "POST", "/interventions/{id}/certificate", {"id": id}, None, None, options, 0)
 
-    def get(self, id: PathParam, query: InterventionCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: InterventionCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /interventions/{id}/certificate`` · ``intervention:read``"""
-        self._c._call("intervention.certificate.get", "GET", "/interventions/{id}/certificate", {"id": id}, query, None, options, 16)
+        return self._c._call("intervention.certificate.get", "GET", "/interventions/{id}/certificate", {"id": id}, query, None, options, 16)
 
 
 class InterventionCheckMeasurementsApi(SyncNamespace):
@@ -2050,9 +2050,9 @@ class AsyncInterventionCertificateApi(AsyncNamespace):
         """``POST /interventions/{id}/certificate`` · ``intervention:write``"""
         return await self._c._call("intervention.certificate", "POST", "/interventions/{id}/certificate", {"id": id}, None, None, options, 0)
 
-    async def get(self, id: PathParam, query: InterventionCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: InterventionCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /interventions/{id}/certificate`` · ``intervention:read``"""
-        await self._c._call("intervention.certificate.get", "GET", "/interventions/{id}/certificate", {"id": id}, query, None, options, 16)
+        return await self._c._call("intervention.certificate.get", "GET", "/interventions/{id}/certificate", {"id": id}, query, None, options, 16)
 
 
 class AsyncInterventionCheckMeasurementsApi(AsyncNamespace):

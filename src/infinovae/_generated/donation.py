@@ -820,12 +820,12 @@ class DonationCategoryUsageApi(SyncNamespace):
 class DonationExportApi(SyncNamespace):
     """``client.donation.export``: operations of the ``donation`` module."""
 
-    def get(self, query: DonationExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: DonationExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /donations/export`` · ``donation:export``
 
         Not a paged list: answered whole.
         """
-        self._c._call("donation.export.get", "GET", "/donations/export", {}, query, None, options, 24)
+        return self._c._call("donation.export.get", "GET", "/donations/export", {}, query, None, options, 24)
 
 
 class DonationExportDataFieldsApi(SyncNamespace):
@@ -1207,12 +1207,12 @@ class AsyncDonationCategoryUsageApi(AsyncNamespace):
 class AsyncDonationExportApi(AsyncNamespace):
     """``client.donation.export``: operations of the ``donation`` module."""
 
-    async def get(self, query: DonationExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: DonationExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /donations/export`` · ``donation:export``
 
         Not a paged list: answered whole.
         """
-        await self._c._call("donation.export.get", "GET", "/donations/export", {}, query, None, options, 24)
+        return await self._c._call("donation.export.get", "GET", "/donations/export", {}, query, None, options, 24)
 
 
 class AsyncDonationExportDataFieldsApi(AsyncNamespace):

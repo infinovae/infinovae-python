@@ -137,7 +137,7 @@ class PricerequestCreateBodyLinesItemSection(TypedDict, total=False):
 class PricerequestCreateBodyLinesItemRental(TypedDict):
     unit: Literal["hour", "day", "week", "month"]
     count: int
-    base: int
+    base: int  # money, in minor units at scale 5
     rate: int
     extends: NotRequired[str | None]
     repriced: NotRequired[bool]
@@ -167,9 +167,9 @@ PricerequestCreateBodyLinesItemWork = TypedDict(
         "role": "Literal[\"work\", \"component\"]",
         "printMode": "NotRequired[Literal[\"all\", \"hidePrices\", \"hideQuantities\", \"workOnly\"]]",
         "priceForced": "NotRequired[bool]",
-        "reference": "NotRequired[int]",
+        "reference": "NotRequired[int]",  # quantity, in minor units at scale 3
         "indivisible": "NotRequired[bool]",
-        "perUnit": "NotRequired[int]",
+        "perUnit": "NotRequired[int]",  # quantity, in minor units at scale 3
         "fixed": "NotRequired[bool]",
         "optional": "NotRequired[bool]",
         "included": "NotRequired[bool]",
@@ -201,14 +201,14 @@ class PricerequestCreateBodyLinesItemEco(TypedDict):
     code: str
     scheme: NotRequired[str]
     product: NotRequired[str | None]
-    perUnit: NotRequired[int]
-    amount: NotRequired[int]
+    perUnit: NotRequired[int]  # quantity, in minor units at scale 3
+    amount: NotRequired[int]  # money, in minor units at scale 5
     organisation: NotRequired[str]
     upstream: NotRequired[bool]
 
 
 class PricerequestCreateBodyLinesItemCost(TypedDict):
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: NotRequired[Literal["cost", "average", "supplier", "manual", "purchase", "components", "work"]]
     at: NotRequired[str]
 
@@ -225,9 +225,9 @@ class PricerequestCreateBodyLinesItem(TypedDict):
     project: NotRequired[str | None]
     label: NotRequired[str]
     description: NotRequired[str]
-    quantity: NotRequired[int]
+    quantity: NotRequired[int]  # quantity, in minor units at scale 3
     unit: NotRequired[str]
-    unitPrice: NotRequired[int]
+    unitPrice: NotRequired[int]  # money, in minor units at scale 5
     discount: NotRequired[int]
     vatRate: NotRequired[str]
     selfAssessedVatRate: NotRequired[str | None]
@@ -334,7 +334,7 @@ class PricerequestImportColumnsGetQuery(TypedDict, total=False):
 class PricerequestLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class PricerequestLineDefaultsResult(TypedDict):
@@ -536,7 +536,7 @@ class PricerequestUpdateBodyLinesItemSection(TypedDict, total=False):
 class PricerequestUpdateBodyLinesItemRental(TypedDict):
     unit: Literal["hour", "day", "week", "month"]
     count: int
-    base: int
+    base: int  # money, in minor units at scale 5
     rate: int
     extends: NotRequired[str | None]
     repriced: NotRequired[bool]
@@ -566,9 +566,9 @@ PricerequestUpdateBodyLinesItemWork = TypedDict(
         "role": "Literal[\"work\", \"component\"]",
         "printMode": "NotRequired[Literal[\"all\", \"hidePrices\", \"hideQuantities\", \"workOnly\"]]",
         "priceForced": "NotRequired[bool]",
-        "reference": "NotRequired[int]",
+        "reference": "NotRequired[int]",  # quantity, in minor units at scale 3
         "indivisible": "NotRequired[bool]",
-        "perUnit": "NotRequired[int]",
+        "perUnit": "NotRequired[int]",  # quantity, in minor units at scale 3
         "fixed": "NotRequired[bool]",
         "optional": "NotRequired[bool]",
         "included": "NotRequired[bool]",
@@ -600,14 +600,14 @@ class PricerequestUpdateBodyLinesItemEco(TypedDict):
     code: str
     scheme: NotRequired[str]
     product: NotRequired[str | None]
-    perUnit: NotRequired[int]
-    amount: NotRequired[int]
+    perUnit: NotRequired[int]  # quantity, in minor units at scale 3
+    amount: NotRequired[int]  # money, in minor units at scale 5
     organisation: NotRequired[str]
     upstream: NotRequired[bool]
 
 
 class PricerequestUpdateBodyLinesItemCost(TypedDict):
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: NotRequired[Literal["cost", "average", "supplier", "manual", "purchase", "components", "work"]]
     at: NotRequired[str]
 
@@ -624,9 +624,9 @@ class PricerequestUpdateBodyLinesItem(TypedDict):
     project: NotRequired[str | None]
     label: NotRequired[str]
     description: NotRequired[str]
-    quantity: NotRequired[int]
+    quantity: NotRequired[int]  # quantity, in minor units at scale 3
     unit: NotRequired[str]
-    unitPrice: NotRequired[int]
+    unitPrice: NotRequired[int]  # money, in minor units at scale 5
     discount: NotRequired[int]
     vatRate: NotRequired[str]
     selfAssessedVatRate: NotRequired[str | None]
@@ -902,7 +902,10 @@ class PricerequestApi(SyncNamespace):
         return PricerequestCopyApi(self._c)
 
     def create(self, body: PricerequestCreateBody, **options: Unpack[RequestOptions]) -> PricerequestCreateResult:
-        """``POST /price-requests`` · ``pricerequest:write``"""
+        """``POST /price-requests`` · ``pricerequest:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("pricerequest.create", "POST", "/price-requests", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> PricerequestDeleteResult:
@@ -933,7 +936,10 @@ class PricerequestApi(SyncNamespace):
         return PricerequestImportApi(self._c)
 
     def line_defaults(self, id: PathParam, body: PricerequestLineDefaultsBody, **options: Unpack[RequestOptions]) -> PricerequestLineDefaultsResult:
-        """``POST /price-requests/{id}/line-defaults`` · ``pricerequest:write``"""
+        """``POST /price-requests/{id}/line-defaults`` · ``pricerequest:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("pricerequest.lineDefaults", "POST", "/price-requests/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -994,7 +1000,10 @@ class PricerequestApi(SyncNamespace):
         return self._c._call("pricerequest.reopen", "POST", "/price-requests/{id}/reopen", {"id": id}, None, body, options, 1)
 
     def update(self, id: PathParam, body: PricerequestUpdateBody, **options: Unpack[RequestOptions]) -> PricerequestUpdateResult:
-        """``PATCH /price-requests/{id}`` · ``pricerequest:write``"""
+        """``PATCH /price-requests/{id}`` · ``pricerequest:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("pricerequest.update", "PATCH", "/price-requests/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: PricerequestValidateBody, **options: Unpack[RequestOptions]) -> PricerequestValidateResult:
@@ -1228,7 +1237,10 @@ class AsyncPricerequestApi(AsyncNamespace):
         return AsyncPricerequestCopyApi(self._c)
 
     async def create(self, body: PricerequestCreateBody, **options: Unpack[RequestOptions]) -> PricerequestCreateResult:
-        """``POST /price-requests`` · ``pricerequest:write``"""
+        """``POST /price-requests`` · ``pricerequest:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("pricerequest.create", "POST", "/price-requests", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> PricerequestDeleteResult:
@@ -1259,7 +1271,10 @@ class AsyncPricerequestApi(AsyncNamespace):
         return AsyncPricerequestImportApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: PricerequestLineDefaultsBody, **options: Unpack[RequestOptions]) -> PricerequestLineDefaultsResult:
-        """``POST /price-requests/{id}/line-defaults`` · ``pricerequest:write``"""
+        """``POST /price-requests/{id}/line-defaults`` · ``pricerequest:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("pricerequest.lineDefaults", "POST", "/price-requests/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1320,7 +1335,10 @@ class AsyncPricerequestApi(AsyncNamespace):
         return await self._c._call("pricerequest.reopen", "POST", "/price-requests/{id}/reopen", {"id": id}, None, body, options, 1)
 
     async def update(self, id: PathParam, body: PricerequestUpdateBody, **options: Unpack[RequestOptions]) -> PricerequestUpdateResult:
-        """``PATCH /price-requests/{id}`` · ``pricerequest:write``"""
+        """``PATCH /price-requests/{id}`` · ``pricerequest:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("pricerequest.update", "PATCH", "/price-requests/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: PricerequestValidateBody, **options: Unpack[RequestOptions]) -> PricerequestValidateResult:

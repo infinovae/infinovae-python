@@ -5210,9 +5210,9 @@ class RealestateLeaseRevisionsApi(SyncNamespace):
 class RealestateLeasesAidsCertificateApi(SyncNamespace):
     """``client.realestate.leases.aids.certificate``: operations of the ``realestate`` module."""
 
-    def get(self, id: PathParam, aid: PathParam, query: RealestateLeasesAidsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, aid: PathParam, query: RealestateLeasesAidsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/aids/{aid}/certificate`` · ``realestate:read``"""
-        self._c._call("realestate.leases.aids.certificate.get", "GET", "/leases/{id}/aids/{aid}/certificate", {"id": id, "aid": aid}, query, None, options, 16)
+        return self._c._call("realestate.leases.aids.certificate.get", "GET", "/leases/{id}/aids/{aid}/certificate", {"id": id, "aid": aid}, query, None, options, 16)
 
 
 class RealestateLeasesAidsApi(SyncNamespace):
@@ -5362,9 +5362,9 @@ class RealestateLeasesDamagesApi(SyncNamespace):
 class RealestateLeasesDepositReceiptApi(SyncNamespace):
     """``client.realestate.leases.deposit_receipt``: operations of the ``realestate`` module."""
 
-    def get(self, id: PathParam, query: RealestateLeasesDepositReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: RealestateLeasesDepositReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/deposit-receipt`` · ``realestate:read``"""
-        self._c._call("realestate.leases.depositReceipt.get", "GET", "/leases/{id}/deposit-receipt", {"id": id}, query, None, options, 16)
+        return self._c._call("realestate.leases.depositReceipt.get", "GET", "/leases/{id}/deposit-receipt", {"id": id}, query, None, options, 16)
 
 
 class RealestateLeasesDepositReturnPdfApi(SyncNamespace):
@@ -5399,9 +5399,9 @@ class RealestateLeasesDepositReturnApi(SyncNamespace):
 class RealestateLeasesDuesNoticeApi(SyncNamespace):
     """``client.realestate.leases.dues.notice``: operations of the ``realestate`` module."""
 
-    def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesNoticeGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesNoticeGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/dues/{due}/notice`` · ``realestate:read``"""
-        self._c._call("realestate.leases.dues.notice.get", "GET", "/leases/{id}/dues/{due}/notice", {"id": id, "due": due}, query, None, options, 16)
+        return self._c._call("realestate.leases.dues.notice.get", "GET", "/leases/{id}/dues/{due}/notice", {"id": id, "due": due}, query, None, options, 16)
 
 
 class RealestateLeasesDuesPaymentsApi(SyncNamespace):
@@ -5419,9 +5419,9 @@ class RealestateLeasesDuesPaymentsApi(SyncNamespace):
 class RealestateLeasesDuesReceiptApi(SyncNamespace):
     """``client.realestate.leases.dues.receipt``: operations of the ``realestate`` module."""
 
-    def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/dues/{due}/receipt`` · ``realestate:read``"""
-        self._c._call("realestate.leases.dues.receipt.get", "GET", "/leases/{id}/dues/{due}/receipt", {"id": id, "due": due}, query, None, options, 16)
+        return self._c._call("realestate.leases.dues.receipt.get", "GET", "/leases/{id}/dues/{due}/receipt", {"id": id, "due": due}, query, None, options, 16)
 
 
 class RealestateLeasesDuesApi(SyncNamespace):
@@ -5633,9 +5633,9 @@ class RealestateLeasesRevisionApi(SyncNamespace):
 class RealestateLeasesRevisionsLetterApi(SyncNamespace):
     """``client.realestate.leases.revisions.letter``: operations of the ``realestate`` module."""
 
-    def get(self, id: PathParam, revision: PathParam, query: RealestateLeasesRevisionsLetterGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, revision: PathParam, query: RealestateLeasesRevisionsLetterGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/revisions/{revision}/letter`` · ``realestate:read``"""
-        self._c._call("realestate.leases.revisions.letter.get", "GET", "/leases/{id}/revisions/{revision}/letter", {"id": id, "revision": revision}, query, None, options, 16)
+        return self._c._call("realestate.leases.revisions.letter.get", "GET", "/leases/{id}/revisions/{revision}/letter", {"id": id, "revision": revision}, query, None, options, 16)
 
 
 class RealestateLeasesRevisionsApi(SyncNamespace):
@@ -6818,9 +6818,9 @@ class RealestateRepairRequestsApi(SyncNamespace):
 class RealestateResults2044CerfaApi(SyncNamespace):
     """``client.realestate.results._2044.cerfa``: operations of the ``realestate`` module."""
 
-    def get(self, query: RealestateResults2044CerfaGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: RealestateResults2044CerfaGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /realestate/results/2044/cerfa`` · ``realestate:read``"""
-        self._c._call("realestate.results.2044.cerfa.get", "GET", "/realestate/results/2044/cerfa", {}, query, None, options, 16)
+        return self._c._call("realestate.results.2044.cerfa.get", "GET", "/realestate/results/2044/cerfa", {}, query, None, options, 16)
 
 
 class RealestateResults2044PdfApi(SyncNamespace):
@@ -7233,9 +7233,9 @@ class AsyncRealestateLeaseRevisionsApi(AsyncNamespace):
 class AsyncRealestateLeasesAidsCertificateApi(AsyncNamespace):
     """``client.realestate.leases.aids.certificate``: operations of the ``realestate`` module."""
 
-    async def get(self, id: PathParam, aid: PathParam, query: RealestateLeasesAidsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, aid: PathParam, query: RealestateLeasesAidsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/aids/{aid}/certificate`` · ``realestate:read``"""
-        await self._c._call("realestate.leases.aids.certificate.get", "GET", "/leases/{id}/aids/{aid}/certificate", {"id": id, "aid": aid}, query, None, options, 16)
+        return await self._c._call("realestate.leases.aids.certificate.get", "GET", "/leases/{id}/aids/{aid}/certificate", {"id": id, "aid": aid}, query, None, options, 16)
 
 
 class AsyncRealestateLeasesAidsApi(AsyncNamespace):
@@ -7385,9 +7385,9 @@ class AsyncRealestateLeasesDamagesApi(AsyncNamespace):
 class AsyncRealestateLeasesDepositReceiptApi(AsyncNamespace):
     """``client.realestate.leases.deposit_receipt``: operations of the ``realestate`` module."""
 
-    async def get(self, id: PathParam, query: RealestateLeasesDepositReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: RealestateLeasesDepositReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/deposit-receipt`` · ``realestate:read``"""
-        await self._c._call("realestate.leases.depositReceipt.get", "GET", "/leases/{id}/deposit-receipt", {"id": id}, query, None, options, 16)
+        return await self._c._call("realestate.leases.depositReceipt.get", "GET", "/leases/{id}/deposit-receipt", {"id": id}, query, None, options, 16)
 
 
 class AsyncRealestateLeasesDepositReturnPdfApi(AsyncNamespace):
@@ -7422,9 +7422,9 @@ class AsyncRealestateLeasesDepositReturnApi(AsyncNamespace):
 class AsyncRealestateLeasesDuesNoticeApi(AsyncNamespace):
     """``client.realestate.leases.dues.notice``: operations of the ``realestate`` module."""
 
-    async def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesNoticeGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesNoticeGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/dues/{due}/notice`` · ``realestate:read``"""
-        await self._c._call("realestate.leases.dues.notice.get", "GET", "/leases/{id}/dues/{due}/notice", {"id": id, "due": due}, query, None, options, 16)
+        return await self._c._call("realestate.leases.dues.notice.get", "GET", "/leases/{id}/dues/{due}/notice", {"id": id, "due": due}, query, None, options, 16)
 
 
 class AsyncRealestateLeasesDuesPaymentsApi(AsyncNamespace):
@@ -7442,9 +7442,9 @@ class AsyncRealestateLeasesDuesPaymentsApi(AsyncNamespace):
 class AsyncRealestateLeasesDuesReceiptApi(AsyncNamespace):
     """``client.realestate.leases.dues.receipt``: operations of the ``realestate`` module."""
 
-    async def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, due: PathParam, query: RealestateLeasesDuesReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/dues/{due}/receipt`` · ``realestate:read``"""
-        await self._c._call("realestate.leases.dues.receipt.get", "GET", "/leases/{id}/dues/{due}/receipt", {"id": id, "due": due}, query, None, options, 16)
+        return await self._c._call("realestate.leases.dues.receipt.get", "GET", "/leases/{id}/dues/{due}/receipt", {"id": id, "due": due}, query, None, options, 16)
 
 
 class AsyncRealestateLeasesDuesApi(AsyncNamespace):
@@ -7656,9 +7656,9 @@ class AsyncRealestateLeasesRevisionApi(AsyncNamespace):
 class AsyncRealestateLeasesRevisionsLetterApi(AsyncNamespace):
     """``client.realestate.leases.revisions.letter``: operations of the ``realestate`` module."""
 
-    async def get(self, id: PathParam, revision: PathParam, query: RealestateLeasesRevisionsLetterGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, revision: PathParam, query: RealestateLeasesRevisionsLetterGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /leases/{id}/revisions/{revision}/letter`` · ``realestate:read``"""
-        await self._c._call("realestate.leases.revisions.letter.get", "GET", "/leases/{id}/revisions/{revision}/letter", {"id": id, "revision": revision}, query, None, options, 16)
+        return await self._c._call("realestate.leases.revisions.letter.get", "GET", "/leases/{id}/revisions/{revision}/letter", {"id": id, "revision": revision}, query, None, options, 16)
 
 
 class AsyncRealestateLeasesRevisionsApi(AsyncNamespace):
@@ -8841,9 +8841,9 @@ class AsyncRealestateRepairRequestsApi(AsyncNamespace):
 class AsyncRealestateResults2044CerfaApi(AsyncNamespace):
     """``client.realestate.results._2044.cerfa``: operations of the ``realestate`` module."""
 
-    async def get(self, query: RealestateResults2044CerfaGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: RealestateResults2044CerfaGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /realestate/results/2044/cerfa`` · ``realestate:read``"""
-        await self._c._call("realestate.results.2044.cerfa.get", "GET", "/realestate/results/2044/cerfa", {}, query, None, options, 16)
+        return await self._c._call("realestate.results.2044.cerfa.get", "GET", "/realestate/results/2044/cerfa", {}, query, None, options, 16)
 
 
 class AsyncRealestateResults2044PdfApi(AsyncNamespace):

@@ -622,9 +622,9 @@ class MailingPeopleApi(SyncNamespace):
 class MailingRecipientsExportApi(SyncNamespace):
     """``client.mailing.recipients.export``: operations of the ``mailing`` module."""
 
-    def get(self, id: PathParam, query: MailingRecipientsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: MailingRecipientsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /mailings/{id}/recipients/export`` · ``mailing:read``"""
-        self._c._call("mailing.recipients.export.get", "GET", "/mailings/{id}/recipients/export", {"id": id}, query, None, options, 16)
+        return self._c._call("mailing.recipients.export.get", "GET", "/mailings/{id}/recipients/export", {"id": id}, query, None, options, 16)
 
 
 class MailingRecipientsApi(SyncNamespace):
@@ -949,9 +949,9 @@ class AsyncMailingPeopleApi(AsyncNamespace):
 class AsyncMailingRecipientsExportApi(AsyncNamespace):
     """``client.mailing.recipients.export``: operations of the ``mailing`` module."""
 
-    async def get(self, id: PathParam, query: MailingRecipientsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: MailingRecipientsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /mailings/{id}/recipients/export`` · ``mailing:read``"""
-        await self._c._call("mailing.recipients.export.get", "GET", "/mailings/{id}/recipients/export", {"id": id}, query, None, options, 16)
+        return await self._c._call("mailing.recipients.export.get", "GET", "/mailings/{id}/recipients/export", {"id": id}, query, None, options, 16)
 
 
 class AsyncMailingRecipientsApi(AsyncNamespace):

@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._types import PathParam, RequestOptions
 
@@ -118,9 +119,9 @@ class MarginMonthlyApi(SyncNamespace):
 class MarginReportExportApi(SyncNamespace):
     """``client.margin.report.export``: operations of the ``margin`` module."""
 
-    def get(self, query: MarginReportExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: MarginReportExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /margins/report/export`` · ``margin:read``"""
-        self._c._call("margin.report.export.get", "GET", "/margins/report/export", {}, query, None, options, 16)
+        return self._c._call("margin.report.export.get", "GET", "/margins/report/export", {}, query, None, options, 16)
 
 
 class MarginReportApi(SyncNamespace):
@@ -161,9 +162,9 @@ class AsyncMarginMonthlyApi(AsyncNamespace):
 class AsyncMarginReportExportApi(AsyncNamespace):
     """``client.margin.report.export``: operations of the ``margin`` module."""
 
-    async def get(self, query: MarginReportExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: MarginReportExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /margins/report/export`` · ``margin:read``"""
-        await self._c._call("margin.report.export.get", "GET", "/margins/report/export", {}, query, None, options, 16)
+        return await self._c._call("margin.report.export.get", "GET", "/margins/report/export", {}, query, None, options, 16)
 
 
 class AsyncMarginReportApi(AsyncNamespace):

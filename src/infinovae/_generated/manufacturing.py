@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._pager import AsyncPager, Pager
 from .._types import PathParam, RequestOptions
@@ -820,9 +821,9 @@ class ManufacturingBomsRecordLabelsApi(SyncNamespace):
 class ManufacturingBomsSheetApi(SyncNamespace):
     """``client.manufacturing.boms.sheet``: operations of the ``manufacturing`` module."""
 
-    def get(self, id: PathParam, query: ManufacturingBomsSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: ManufacturingBomsSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /boms/{id}/sheet`` · ``manufacturing:read``"""
-        self._c._call("manufacturing.boms.sheet.get", "GET", "/boms/{id}/sheet", {"id": id}, query, None, options, 16)
+        return self._c._call("manufacturing.boms.sheet.get", "GET", "/boms/{id}/sheet", {"id": id}, query, None, options, 16)
 
 
 class ManufacturingBomsApi(SyncNamespace):
@@ -947,9 +948,9 @@ class ManufacturingOrdersRunsApi(SyncNamespace):
 class ManufacturingOrdersSheetApi(SyncNamespace):
     """``client.manufacturing.orders.sheet``: operations of the ``manufacturing`` module."""
 
-    def get(self, id: PathParam, query: ManufacturingOrdersSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: ManufacturingOrdersSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /manufacturing-orders/{id}/sheet`` · ``manufacturing:read``"""
-        self._c._call("manufacturing.orders.sheet.get", "GET", "/manufacturing-orders/{id}/sheet", {"id": id}, query, None, options, 16)
+        return self._c._call("manufacturing.orders.sheet.get", "GET", "/manufacturing-orders/{id}/sheet", {"id": id}, query, None, options, 16)
 
 
 class ManufacturingOrdersStatsApi(SyncNamespace):
@@ -1151,9 +1152,9 @@ class AsyncManufacturingBomsRecordLabelsApi(AsyncNamespace):
 class AsyncManufacturingBomsSheetApi(AsyncNamespace):
     """``client.manufacturing.boms.sheet``: operations of the ``manufacturing`` module."""
 
-    async def get(self, id: PathParam, query: ManufacturingBomsSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: ManufacturingBomsSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /boms/{id}/sheet`` · ``manufacturing:read``"""
-        await self._c._call("manufacturing.boms.sheet.get", "GET", "/boms/{id}/sheet", {"id": id}, query, None, options, 16)
+        return await self._c._call("manufacturing.boms.sheet.get", "GET", "/boms/{id}/sheet", {"id": id}, query, None, options, 16)
 
 
 class AsyncManufacturingBomsApi(AsyncNamespace):
@@ -1278,9 +1279,9 @@ class AsyncManufacturingOrdersRunsApi(AsyncNamespace):
 class AsyncManufacturingOrdersSheetApi(AsyncNamespace):
     """``client.manufacturing.orders.sheet``: operations of the ``manufacturing`` module."""
 
-    async def get(self, id: PathParam, query: ManufacturingOrdersSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: ManufacturingOrdersSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /manufacturing-orders/{id}/sheet`` · ``manufacturing:read``"""
-        await self._c._call("manufacturing.orders.sheet.get", "GET", "/manufacturing-orders/{id}/sheet", {"id": id}, query, None, options, 16)
+        return await self._c._call("manufacturing.orders.sheet.get", "GET", "/manufacturing-orders/{id}/sheet", {"id": id}, query, None, options, 16)
 
 
 class AsyncManufacturingOrdersStatsApi(AsyncNamespace):

@@ -285,7 +285,7 @@ class ContractIssuerSignatureRemoveResult(TypedDict):
 class ContractLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class ContractLineDefaultsResult(TypedDict):
@@ -947,7 +947,10 @@ class ContractServicesApi(SyncNamespace):
     """``client.contract.services``: operations of the ``contract`` module."""
 
     def __call__(self, id: PathParam, body: ContractServicesBody, **options: Unpack[RequestOptions]) -> ContractServicesResult:
-        """``POST /contracts/{id}/services`` · ``contract:activate``"""
+        """``POST /contracts/{id}/services`` · ``contract:activate``
+
+        In minor units (``Money``): ``line.quantity`` (quantity, scale 3), ``line.unitPrice`` (amount, scale 5), ``line.rental.base`` (amount, scale 5), ``line.work.reference`` (quantity, scale 3), ``line.work.perUnit`` (quantity, scale 3), ``line.eco.perUnit`` (quantity, scale 3), ``line.eco.amount`` (amount, scale 5), ``line.cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("contract.services", "POST", "/contracts/{id}/services", {"id": id}, None, body, options, 1)
 
     def list(self, query: ContractServicesListQuery | None = None, **options: Unpack[RequestOptions]) -> ContractServicesListResult:
@@ -1002,7 +1005,10 @@ class ContractApi(SyncNamespace):
         return self._c._call("contract.closeAll", "POST", "/contracts/{id}/close-all", {"id": id}, None, body, options, 1)
 
     def create(self, body: ContractCreateBody, **options: Unpack[RequestOptions]) -> ContractCreateResult:
-        """``POST /contracts`` · ``contract:write``"""
+        """``POST /contracts`` · ``contract:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("contract.create", "POST", "/contracts", {}, None, body, options, 1)
 
     @cached_property
@@ -1062,7 +1068,10 @@ class ContractApi(SyncNamespace):
         return ContractIssuerSignatureApi(self._c)
 
     def line_defaults(self, id: PathParam, body: ContractLineDefaultsBody, **options: Unpack[RequestOptions]) -> ContractLineDefaultsResult:
-        """``POST /contracts/{id}/line-defaults`` · ``contract:write``"""
+        """``POST /contracts/{id}/line-defaults`` · ``contract:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("contract.lineDefaults", "POST", "/contracts/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1143,7 +1152,10 @@ class ContractApi(SyncNamespace):
         return ContractStatsApi(self._c)
 
     def update(self, id: PathParam, body: ContractUpdateBody, **options: Unpack[RequestOptions]) -> ContractUpdateResult:
-        """``PATCH /contracts/{id}`` · ``contract:write``"""
+        """``PATCH /contracts/{id}`` · ``contract:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("contract.update", "PATCH", "/contracts/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: ContractValidateBody, **options: Unpack[RequestOptions]) -> ContractValidateResult:
@@ -1430,7 +1442,10 @@ class AsyncContractServicesApi(AsyncNamespace):
     """``client.contract.services``: operations of the ``contract`` module."""
 
     async def __call__(self, id: PathParam, body: ContractServicesBody, **options: Unpack[RequestOptions]) -> ContractServicesResult:
-        """``POST /contracts/{id}/services`` · ``contract:activate``"""
+        """``POST /contracts/{id}/services`` · ``contract:activate``
+
+        In minor units (``Money``): ``line.quantity`` (quantity, scale 3), ``line.unitPrice`` (amount, scale 5), ``line.rental.base`` (amount, scale 5), ``line.work.reference`` (quantity, scale 3), ``line.work.perUnit`` (quantity, scale 3), ``line.eco.perUnit`` (quantity, scale 3), ``line.eco.amount`` (amount, scale 5), ``line.cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("contract.services", "POST", "/contracts/{id}/services", {"id": id}, None, body, options, 1)
 
     async def list(self, query: ContractServicesListQuery | None = None, **options: Unpack[RequestOptions]) -> ContractServicesListResult:
@@ -1485,7 +1500,10 @@ class AsyncContractApi(AsyncNamespace):
         return await self._c._call("contract.closeAll", "POST", "/contracts/{id}/close-all", {"id": id}, None, body, options, 1)
 
     async def create(self, body: ContractCreateBody, **options: Unpack[RequestOptions]) -> ContractCreateResult:
-        """``POST /contracts`` · ``contract:write``"""
+        """``POST /contracts`` · ``contract:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("contract.create", "POST", "/contracts", {}, None, body, options, 1)
 
     @cached_property
@@ -1545,7 +1563,10 @@ class AsyncContractApi(AsyncNamespace):
         return AsyncContractIssuerSignatureApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: ContractLineDefaultsBody, **options: Unpack[RequestOptions]) -> ContractLineDefaultsResult:
-        """``POST /contracts/{id}/line-defaults`` · ``contract:write``"""
+        """``POST /contracts/{id}/line-defaults`` · ``contract:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("contract.lineDefaults", "POST", "/contracts/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1626,7 +1647,10 @@ class AsyncContractApi(AsyncNamespace):
         return AsyncContractStatsApi(self._c)
 
     async def update(self, id: PathParam, body: ContractUpdateBody, **options: Unpack[RequestOptions]) -> ContractUpdateResult:
-        """``PATCH /contracts/{id}`` · ``contract:write``"""
+        """``PATCH /contracts/{id}`` · ``contract:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("contract.update", "PATCH", "/contracts/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: ContractValidateBody, **options: Unpack[RequestOptions]) -> ContractValidateResult:

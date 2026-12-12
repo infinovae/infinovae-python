@@ -261,7 +261,7 @@ class QuoteLineDefaultsBodyRental(TypedDict):
 class QuoteLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     rental: QuoteLineDefaultsBodyRental
 
 
@@ -472,8 +472,8 @@ class QuoteStatsGetQuery(TypedDict, total=False):
 
 class QuoteStatsGetResultDataMonthsItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
     count: int
     previousCount: int
 
@@ -487,9 +487,9 @@ class QuoteStatsGetResultDataStatusesItem(TypedDict):
     currency: str
     status: str
     count: int
-    net: int
+    net: int  # money, in minor units at scale 2
     billed: int
-    billedNet: int
+    billedNet: int  # money, in minor units at scale 2
 
 
 class QuoteStatsGetResultData(TypedDict):
@@ -510,8 +510,8 @@ class QuoteStatsMonthlyListQuery(TypedDict, total=False):
 
 class QuoteStatsMonthlyListResultDataItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
     count: int
     previousCount: int
 
@@ -664,9 +664,9 @@ class QuoteCreatorsApi(SyncNamespace):
 class QuoteDpgfApi(SyncNamespace):
     """``client.quote.dpgf``: operations of the ``quote`` module."""
 
-    def get(self, id: PathParam, query: QuoteDpgfGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: QuoteDpgfGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /quotes/{id}/dpgf`` · ``quote:read``"""
-        self._c._call("quote.dpgf.get", "GET", "/quotes/{id}/dpgf", {"id": id}, query, None, options, 16)
+        return self._c._call("quote.dpgf.get", "GET", "/quotes/{id}/dpgf", {"id": id}, query, None, options, 16)
 
 
 class QuoteDuplicateApi(SyncNamespace):
@@ -780,9 +780,9 @@ class QuotePdfApi(SyncNamespace):
 class QuoteProformaApi(SyncNamespace):
     """``client.quote.proforma``: operations of the ``quote`` module."""
 
-    def get(self, id: PathParam, query: QuoteProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: QuoteProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /quotes/{id}/proforma`` · ``quote:read``"""
-        self._c._call("quote.proforma.get", "GET", "/quotes/{id}/proforma", {"id": id}, query, None, options, 16)
+        return self._c._call("quote.proforma.get", "GET", "/quotes/{id}/proforma", {"id": id}, query, None, options, 16)
 
 
 class QuoteProjectLinksApi(SyncNamespace):
@@ -889,7 +889,10 @@ class QuoteApi(SyncNamespace):
         return self._c._call("quote.close", "POST", "/quotes/{id}/close", {"id": id}, None, body, options, 1)
 
     def create(self, body: QuoteCreateBody, **options: Unpack[RequestOptions]) -> QuoteCreateResult:
-        """``POST /quotes`` · ``quote:write``"""
+        """``POST /quotes`` · ``quote:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("quote.create", "POST", "/quotes", {}, None, body, options, 1)
 
     @cached_property
@@ -939,7 +942,10 @@ class QuoteApi(SyncNamespace):
         return QuoteIssuerSignatureApi(self._c)
 
     def line_defaults(self, id: PathParam, body: QuoteLineDefaultsBody, **options: Unpack[RequestOptions]) -> QuoteLineDefaultsResult:
-        """``POST /quotes/{id}/line-defaults`` · ``quote:write``"""
+        """``POST /quotes/{id}/line-defaults`` · ``quote:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("quote.lineDefaults", "POST", "/quotes/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1020,7 +1026,10 @@ class QuoteApi(SyncNamespace):
         return QuoteTransferApi(self._c)
 
     def update(self, id: PathParam, body: QuoteUpdateBody, **options: Unpack[RequestOptions]) -> QuoteUpdateResult:
-        """``PATCH /quotes/{id}`` · ``quote:write``"""
+        """``PATCH /quotes/{id}`` · ``quote:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("quote.update", "PATCH", "/quotes/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: QuoteValidateBody, **options: Unpack[RequestOptions]) -> QuoteValidateResult:
@@ -1101,9 +1110,9 @@ class AsyncQuoteCreatorsApi(AsyncNamespace):
 class AsyncQuoteDpgfApi(AsyncNamespace):
     """``client.quote.dpgf``: operations of the ``quote`` module."""
 
-    async def get(self, id: PathParam, query: QuoteDpgfGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: QuoteDpgfGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /quotes/{id}/dpgf`` · ``quote:read``"""
-        await self._c._call("quote.dpgf.get", "GET", "/quotes/{id}/dpgf", {"id": id}, query, None, options, 16)
+        return await self._c._call("quote.dpgf.get", "GET", "/quotes/{id}/dpgf", {"id": id}, query, None, options, 16)
 
 
 class AsyncQuoteDuplicateApi(AsyncNamespace):
@@ -1217,9 +1226,9 @@ class AsyncQuotePdfApi(AsyncNamespace):
 class AsyncQuoteProformaApi(AsyncNamespace):
     """``client.quote.proforma``: operations of the ``quote`` module."""
 
-    async def get(self, id: PathParam, query: QuoteProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: QuoteProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /quotes/{id}/proforma`` · ``quote:read``"""
-        await self._c._call("quote.proforma.get", "GET", "/quotes/{id}/proforma", {"id": id}, query, None, options, 16)
+        return await self._c._call("quote.proforma.get", "GET", "/quotes/{id}/proforma", {"id": id}, query, None, options, 16)
 
 
 class AsyncQuoteProjectLinksApi(AsyncNamespace):
@@ -1326,7 +1335,10 @@ class AsyncQuoteApi(AsyncNamespace):
         return await self._c._call("quote.close", "POST", "/quotes/{id}/close", {"id": id}, None, body, options, 1)
 
     async def create(self, body: QuoteCreateBody, **options: Unpack[RequestOptions]) -> QuoteCreateResult:
-        """``POST /quotes`` · ``quote:write``"""
+        """``POST /quotes`` · ``quote:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("quote.create", "POST", "/quotes", {}, None, body, options, 1)
 
     @cached_property
@@ -1376,7 +1388,10 @@ class AsyncQuoteApi(AsyncNamespace):
         return AsyncQuoteIssuerSignatureApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: QuoteLineDefaultsBody, **options: Unpack[RequestOptions]) -> QuoteLineDefaultsResult:
-        """``POST /quotes/{id}/line-defaults`` · ``quote:write``"""
+        """``POST /quotes/{id}/line-defaults`` · ``quote:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("quote.lineDefaults", "POST", "/quotes/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1457,7 +1472,10 @@ class AsyncQuoteApi(AsyncNamespace):
         return AsyncQuoteTransferApi(self._c)
 
     async def update(self, id: PathParam, body: QuoteUpdateBody, **options: Unpack[RequestOptions]) -> QuoteUpdateResult:
-        """``PATCH /quotes/{id}`` · ``quote:write``"""
+        """``PATCH /quotes/{id}`` · ``quote:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("quote.update", "PATCH", "/quotes/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: QuoteValidateBody, **options: Unpack[RequestOptions]) -> QuoteValidateResult:

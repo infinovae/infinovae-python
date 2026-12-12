@@ -60,9 +60,9 @@ class PrivacyRetentionPreviewGetResult(TypedDict):
 class PrivacyExportApi(SyncNamespace):
     """``client.privacy.export``: operations of the ``privacy`` module."""
 
-    def get(self, target: PathParam, id: PathParam, query: PrivacyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, target: PathParam, id: PathParam, query: PrivacyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> str:
         """``GET /privacy/{target}/{id}/export`` · ``privacy:export``"""
-        self._c._call("privacy.export.get", "GET", "/privacy/{target}/{id}/export", {"target": target, "id": id}, query, None, options, 16)
+        return self._c._call("privacy.export.get", "GET", "/privacy/{target}/{id}/export", {"target": target, "id": id}, query, None, options, 16)
 
 
 class PrivacyRegisterApi(SyncNamespace):
@@ -112,9 +112,9 @@ class PrivacyApi(SyncNamespace):
 class AsyncPrivacyExportApi(AsyncNamespace):
     """``client.privacy.export``: operations of the ``privacy`` module."""
 
-    async def get(self, target: PathParam, id: PathParam, query: PrivacyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, target: PathParam, id: PathParam, query: PrivacyExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> str:
         """``GET /privacy/{target}/{id}/export`` · ``privacy:export``"""
-        await self._c._call("privacy.export.get", "GET", "/privacy/{target}/{id}/export", {"target": target, "id": id}, query, None, options, 16)
+        return await self._c._call("privacy.export.get", "GET", "/privacy/{target}/{id}/export", {"target": target, "id": id}, query, None, options, 16)
 
 
 class AsyncPrivacyRegisterApi(AsyncNamespace):

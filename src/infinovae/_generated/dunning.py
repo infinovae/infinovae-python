@@ -244,9 +244,9 @@ class DunningPenaltiesApi(SyncNamespace):
 class DunningStatementApi(SyncNamespace):
     """``client.dunning.statement``: operations of the ``dunning`` module."""
 
-    def get(self, query: DunningStatementGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: DunningStatementGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /dunning/statement`` · ``dunning:read``"""
-        self._c._call("dunning.statement.get", "GET", "/dunning/statement", {}, query, None, options, 16)
+        return self._c._call("dunning.statement.get", "GET", "/dunning/statement", {}, query, None, options, 16)
 
 
 class DunningStatsApi(SyncNamespace):
@@ -338,9 +338,9 @@ class AsyncDunningPenaltiesApi(AsyncNamespace):
 class AsyncDunningStatementApi(AsyncNamespace):
     """``client.dunning.statement``: operations of the ``dunning`` module."""
 
-    async def get(self, query: DunningStatementGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: DunningStatementGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /dunning/statement`` · ``dunning:read``"""
-        await self._c._call("dunning.statement.get", "GET", "/dunning/statement", {}, query, None, options, 16)
+        return await self._c._call("dunning.statement.get", "GET", "/dunning/statement", {}, query, None, options, 16)
 
 
 class AsyncDunningStatsApi(AsyncNamespace):

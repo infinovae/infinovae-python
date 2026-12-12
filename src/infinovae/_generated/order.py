@@ -273,7 +273,7 @@ class OrderLineDefaultsBodyRental(TypedDict):
 class OrderLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     rental: OrderLineDefaultsBodyRental
 
 
@@ -436,8 +436,8 @@ class OrderListResultDataItem(TypedDict):
     bankAccount: str | None
     bankAccountLabel: str
     version: int
-    billedNet: int
-    unbilledNet: int | None
+    billedNet: int  # money, in minor units at scale 2
+    unbilledNet: int | None  # money, in minor units at scale 2
 
 
 class OrderListResultMeta(TypedDict):
@@ -580,8 +580,8 @@ class OrderListItem(TypedDict):
     bankAccount: str | None
     bankAccountLabel: str
     version: int
-    billedNet: int
-    unbilledNet: int | None
+    billedNet: int  # money, in minor units at scale 2
+    unbilledNet: int | None  # money, in minor units at scale 2
 
 
 class OrderOriginalPdfBody(TypedDict):
@@ -748,8 +748,8 @@ class OrderStatsGetQuery(TypedDict, total=False):
 
 class OrderStatsGetResultDataMonthsItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
     count: int
     previousCount: int
 
@@ -763,9 +763,9 @@ class OrderStatsGetResultDataStatusesItem(TypedDict):
     currency: str
     status: str
     count: int
-    net: int
+    net: int  # money, in minor units at scale 2
     billed: int
-    billedNet: int
+    billedNet: int  # money, in minor units at scale 2
 
 
 class OrderStatsGetResultData(TypedDict):
@@ -786,8 +786,8 @@ class OrderStatsMonthlyListQuery(TypedDict, total=False):
 
 class OrderStatsMonthlyListResultDataItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
     count: int
     previousCount: int
 
@@ -1047,9 +1047,9 @@ class OrderPdfApi(SyncNamespace):
 class OrderProformaApi(SyncNamespace):
     """``client.order.proforma``: operations of the ``order`` module."""
 
-    def get(self, id: PathParam, query: OrderProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: OrderProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /orders/{id}/proforma`` · ``order:read``"""
-        self._c._call("order.proforma.get", "GET", "/orders/{id}/proforma", {"id": id}, query, None, options, 16)
+        return self._c._call("order.proforma.get", "GET", "/orders/{id}/proforma", {"id": id}, query, None, options, 16)
 
 
 class OrderProjectLinksApi(SyncNamespace):
@@ -1149,7 +1149,10 @@ class OrderApi(SyncNamespace):
         return OrderCategoryUsageApi(self._c)
 
     def create(self, body: OrderCreateBody, **options: Unpack[RequestOptions]) -> OrderCreateResult:
-        """``POST /orders`` · ``order:write``"""
+        """``POST /orders`` · ``order:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("order.create", "POST", "/orders", {}, None, body, options, 1)
 
     @cached_property
@@ -1203,7 +1206,10 @@ class OrderApi(SyncNamespace):
         return OrderIssuerSignatureApi(self._c)
 
     def line_defaults(self, id: PathParam, body: OrderLineDefaultsBody, **options: Unpack[RequestOptions]) -> OrderLineDefaultsResult:
-        """``POST /orders/{id}/line-defaults`` · ``order:write``"""
+        """``POST /orders/{id}/line-defaults`` · ``order:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("order.lineDefaults", "POST", "/orders/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1279,7 +1285,10 @@ class OrderApi(SyncNamespace):
         return OrderStatsApi(self._c)
 
     def update(self, id: PathParam, body: OrderUpdateBody, **options: Unpack[RequestOptions]) -> OrderUpdateResult:
-        """``PATCH /orders/{id}`` · ``order:write``"""
+        """``PATCH /orders/{id}`` · ``order:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("order.update", "PATCH", "/orders/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: OrderValidateBody, **options: Unpack[RequestOptions]) -> OrderValidateResult:
@@ -1484,9 +1493,9 @@ class AsyncOrderPdfApi(AsyncNamespace):
 class AsyncOrderProformaApi(AsyncNamespace):
     """``client.order.proforma``: operations of the ``order`` module."""
 
-    async def get(self, id: PathParam, query: OrderProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: OrderProformaGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /orders/{id}/proforma`` · ``order:read``"""
-        await self._c._call("order.proforma.get", "GET", "/orders/{id}/proforma", {"id": id}, query, None, options, 16)
+        return await self._c._call("order.proforma.get", "GET", "/orders/{id}/proforma", {"id": id}, query, None, options, 16)
 
 
 class AsyncOrderProjectLinksApi(AsyncNamespace):
@@ -1586,7 +1595,10 @@ class AsyncOrderApi(AsyncNamespace):
         return AsyncOrderCategoryUsageApi(self._c)
 
     async def create(self, body: OrderCreateBody, **options: Unpack[RequestOptions]) -> OrderCreateResult:
-        """``POST /orders`` · ``order:write``"""
+        """``POST /orders`` · ``order:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("order.create", "POST", "/orders", {}, None, body, options, 1)
 
     @cached_property
@@ -1640,7 +1652,10 @@ class AsyncOrderApi(AsyncNamespace):
         return AsyncOrderIssuerSignatureApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: OrderLineDefaultsBody, **options: Unpack[RequestOptions]) -> OrderLineDefaultsResult:
-        """``POST /orders/{id}/line-defaults`` · ``order:write``"""
+        """``POST /orders/{id}/line-defaults`` · ``order:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("order.lineDefaults", "POST", "/orders/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1716,7 +1731,10 @@ class AsyncOrderApi(AsyncNamespace):
         return AsyncOrderStatsApi(self._c)
 
     async def update(self, id: PathParam, body: OrderUpdateBody, **options: Unpack[RequestOptions]) -> OrderUpdateResult:
-        """``PATCH /orders/{id}`` · ``order:write``"""
+        """``PATCH /orders/{id}`` · ``order:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("order.update", "PATCH", "/orders/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: OrderValidateBody, **options: Unpack[RequestOptions]) -> OrderValidateResult:

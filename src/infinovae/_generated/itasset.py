@@ -1647,6 +1647,12 @@ class ItassetHolderChoicesListResult(TypedDict):
     data: list[ItassetHolderChoicesListResultDataItem]
 
 
+ItassetInventoryCreateResult: TypeAlias = "str | File"
+
+
+ItassetInventoryGetResult: TypeAlias = "str | File"
+
+
 class ItassetInventoryAddressesCreateBodyBasic(TypedDict):
     user: str
     password: NotRequired[str]
@@ -1945,6 +1951,9 @@ class ItassetReceiptsListResultDataItem(TypedDict):
 
 class ItassetReceiptsListResult(TypedDict):
     data: list[ItassetReceiptsListResultDataItem]
+
+
+ItassetReceiptsPayloadGetResult: TypeAlias = "str | File"
 
 
 class ItassetReceiptsReplayResultDataOutcome(TypedDict):
@@ -2380,13 +2389,13 @@ class ItassetHolderChoicesApi(SyncNamespace):
 class ItassetInventoryApi(SyncNamespace):
     """``client.itasset.inventory``: operations of the ``itasset`` module."""
 
-    def create(self, token: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def create(self, token: PathParam, **options: Unpack[RequestOptions]) -> ItassetInventoryCreateResult:
         """``POST /itasset/inventory/{token}``"""
-        self._c._call("itasset.inventory.create", "POST", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
+        return self._c._call("itasset.inventory.create", "POST", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
 
-    def get(self, token: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, token: PathParam, **options: Unpack[RequestOptions]) -> ItassetInventoryGetResult:
         """``GET /itasset/inventory/{token}``"""
-        self._c._call("itasset.inventory.get", "GET", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
+        return self._c._call("itasset.inventory.get", "GET", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
 
 
 class ItassetInventoryAddressesApi(SyncNamespace):
@@ -2457,9 +2466,9 @@ class ItassetPendingApi(SyncNamespace):
 class ItassetReceiptsPayloadApi(SyncNamespace):
     """``client.itasset.receipts.payload``: operations of the ``itasset`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> ItassetReceiptsPayloadGetResult:
         """``GET /itasset/receipts/{id}/payload`` · ``itasset:write``"""
-        self._c._call("itasset.receipts.payload.get", "GET", "/itasset/receipts/{id}/payload", {"id": id}, None, None, options, 0)
+        return self._c._call("itasset.receipts.payload.get", "GET", "/itasset/receipts/{id}/payload", {"id": id}, None, None, options, 0)
 
 
 class ItassetReceiptsApi(SyncNamespace):
@@ -2840,13 +2849,13 @@ class AsyncItassetHolderChoicesApi(AsyncNamespace):
 class AsyncItassetInventoryApi(AsyncNamespace):
     """``client.itasset.inventory``: operations of the ``itasset`` module."""
 
-    async def create(self, token: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def create(self, token: PathParam, **options: Unpack[RequestOptions]) -> ItassetInventoryCreateResult:
         """``POST /itasset/inventory/{token}``"""
-        await self._c._call("itasset.inventory.create", "POST", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
+        return await self._c._call("itasset.inventory.create", "POST", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
 
-    async def get(self, token: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, token: PathParam, **options: Unpack[RequestOptions]) -> ItassetInventoryGetResult:
         """``GET /itasset/inventory/{token}``"""
-        await self._c._call("itasset.inventory.get", "GET", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
+        return await self._c._call("itasset.inventory.get", "GET", "/itasset/inventory/{token}", {"token": token}, None, None, options, 0)
 
 
 class AsyncItassetInventoryAddressesApi(AsyncNamespace):
@@ -2917,9 +2926,9 @@ class AsyncItassetPendingApi(AsyncNamespace):
 class AsyncItassetReceiptsPayloadApi(AsyncNamespace):
     """``client.itasset.receipts.payload``: operations of the ``itasset`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> ItassetReceiptsPayloadGetResult:
         """``GET /itasset/receipts/{id}/payload`` · ``itasset:write``"""
-        await self._c._call("itasset.receipts.payload.get", "GET", "/itasset/receipts/{id}/payload", {"id": id}, None, None, options, 0)
+        return await self._c._call("itasset.receipts.payload.get", "GET", "/itasset/receipts/{id}/payload", {"id": id}, None, None, options, 0)
 
 
 class AsyncItassetReceiptsApi(AsyncNamespace):

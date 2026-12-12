@@ -42,14 +42,14 @@ class StockAtDateListResultDataItem(TypedDict):
     product: str
     ref: str
     label: str
-    current: int
-    quantity: int
-    incoming: int
-    outgoing: int
-    reserved: int
+    current: int  # quantity, in minor units at scale 3
+    quantity: int  # quantity, in minor units at scale 3
+    incoming: int  # quantity, in minor units at scale 3
+    outgoing: int  # quantity, in minor units at scale 3
+    reserved: int  # quantity, in minor units at scale 3
     movements: int
-    averageCost: int
-    value: int
+    averageCost: int  # money, in minor units at scale 5
+    value: int  # money, in minor units at scale 2
 
 
 class StockAtDateListResultMeta(TypedDict):
@@ -60,8 +60,8 @@ class StockAtDateListResultMeta(TypedDict):
     searched: NotRequired[Literal["words", "contains"]]
     future: bool
     currency: str
-    value: int
-    currentValue: int
+    value: int  # money, in minor units at scale 2
+    currentValue: int  # money, in minor units at scale 2
 
 
 class StockAtDateListResult(TypedDict):
@@ -73,14 +73,14 @@ class StockAtDateListItem(TypedDict):
     product: str
     ref: str
     label: str
-    current: int
-    quantity: int
-    incoming: int
-    outgoing: int
-    reserved: int
+    current: int  # quantity, in minor units at scale 3
+    quantity: int  # quantity, in minor units at scale 3
+    incoming: int  # quantity, in minor units at scale 3
+    outgoing: int  # quantity, in minor units at scale 3
+    reserved: int  # quantity, in minor units at scale 3
     movements: int
-    averageCost: int
-    value: int
+    averageCost: int  # money, in minor units at scale 5
+    value: int  # money, in minor units at scale 2
 
 
 class StockAtDateCsvGetQuery(TypedDict):
@@ -124,21 +124,21 @@ class StockBuildableListResultDataItemPartsItem(TypedDict):
     product: str
     ref: str
     label: str
-    perKit: int
-    quantity: int
+    perKit: int  # quantity, in minor units at scale 3
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class StockBuildableListResultDataItemWarehousesItem(TypedDict):
     warehouse: str
     ref: str
     label: str
-    kits: int
+    kits: int  # quantity, in minor units at scale 3
     limitedBy: str
 
 
 class StockBuildableListResultDataItem(TypedDict):
     entity: str
-    kits: int
+    kits: int  # quantity, in minor units at scale 3
     limitedBy: str
     parts: list[StockBuildableListResultDataItemPartsItem]
     warehouses: list[StockBuildableListResultDataItemWarehousesItem]
@@ -357,7 +357,7 @@ class StockLevelsListResultDataItem(TypedDict):
     warehouseRef: str
     warehouseLabel: str
     lot: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class StockLevelsListResult(TypedDict):
@@ -371,16 +371,16 @@ class StockLevelsValuationListQuery(TypedDict):
 
 class StockLevelsValuationListResultDataItem(TypedDict):
     entity: str
-    quantity: int
-    incoming: int
-    outgoing: int
-    reserved: int
-    available: int
-    forecast: int
-    alert: int | None
-    desired: int | None
-    averageCost: int
-    value: int
+    quantity: int  # quantity, in minor units at scale 3
+    incoming: int  # quantity, in minor units at scale 3
+    outgoing: int  # quantity, in minor units at scale 3
+    reserved: int  # quantity, in minor units at scale 3
+    available: int  # quantity, in minor units at scale 3
+    forecast: int  # quantity, in minor units at scale 3
+    alert: int | None  # quantity, in minor units at scale 3
+    desired: int | None  # quantity, in minor units at scale 3
+    averageCost: int  # money, in minor units at scale 5
+    value: int  # money, in minor units at scale 2
     currency: str
     editable: bool
 
@@ -392,7 +392,7 @@ class StockLevelsValuationListResult(TypedDict):
 class StockLevelsValuationUpdateBody(TypedDict):
     product: str
     entity: str
-    averageCost: int
+    averageCost: int  # money, in minor units at scale 5
 
 
 class StockLinesStockBody(TypedDict):
@@ -402,11 +402,11 @@ class StockLinesStockBody(TypedDict):
 
 class StockLinesStockResultDataItem(TypedDict):
     product: str
-    quantity: int
-    incoming: int
-    outgoing: int
-    reserved: int
-    forecast: int
+    quantity: int  # quantity, in minor units at scale 3
+    incoming: int  # quantity, in minor units at scale 3
+    outgoing: int  # quantity, in minor units at scale 3
+    reserved: int  # quantity, in minor units at scale 3
+    forecast: int  # quantity, in minor units at scale 3
 
 
 class StockLinesStockResult(TypedDict):
@@ -457,7 +457,7 @@ class StockLotsGetResultDataPlacesItem(TypedDict):
     id: str
     path: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class StockLotsGetResultDataTraceItem(TypedDict):
@@ -466,7 +466,7 @@ class StockLotsGetResultDataTraceItem(TypedDict):
     ref: str
     label: str
     at: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     party: str | None
 
 
@@ -482,7 +482,7 @@ class StockLotsGetResultData(TypedDict):
     madeOn: str | None
     scrappedOn: str | None
     note: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     tracking: Literal["lot", "serial"]
     place: StockLotsGetResultDataPlace | None
     out: StockLotsGetResultDataOut | None
@@ -534,7 +534,7 @@ class StockLotsListResultDataItem(TypedDict):
     madeOn: str | None
     scrappedOn: str | None
     note: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     tracking: Literal["lot", "serial"]
     place: StockLotsListResultDataItemPlace | None
     out: StockLotsListResultDataItemOut | None
@@ -584,7 +584,7 @@ class StockLotsListItem(TypedDict):
     madeOn: str | None
     scrappedOn: str | None
     note: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     tracking: Literal["lot", "serial"]
     place: StockLotsListItemPlace | None
     out: StockLotsListItemOut | None
@@ -608,7 +608,7 @@ class StockLotsRecordLabelsListResult(TypedDict):
 class StockLotsScrapBody(TypedDict):
     reason: str
     warehouse: NotRequired[str]
-    quantity: NotRequired[int]
+    quantity: NotRequired[int]  # quantity, in minor units at scale 3
     date: NotRequired[str]
 
 
@@ -630,7 +630,7 @@ class StockLotsScrapResultDataPlacesItem(TypedDict):
     id: str
     path: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class StockLotsScrapResultDataTraceItem(TypedDict):
@@ -639,7 +639,7 @@ class StockLotsScrapResultDataTraceItem(TypedDict):
     ref: str
     label: str
     at: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     party: str | None
 
 
@@ -655,7 +655,7 @@ class StockLotsScrapResultData(TypedDict):
     madeOn: str | None
     scrappedOn: str | None
     note: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     tracking: Literal["lot", "serial"]
     place: StockLotsScrapResultDataPlace | None
     out: StockLotsScrapResultDataOut | None
@@ -701,7 +701,7 @@ class StockLotsUpdateResultData(TypedDict):
     madeOn: str | None
     scrappedOn: str | None
     note: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     tracking: Literal["lot", "serial"]
     place: StockLotsUpdateResultDataPlace | None
     out: StockLotsUpdateResultDataOut | None
@@ -719,7 +719,7 @@ class StockLotsHeldListQuery(TypedDict):
 
 class StockLotsHeldListResultDataItem(TypedDict):
     lot: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     eatBy: str | None
     sellBy: str | None
     since: str | None
@@ -732,11 +732,11 @@ class StockLotsHeldListResult(TypedDict):
 
 class StockMovementsBatchBodyLinesItem(TypedDict):
     product: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     lot: NotRequired[str]
     eatBy: NotRequired[str | None]
     sellBy: NotRequired[str | None]
-    unitCost: NotRequired[int]
+    unitCost: NotRequired[int]  # money, in minor units at scale 5
 
 
 class StockMovementsBatchBody(TypedDict):
@@ -769,8 +769,8 @@ class StockMovementsCreateBody(TypedDict):
     product: str
     warehouse: str
     direction: Literal["in", "out"]
-    quantity: int
-    unitCost: NotRequired[int]
+    quantity: int  # quantity, in minor units at scale 3
+    unitCost: NotRequired[int]  # money, in minor units at scale 5
     label: NotRequired[str]
     date: NotRequired[str]
     lot: NotRequired[str]
@@ -797,10 +797,10 @@ class StockMovementsCreateResultData(TypedDict):
     warehouse: str
     warehouseRef: str
     warehouseLabel: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     kind: Literal["manual", "transfer", "reception", "shipment", "sale", "inventory", "rental", "scrap", "consumption", "production", "return"]
     label: str
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: StockMovementsCreateResultDataSource | None
     transfer: str | None
     lot: str
@@ -871,10 +871,10 @@ class StockMovementsListResultDataItem(TypedDict):
     warehouse: str
     warehouseRef: str
     warehouseLabel: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     kind: Literal["manual", "transfer", "reception", "shipment", "sale", "inventory", "rental", "scrap", "consumption", "production", "return"]
     label: str
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: StockMovementsListResultDataItemSource | None
     transfer: str | None
     lot: str
@@ -912,10 +912,10 @@ class StockMovementsListItem(TypedDict):
     warehouse: str
     warehouseRef: str
     warehouseLabel: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     kind: Literal["manual", "transfer", "reception", "shipment", "sale", "inventory", "rental", "scrap", "consumption", "production", "return"]
     label: str
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: StockMovementsListItemSource | None
     transfer: str | None
     lot: str
@@ -984,8 +984,8 @@ class StockMovementsScanGetResultDataOption2(TypedDict):
     lotDates: Literal["none", "eatBy", "sellBy", "both"]
     lot: str
     eatBy: str | None
-    heldHere: int
-    averageCost: int
+    heldHere: int  # quantity, in minor units at scale 3
+    averageCost: int  # money, in minor units at scale 5
     given: str
 
 
@@ -1004,7 +1004,7 @@ class StockMovementsSerialsCreateBody(TypedDict):
     warehouse: str
     direction: Literal["in", "out"]
     serials: list[str]
-    unitCost: NotRequired[int]
+    unitCost: NotRequired[int]  # money, in minor units at scale 5
     label: NotRequired[str]
     date: NotRequired[str]
 
@@ -1024,10 +1024,10 @@ class StockMovementsSerialsCreateResultDataItem(TypedDict):
     warehouse: str
     warehouseRef: str
     warehouseLabel: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     kind: Literal["manual", "transfer", "reception", "shipment", "sale", "inventory", "rental", "scrap", "consumption", "production", "return"]
     label: str
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: StockMovementsSerialsCreateResultDataItemSource | None
     transfer: str | None
     lot: str
@@ -1054,15 +1054,15 @@ class StockReplenishmentListResultDataItem(TypedDict):
     product: str
     ref: str
     label: str
-    quantity: int
-    incoming: int
-    outgoing: int
-    reserved: int
-    forecast: int
-    alert: int | None
-    desired: int | None
-    toOrder: int
-    drafted: int
+    quantity: int  # quantity, in minor units at scale 3
+    incoming: int  # quantity, in minor units at scale 3
+    outgoing: int  # quantity, in minor units at scale 3
+    reserved: int  # quantity, in minor units at scale 3
+    forecast: int  # quantity, in minor units at scale 3
+    alert: int | None  # quantity, in minor units at scale 3
+    desired: int | None  # quantity, in minor units at scale 3
+    toOrder: int  # quantity, in minor units at scale 3
+    drafted: int  # quantity, in minor units at scale 3
 
 
 class StockReplenishmentListResult(TypedDict):
@@ -1210,11 +1210,11 @@ class StockRevaluationsListResultDataItem(TypedDict):
     entity: str
     product: str
     source: StockRevaluationsListResultDataItemSource
-    amount: int
-    expensed: int
-    held: int
-    before: int
-    after: int
+    amount: int  # money, in minor units at scale 2
+    expensed: int  # money, in minor units at scale 2
+    held: int  # quantity, in minor units at scale 3
+    before: int  # money, in minor units at scale 5
+    after: int  # money, in minor units at scale 5
     at: str
 
 
@@ -1230,8 +1230,8 @@ class StockThresholdsListQuery(TypedDict):
 class StockThresholdsListResultDataItem(TypedDict):
     product: str
     entity: str
-    alert: int | None
-    desired: int | None
+    alert: int | None  # quantity, in minor units at scale 3
+    desired: int | None  # quantity, in minor units at scale 3
 
 
 class StockThresholdsListResult(TypedDict):
@@ -1241,8 +1241,8 @@ class StockThresholdsListResult(TypedDict):
 class StockThresholdsUpdateBody(TypedDict):
     product: str
     entity: NotRequired[str]
-    alert: NotRequired[int | None]
-    desired: NotRequired[int | None]
+    alert: NotRequired[int | None]  # quantity, in minor units at scale 3
+    desired: NotRequired[int | None]  # quantity, in minor units at scale 3
 
 
 class StockTransferOrdersCancelBody(TypedDict):
@@ -1580,7 +1580,7 @@ StockTransfersCreateBody = TypedDict(
         "product": "str",
         "from": "str",
         "to": "str",
-        "quantity": "int",
+        "quantity": "int",  # quantity, in minor units at scale 3
         "label": "NotRequired[str]",
         "date": "NotRequired[str]",
         "lot": "NotRequired[str]",
@@ -1604,10 +1604,10 @@ class StockTransfersCreateResultDataItem(TypedDict):
     warehouse: str
     warehouseRef: str
     warehouseLabel: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     kind: Literal["manual", "transfer", "reception", "shipment", "sale", "inventory", "rental", "scrap", "consumption", "production", "return"]
     label: str
-    unitCost: int
+    unitCost: int  # money, in minor units at scale 5
     source: StockTransfersCreateResultDataItemSource | None
     transfer: str | None
     lot: str
@@ -1841,9 +1841,9 @@ class StockInventoriesRecordLabelsApi(SyncNamespace):
 class StockInventoriesSheetApi(SyncNamespace):
     """``client.stock.inventories.sheet``: operations of the ``stock`` module."""
 
-    def get(self, id: PathParam, query: StockInventoriesSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: StockInventoriesSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /inventories/{id}/sheet`` · ``stock:read``"""
-        self._c._call("stock.inventories.sheet.get", "GET", "/inventories/{id}/sheet", {"id": id}, query, None, options, 16)
+        return self._c._call("stock.inventories.sheet.get", "GET", "/inventories/{id}/sheet", {"id": id}, query, None, options, 16)
 
 
 class StockInventoriesApi(SyncNamespace):
@@ -1944,7 +1944,10 @@ class StockLevelsValuationApi(SyncNamespace):
         return self._c._call("stock.levels.valuation.list", "GET", "/stock-levels/valuation", {}, query, None, options, 16)
 
     def update(self, body: StockLevelsValuationUpdateBody, **options: Unpack[RequestOptions]) -> None:
-        """``PUT /stock-levels/valuation`` · ``stock:move``"""
+        """``PUT /stock-levels/valuation`` · ``stock:move``
+
+        In minor units (``Money``): ``averageCost`` (amount, scale 5).
+        """
         self._c._call("stock.levels.valuation.update", "PUT", "/stock-levels/valuation", {}, None, body, options, 1)
 
 
@@ -2032,7 +2035,10 @@ class StockLotsApi(SyncNamespace):
         return StockLotsRecordLabelsApi(self._c)
 
     def scrap(self, id: PathParam, body: StockLotsScrapBody, **options: Unpack[RequestOptions]) -> StockLotsScrapResult:
-        """``POST /stock-lots/{id}/scrap`` · ``stock:move``"""
+        """``POST /stock-lots/{id}/scrap`` · ``stock:move``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("stock.lots.scrap", "POST", "/stock-lots/{id}/scrap", {"id": id}, None, body, options, 1)
 
     def update(self, id: PathParam, body: StockLotsUpdateBody, **options: Unpack[RequestOptions]) -> StockLotsUpdateResult:
@@ -2135,7 +2141,10 @@ class StockMovementsSerialsApi(SyncNamespace):
     """``client.stock.movements.serials``: operations of the ``stock`` module."""
 
     def create(self, body: StockMovementsSerialsCreateBody, **options: Unpack[RequestOptions]) -> StockMovementsSerialsCreateResult:
-        """``POST /stock-movements/serials`` · ``stock:move``"""
+        """``POST /stock-movements/serials`` · ``stock:move``
+
+        In minor units (``Money``): ``unitCost`` (amount, scale 5).
+        """
         return self._c._call("stock.movements.serials.create", "POST", "/stock-movements/serials", {}, None, body, options, 1)
 
 
@@ -2143,11 +2152,17 @@ class StockMovementsApi(SyncNamespace):
     """``client.stock.movements``: operations of the ``stock`` module."""
 
     def batch(self, body: StockMovementsBatchBody, **options: Unpack[RequestOptions]) -> StockMovementsBatchResult:
-        """``POST /stock-movements/batch`` · ``stock:move``"""
+        """``POST /stock-movements/batch`` · ``stock:move``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitCost`` (amount, scale 5).
+        """
         return self._c._call("stock.movements.batch", "POST", "/stock-movements/batch", {}, None, body, options, 1)
 
     def create(self, body: StockMovementsCreateBody, **options: Unpack[RequestOptions]) -> StockMovementsCreateResult:
-        """``POST /stock-movements`` · ``stock:move``"""
+        """``POST /stock-movements`` · ``stock:move``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3), ``unitCost`` (amount, scale 5).
+        """
         return self._c._call("stock.movements.create", "POST", "/stock-movements", {}, None, body, options, 1)
 
     @cached_property
@@ -2272,7 +2287,10 @@ class StockThresholdsApi(SyncNamespace):
         return self._c._call("stock.thresholds.list", "GET", "/stock-thresholds", {}, query, None, options, 16)
 
     def update(self, body: StockThresholdsUpdateBody, **options: Unpack[RequestOptions]) -> None:
-        """``PUT /stock-thresholds`` · ``stock:write``"""
+        """``PUT /stock-thresholds`` · ``stock:write``
+
+        In minor units (``Money``): ``alert`` (quantity, scale 3), ``desired`` (quantity, scale 3).
+        """
         self._c._call("stock.thresholds.update", "PUT", "/stock-thresholds", {}, None, body, options, 1)
 
 
@@ -2344,7 +2362,10 @@ class StockTransfersApi(SyncNamespace):
     """``client.stock.transfers``: operations of the ``stock`` module."""
 
     def create(self, body: StockTransfersCreateBody, **options: Unpack[RequestOptions]) -> StockTransfersCreateResult:
-        """``POST /stock-transfers`` · ``stock:move``"""
+        """``POST /stock-transfers`` · ``stock:move``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("stock.transfers.create", "POST", "/stock-transfers", {}, None, body, options, 1)
 
     @cached_property
@@ -2597,9 +2618,9 @@ class AsyncStockInventoriesRecordLabelsApi(AsyncNamespace):
 class AsyncStockInventoriesSheetApi(AsyncNamespace):
     """``client.stock.inventories.sheet``: operations of the ``stock`` module."""
 
-    async def get(self, id: PathParam, query: StockInventoriesSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: StockInventoriesSheetGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /inventories/{id}/sheet`` · ``stock:read``"""
-        await self._c._call("stock.inventories.sheet.get", "GET", "/inventories/{id}/sheet", {"id": id}, query, None, options, 16)
+        return await self._c._call("stock.inventories.sheet.get", "GET", "/inventories/{id}/sheet", {"id": id}, query, None, options, 16)
 
 
 class AsyncStockInventoriesApi(AsyncNamespace):
@@ -2700,7 +2721,10 @@ class AsyncStockLevelsValuationApi(AsyncNamespace):
         return await self._c._call("stock.levels.valuation.list", "GET", "/stock-levels/valuation", {}, query, None, options, 16)
 
     async def update(self, body: StockLevelsValuationUpdateBody, **options: Unpack[RequestOptions]) -> None:
-        """``PUT /stock-levels/valuation`` · ``stock:move``"""
+        """``PUT /stock-levels/valuation`` · ``stock:move``
+
+        In minor units (``Money``): ``averageCost`` (amount, scale 5).
+        """
         await self._c._call("stock.levels.valuation.update", "PUT", "/stock-levels/valuation", {}, None, body, options, 1)
 
 
@@ -2788,7 +2812,10 @@ class AsyncStockLotsApi(AsyncNamespace):
         return AsyncStockLotsRecordLabelsApi(self._c)
 
     async def scrap(self, id: PathParam, body: StockLotsScrapBody, **options: Unpack[RequestOptions]) -> StockLotsScrapResult:
-        """``POST /stock-lots/{id}/scrap`` · ``stock:move``"""
+        """``POST /stock-lots/{id}/scrap`` · ``stock:move``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("stock.lots.scrap", "POST", "/stock-lots/{id}/scrap", {"id": id}, None, body, options, 1)
 
     async def update(self, id: PathParam, body: StockLotsUpdateBody, **options: Unpack[RequestOptions]) -> StockLotsUpdateResult:
@@ -2891,7 +2918,10 @@ class AsyncStockMovementsSerialsApi(AsyncNamespace):
     """``client.stock.movements.serials``: operations of the ``stock`` module."""
 
     async def create(self, body: StockMovementsSerialsCreateBody, **options: Unpack[RequestOptions]) -> StockMovementsSerialsCreateResult:
-        """``POST /stock-movements/serials`` · ``stock:move``"""
+        """``POST /stock-movements/serials`` · ``stock:move``
+
+        In minor units (``Money``): ``unitCost`` (amount, scale 5).
+        """
         return await self._c._call("stock.movements.serials.create", "POST", "/stock-movements/serials", {}, None, body, options, 1)
 
 
@@ -2899,11 +2929,17 @@ class AsyncStockMovementsApi(AsyncNamespace):
     """``client.stock.movements``: operations of the ``stock`` module."""
 
     async def batch(self, body: StockMovementsBatchBody, **options: Unpack[RequestOptions]) -> StockMovementsBatchResult:
-        """``POST /stock-movements/batch`` · ``stock:move``"""
+        """``POST /stock-movements/batch`` · ``stock:move``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitCost`` (amount, scale 5).
+        """
         return await self._c._call("stock.movements.batch", "POST", "/stock-movements/batch", {}, None, body, options, 1)
 
     async def create(self, body: StockMovementsCreateBody, **options: Unpack[RequestOptions]) -> StockMovementsCreateResult:
-        """``POST /stock-movements`` · ``stock:move``"""
+        """``POST /stock-movements`` · ``stock:move``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3), ``unitCost`` (amount, scale 5).
+        """
         return await self._c._call("stock.movements.create", "POST", "/stock-movements", {}, None, body, options, 1)
 
     @cached_property
@@ -3028,7 +3064,10 @@ class AsyncStockThresholdsApi(AsyncNamespace):
         return await self._c._call("stock.thresholds.list", "GET", "/stock-thresholds", {}, query, None, options, 16)
 
     async def update(self, body: StockThresholdsUpdateBody, **options: Unpack[RequestOptions]) -> None:
-        """``PUT /stock-thresholds`` · ``stock:write``"""
+        """``PUT /stock-thresholds`` · ``stock:write``
+
+        In minor units (``Money``): ``alert`` (quantity, scale 3), ``desired`` (quantity, scale 3).
+        """
         await self._c._call("stock.thresholds.update", "PUT", "/stock-thresholds", {}, None, body, options, 1)
 
 
@@ -3100,7 +3139,10 @@ class AsyncStockTransfersApi(AsyncNamespace):
     """``client.stock.transfers``: operations of the ``stock`` module."""
 
     async def create(self, body: StockTransfersCreateBody, **options: Unpack[RequestOptions]) -> StockTransfersCreateResult:
-        """``POST /stock-transfers`` · ``stock:move``"""
+        """``POST /stock-transfers`` · ``stock:move``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("stock.transfers.create", "POST", "/stock-transfers", {}, None, body, options, 1)
 
     @cached_property

@@ -130,7 +130,7 @@ class SupplierinvoiceCategoryUsageGetResult(TypedDict):
 
 class SupplierinvoiceCheckGetResultData(TypedDict):
     problems: list[str]
-    tolerance: int
+    tolerance: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceCheckGetResult(TypedDict):
@@ -153,9 +153,9 @@ class SupplierinvoiceCreateBodyAnnouncedAccount(TypedDict, total=False):
 
 
 class SupplierinvoiceCreateBodyDeclared(TypedDict):
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceCreateBody(TypedDict):
@@ -223,9 +223,9 @@ class SupplierinvoiceDeductibleDepositsListResultDataItem(TypedDict):
     ref: str
     supplierRef: str
     date: str
-    net: int
-    left: int
-    deductible: int
+    net: int  # money, in minor units at scale 2
+    left: int  # money, in minor units at scale 2
+    deductible: int  # money, in minor units at scale 2
     origins: list[SupplierinvoiceDeductibleDepositsListResultDataItemOriginsItem]
     sameProject: bool
 
@@ -253,7 +253,7 @@ class SupplierinvoiceDepositFromOrderCreateBodyOption1(TypedDict):
 class SupplierinvoiceDepositFromOrderCreateBodyOption2(TypedDict):
     order: str
     mode: Literal["amount"]
-    value: int
+    value: int  # money, in minor units at scale 2
     includingTax: bool
 
 
@@ -343,7 +343,7 @@ class SupplierinvoiceImportPaymentsColumnsGetQuery(TypedDict, total=False):
 class SupplierinvoiceLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierinvoiceLineDefaultsResult(TypedDict):
@@ -419,7 +419,7 @@ class SupplierinvoicePaymentPolicyGetQuery(TypedDict):
 class SupplierinvoicePaymentPolicyGetResultData(TypedDict):
     overpayment: Literal["refused", "confirm", "approval"]
     underpayment: Literal["refused", "confirm", "approval"]
-    paymentTolerance: int
+    paymentTolerance: int  # money, in minor units at scale 2
     rate: int | None
 
 
@@ -431,9 +431,9 @@ class SupplierinvoicePaymentsListResultDataItemAllocationsItem(TypedDict):
     invoice: str
     ref: str
     supplierRef: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class SupplierinvoicePaymentsListResultDataItem(TypedDict):
@@ -442,11 +442,11 @@ class SupplierinvoicePaymentsListResultDataItem(TypedDict):
     kind: Literal["paid", "refund", "returned"]
     supplier: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     card: str
@@ -454,8 +454,8 @@ class SupplierinvoicePaymentsListResultDataItem(TypedDict):
     returns: str | None
     note: str
     allocations: list[SupplierinvoicePaymentsListResultDataItemAllocationsItem]
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -529,14 +529,14 @@ class SupplierinvoiceStatsAgingListQuery(TypedDict, total=False):
 
 class SupplierinvoiceStatsAgingListResultDataItemBucketsItem(TypedDict):
     bucket: Literal["current", "late30", "late60", "late90", "later"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     invoices: int
 
 
 class SupplierinvoiceStatsAgingListResultDataItem(TypedDict):
     currency: str
     buckets: list[SupplierinvoiceStatsAgingListResultDataItemBucketsItem]
-    late: int
+    late: int  # money, in minor units at scale 2
     lateInvoices: int
 
 
@@ -553,12 +553,12 @@ class SupplierinvoiceStatsListQuery(TypedDict, total=False):
 
 
 class SupplierinvoiceStatsListResultDataItemInvoiced(TypedDict):
-    net: int
+    net: int  # money, in minor units at scale 2
     count: int
 
 
 class SupplierinvoiceStatsListResultDataItemCredited(TypedDict):
-    net: int
+    net: int  # money, in minor units at scale 2
     count: int
 
 
@@ -569,24 +569,24 @@ class SupplierinvoiceStatsListResultDataItemPayDays(TypedDict):
 
 class SupplierinvoiceStatsListResultDataItemMonthsItem(TypedDict):
     month: str
-    invoiced: int
-    credited: int
-    settled: int
+    invoiced: int  # money, in minor units at scale 2
+    credited: int  # money, in minor units at scale 2
+    settled: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceStatsListResultDataItemStatusesItem(TypedDict):
     status: str
     count: int
-    net: int
-    due: int
+    net: int  # money, in minor units at scale 2
+    due: int  # money, in minor units at scale 2
     partly: int
-    partlyNet: int
+    partlyNet: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceStatsListResultDataItemPartiesItem(TypedDict):
     party: str
     label: str
-    net: int
+    net: int  # money, in minor units at scale 2
     count: int
 
 
@@ -594,7 +594,7 @@ class SupplierinvoiceStatsListResultDataItem(TypedDict):
     currency: str
     invoiced: SupplierinvoiceStatsListResultDataItemInvoiced
     credited: SupplierinvoiceStatsListResultDataItemCredited
-    settled: int
+    settled: int  # money, in minor units at scale 2
     payDays: SupplierinvoiceStatsListResultDataItemPayDays
     months: list[SupplierinvoiceStatsListResultDataItemMonthsItem]
     statuses: list[SupplierinvoiceStatsListResultDataItemStatusesItem]
@@ -619,8 +619,8 @@ class SupplierinvoiceStatsProductsListResultDataItemProductsItem(TypedDict):
     ref: str
     label: str
     productKind: Literal["product", "service"]
-    net: int
-    quantity: int
+    net: int  # money, in minor units at scale 2
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierinvoiceStatsProductsListResultDataItem(TypedDict):
@@ -641,8 +641,8 @@ class SupplierinvoiceStatsPurchasesListQuery(TypedDict, total=False):
 
 class SupplierinvoiceStatsPurchasesListResultDataItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceStatsPurchasesListResultDataItem(TypedDict):
@@ -669,8 +669,8 @@ class SupplierinvoiceSummariesListResultDataItem(TypedDict):
     supplierLabel: str
     date: str
     currency: str
-    net: int
-    entityNet: int
+    net: int  # money, in minor units at scale 2
+    entityNet: int  # money, in minor units at scale 2
     project: str | None
     orders: list[str]
 
@@ -682,7 +682,7 @@ class SupplierinvoiceSummariesListResult(TypedDict):
 class SupplierinvoiceSupplierCreditsApplyBodyUsesItem(TypedDict):
     credit: str
     invoice: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierCreditsApplyBody(TypedDict):
@@ -720,23 +720,23 @@ class SupplierinvoiceSupplierCreditsListResult(TypedDict):
 
 class SupplierinvoiceSupplierCreditsRefundCreateBody(TypedDict):
     date: str
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     method: NotRequired[str]
     bankAccount: NotRequired[str]
     card: NotRequired[str]
     reference: NotRequired[str]
     note: NotRequired[str]
     rate: NotRequired[int | None]
-    entityAmount: NotRequired[int | None]
+    entityAmount: NotRequired[int | None]  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierCreditsRefundCreateResultDataAllocationsItem(TypedDict):
     invoice: str
     ref: str
     supplierRef: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierCreditsRefundCreateResultData(TypedDict):
@@ -745,11 +745,11 @@ class SupplierinvoiceSupplierCreditsRefundCreateResultData(TypedDict):
     kind: Literal["paid", "refund", "returned"]
     supplier: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     card: str
@@ -757,8 +757,8 @@ class SupplierinvoiceSupplierCreditsRefundCreateResultData(TypedDict):
     returns: str | None
     note: str
     allocations: list[SupplierinvoiceSupplierCreditsRefundCreateResultDataAllocationsItem]
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -771,7 +771,7 @@ class SupplierinvoiceSupplierCreditsReleaseResult(TypedDict):
 
 
 class SupplierinvoiceSupplierCreditsSplitBody(TypedDict):
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierCreditsSplitResult(TypedDict):
@@ -780,7 +780,7 @@ class SupplierinvoiceSupplierCreditsSplitResult(TypedDict):
 
 class SupplierinvoiceSupplierCreditsUseBody(TypedDict):
     invoice: str
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierCreditsUseResult(TypedDict):
@@ -798,13 +798,13 @@ class SupplierinvoiceSupplierCreditsValidateResult(TypedDict):
 
 class SupplierinvoiceSupplierPaymentsCreateBodyAllocationsItem(TypedDict):
     invoice: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsCreateBodyCreditsItem(TypedDict):
     credit: str
     invoice: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsCreateBodyWriteOff(TypedDict):
@@ -822,9 +822,9 @@ class SupplierinvoiceSupplierPaymentsCreateBody(TypedDict):
     reference: NotRequired[str]
     note: NotRequired[str]
     rate: NotRequired[int | None]
-    entityAmount: NotRequired[int | None]
+    entityAmount: NotRequired[int | None]  # money, in minor units at scale 2
     allocations: list[SupplierinvoiceSupplierPaymentsCreateBodyAllocationsItem]
-    overpaid: NotRequired[int]
+    overpaid: NotRequired[int]  # money, in minor units at scale 2
     acceptOverpayment: NotRequired[bool]
     credits: NotRequired[list[SupplierinvoiceSupplierPaymentsCreateBodyCreditsItem]]
     writeOff: NotRequired[SupplierinvoiceSupplierPaymentsCreateBodyWriteOff]
@@ -835,9 +835,9 @@ class SupplierinvoiceSupplierPaymentsCreateResultDataAllocationsItem(TypedDict):
     invoice: str
     ref: str
     supplierRef: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsCreateResultData(TypedDict):
@@ -846,11 +846,11 @@ class SupplierinvoiceSupplierPaymentsCreateResultData(TypedDict):
     kind: Literal["paid", "refund", "returned"]
     supplier: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     card: str
@@ -858,8 +858,8 @@ class SupplierinvoiceSupplierPaymentsCreateResultData(TypedDict):
     returns: str | None
     note: str
     allocations: list[SupplierinvoiceSupplierPaymentsCreateResultDataAllocationsItem]
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -892,9 +892,9 @@ class SupplierinvoiceSupplierPaymentsListResultDataItemAllocationsItem(TypedDict
     invoice: str
     ref: str
     supplierRef: str
-    amount: int
-    entityAmount: int | None
-    exchangeDifference: int | None
+    amount: int  # money, in minor units at scale 2
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsListResultDataItem(TypedDict):
@@ -903,11 +903,11 @@ class SupplierinvoiceSupplierPaymentsListResultDataItem(TypedDict):
     kind: Literal["paid", "refund", "returned"]
     supplier: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
     rate: int | None
-    entityAmount: int | None
-    exchangeDifference: int | None
+    entityAmount: int | None  # money, in minor units at scale 2
+    exchangeDifference: int | None  # money, in minor units at scale 2
     method: str
     bankAccount: str
     card: str
@@ -915,8 +915,8 @@ class SupplierinvoiceSupplierPaymentsListResultDataItem(TypedDict):
     returns: str | None
     note: str
     allocations: list[SupplierinvoiceSupplierPaymentsListResultDataItemAllocationsItem]
-    overpaid: int
-    writtenOff: int
+    overpaid: int  # money, in minor units at scale 2
+    writtenOff: int  # money, in minor units at scale 2
     createdAt: str
 
 
@@ -971,30 +971,30 @@ class SupplierinvoiceSupplierPaymentsSummaryGetResultDataRowsItem(TypedDict):
     reference: str
     rate: int | None
     category: str
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsSummaryGetResultDataTotalsByRateItem(TypedDict):
     rate: int | None
     category: str
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsSummaryGetResultDataTotalsByMonthItem(TypedDict):
     month: str
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceSupplierPaymentsSummaryGetResultDataTotals(TypedDict):
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
     byRate: list[SupplierinvoiceSupplierPaymentsSummaryGetResultDataTotalsByRateItem]
     byMonth: list[SupplierinvoiceSupplierPaymentsSummaryGetResultDataTotalsByMonthItem]
 
@@ -1275,7 +1275,7 @@ class SupplierinvoiceTemplatesImportColumnsGetQuery(TypedDict, total=False):
 class SupplierinvoiceTemplatesLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierinvoiceTemplatesLineDefaultsResult(TypedDict):
@@ -1529,9 +1529,9 @@ class SupplierinvoiceUpdateBodyAnnouncedAccount(TypedDict, total=False):
 
 
 class SupplierinvoiceUpdateBodyDeclared(TypedDict):
-    net: int
-    vat: int
-    gross: int
+    net: int  # money, in minor units at scale 2
+    vat: int  # money, in minor units at scale 2
+    gross: int  # money, in minor units at scale 2
 
 
 class SupplierinvoiceUpdateBody(TypedDict):
@@ -1682,7 +1682,10 @@ class SupplierinvoiceDepositFromOrderApi(SyncNamespace):
     """``client.supplierinvoice.deposit_from_order``: operations of the ``supplierinvoice`` module."""
 
     def create(self, body: SupplierinvoiceDepositFromOrderCreateBodyOption1 | SupplierinvoiceDepositFromOrderCreateBodyOption2, **options: Unpack[RequestOptions]) -> SupplierinvoiceDepositFromOrderCreateResult:
-        """``POST /supplier-invoices/deposit-from-order`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoices/deposit-from-order`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``value`` (amount, scale 2).
+        """
         return self._c._call("supplierinvoice.depositFromOrder.create", "POST", "/supplier-invoices/deposit-from-order", {}, None, body, options, 1)
 
 
@@ -1915,7 +1918,10 @@ class SupplierinvoiceSupplierCreditsRefundApi(SyncNamespace):
     """``client.supplierinvoice.supplier_credits.refund``: operations of the ``supplierinvoice`` module."""
 
     def create(self, id: PathParam, body: SupplierinvoiceSupplierCreditsRefundCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsRefundCreateResult:
-        """``POST /supplier-credits/{id}/refund`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/{id}/refund`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``entityAmount`` (amount, scale 2).
+        """
         return self._c._call("supplierinvoice.supplierCredits.refund.create", "POST", "/supplier-credits/{id}/refund", {"id": id}, None, body, options, 1)
 
 
@@ -1923,7 +1929,10 @@ class SupplierinvoiceSupplierCreditsApi(SyncNamespace):
     """``client.supplierinvoice.supplier_credits``: operations of the ``supplierinvoice`` module."""
 
     def apply(self, body: SupplierinvoiceSupplierCreditsApplyBody, **options: Unpack[RequestOptions]) -> None:
-        """``POST /supplier-credits/apply`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/apply`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``uses[].amount`` (amount, scale 2).
+        """
         self._c._call("supplierinvoice.supplierCredits.apply", "POST", "/supplier-credits/apply", {}, None, body, options, 1)
 
     def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsGetResult:
@@ -1951,11 +1960,17 @@ class SupplierinvoiceSupplierCreditsApi(SyncNamespace):
         return self._c._call("supplierinvoice.supplierCredits.release", "POST", "/supplier-credits/{id}/release", {"id": id}, None, None, options, 0)
 
     def split(self, id: PathParam, body: SupplierinvoiceSupplierCreditsSplitBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsSplitResult:
-        """``POST /supplier-credits/{id}/split`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/{id}/split`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("supplierinvoice.supplierCredits.split", "POST", "/supplier-credits/{id}/split", {"id": id}, None, body, options, 1)
 
     def use(self, id: PathParam, body: SupplierinvoiceSupplierCreditsUseBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsUseResult:
-        """``POST /supplier-credits/{id}/use`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/{id}/use`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("supplierinvoice.supplierCredits.use", "POST", "/supplier-credits/{id}/use", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: SupplierinvoiceSupplierCreditsValidateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsValidateResult:
@@ -1999,9 +2014,9 @@ class SupplierinvoiceSupplierPaymentsSummaryFileApi(SyncNamespace):
 class SupplierinvoiceSupplierPaymentsSummaryPrintApi(SyncNamespace):
     """``client.supplierinvoice.supplier_payments.summary.print``: operations of the ``supplierinvoice`` module."""
 
-    def get(self, query: SupplierinvoiceSupplierPaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: SupplierinvoiceSupplierPaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /supplier-payments/summary/print`` · ``supplierinvoice:read``"""
-        self._c._call("supplierinvoice.supplierPayments.summary.print.get", "GET", "/supplier-payments/summary/print", {}, query, None, options, 16)
+        return self._c._call("supplierinvoice.supplierPayments.summary.print.get", "GET", "/supplier-payments/summary/print", {}, query, None, options, 16)
 
 
 class SupplierinvoiceSupplierPaymentsSummaryApi(SyncNamespace):
@@ -2026,7 +2041,10 @@ class SupplierinvoiceSupplierPaymentsApi(SyncNamespace):
     """``client.supplierinvoice.supplier_payments``: operations of the ``supplierinvoice`` module."""
 
     def create(self, body: SupplierinvoiceSupplierPaymentsCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierPaymentsCreateResult:
-        """``POST /supplier-payments`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-payments`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``entityAmount`` (amount, scale 2), ``allocations[].amount`` (amount, scale 2), ``overpaid`` (amount, scale 2), ``credits[].amount`` (amount, scale 2).
+        """
         return self._c._call("supplierinvoice.supplierPayments.create", "POST", "/supplier-payments", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -2122,7 +2140,10 @@ class SupplierinvoiceTemplatesApi(SyncNamespace):
     """``client.supplierinvoice.templates``: operations of the ``supplierinvoice`` module."""
 
     def create(self, body: SupplierinvoiceTemplatesCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesCreateResult:
-        """``POST /supplier-invoice-templates`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoice-templates`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("supplierinvoice.templates.create", "POST", "/supplier-invoice-templates", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesDeleteResult:
@@ -2154,7 +2175,10 @@ class SupplierinvoiceTemplatesApi(SyncNamespace):
         return SupplierinvoiceTemplatesImportApi(self._c)
 
     def line_defaults(self, id: PathParam, body: SupplierinvoiceTemplatesLineDefaultsBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesLineDefaultsResult:
-        """``POST /supplier-invoice-templates/{id}/line-defaults`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoice-templates/{id}/line-defaults`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("supplierinvoice.templates.lineDefaults", "POST", "/supplier-invoice-templates/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     def list(self, query: SupplierinvoiceTemplatesListQuery | None = None, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesListResult:
@@ -2175,7 +2199,10 @@ class SupplierinvoiceTemplatesApi(SyncNamespace):
         return SupplierinvoiceTemplatesProjectLinksApi(self._c)
 
     def update(self, id: PathParam, body: SupplierinvoiceTemplatesUpdateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesUpdateResult:
-        """``PATCH /supplier-invoice-templates/{id}`` · ``supplierinvoice:write``"""
+        """``PATCH /supplier-invoice-templates/{id}`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("supplierinvoice.templates.update", "PATCH", "/supplier-invoice-templates/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -2232,7 +2259,10 @@ class SupplierinvoiceApi(SyncNamespace):
         return SupplierinvoiceConvertCreditApi(self._c)
 
     def create(self, body: SupplierinvoiceCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceCreateResult:
-        """``POST /supplier-invoices`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoices`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``declared.net`` (amount, scale 2), ``declared.vat`` (amount, scale 2), ``declared.gross`` (amount, scale 2), ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("supplierinvoice.create", "POST", "/supplier-invoices", {}, None, body, options, 1)
 
     @cached_property
@@ -2302,7 +2332,10 @@ class SupplierinvoiceApi(SyncNamespace):
         return SupplierinvoiceImportPaymentsApi(self._c)
 
     def line_defaults(self, id: PathParam, body: SupplierinvoiceLineDefaultsBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceLineDefaultsResult:
-        """``POST /supplier-invoices/{id}/line-defaults`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoices/{id}/line-defaults`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("supplierinvoice.lineDefaults", "POST", "/supplier-invoices/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -2383,7 +2416,10 @@ class SupplierinvoiceApi(SyncNamespace):
         return self._c._call("supplierinvoice.unconvertCredit", "POST", "/supplier-invoices/{id}/unconvert-credit", {"id": id}, None, None, options, 0)
 
     def update(self, id: PathParam, body: SupplierinvoiceUpdateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceUpdateResult:
-        """``PATCH /supplier-invoices/{id}`` · ``supplierinvoice:write``"""
+        """``PATCH /supplier-invoices/{id}`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``declared.net`` (amount, scale 2), ``declared.vat`` (amount, scale 2), ``declared.gross`` (amount, scale 2), ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("supplierinvoice.update", "PATCH", "/supplier-invoices/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: SupplierinvoiceValidateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceValidateResult:
@@ -2489,7 +2525,10 @@ class AsyncSupplierinvoiceDepositFromOrderApi(AsyncNamespace):
     """``client.supplierinvoice.deposit_from_order``: operations of the ``supplierinvoice`` module."""
 
     async def create(self, body: SupplierinvoiceDepositFromOrderCreateBodyOption1 | SupplierinvoiceDepositFromOrderCreateBodyOption2, **options: Unpack[RequestOptions]) -> SupplierinvoiceDepositFromOrderCreateResult:
-        """``POST /supplier-invoices/deposit-from-order`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoices/deposit-from-order`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``value`` (amount, scale 2).
+        """
         return await self._c._call("supplierinvoice.depositFromOrder.create", "POST", "/supplier-invoices/deposit-from-order", {}, None, body, options, 1)
 
 
@@ -2722,7 +2761,10 @@ class AsyncSupplierinvoiceSupplierCreditsRefundApi(AsyncNamespace):
     """``client.supplierinvoice.supplier_credits.refund``: operations of the ``supplierinvoice`` module."""
 
     async def create(self, id: PathParam, body: SupplierinvoiceSupplierCreditsRefundCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsRefundCreateResult:
-        """``POST /supplier-credits/{id}/refund`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/{id}/refund`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``entityAmount`` (amount, scale 2).
+        """
         return await self._c._call("supplierinvoice.supplierCredits.refund.create", "POST", "/supplier-credits/{id}/refund", {"id": id}, None, body, options, 1)
 
 
@@ -2730,7 +2772,10 @@ class AsyncSupplierinvoiceSupplierCreditsApi(AsyncNamespace):
     """``client.supplierinvoice.supplier_credits``: operations of the ``supplierinvoice`` module."""
 
     async def apply(self, body: SupplierinvoiceSupplierCreditsApplyBody, **options: Unpack[RequestOptions]) -> None:
-        """``POST /supplier-credits/apply`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/apply`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``uses[].amount`` (amount, scale 2).
+        """
         await self._c._call("supplierinvoice.supplierCredits.apply", "POST", "/supplier-credits/apply", {}, None, body, options, 1)
 
     async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsGetResult:
@@ -2758,11 +2803,17 @@ class AsyncSupplierinvoiceSupplierCreditsApi(AsyncNamespace):
         return await self._c._call("supplierinvoice.supplierCredits.release", "POST", "/supplier-credits/{id}/release", {"id": id}, None, None, options, 0)
 
     async def split(self, id: PathParam, body: SupplierinvoiceSupplierCreditsSplitBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsSplitResult:
-        """``POST /supplier-credits/{id}/split`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/{id}/split`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("supplierinvoice.supplierCredits.split", "POST", "/supplier-credits/{id}/split", {"id": id}, None, body, options, 1)
 
     async def use(self, id: PathParam, body: SupplierinvoiceSupplierCreditsUseBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsUseResult:
-        """``POST /supplier-credits/{id}/use`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-credits/{id}/use`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("supplierinvoice.supplierCredits.use", "POST", "/supplier-credits/{id}/use", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: SupplierinvoiceSupplierCreditsValidateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierCreditsValidateResult:
@@ -2806,9 +2857,9 @@ class AsyncSupplierinvoiceSupplierPaymentsSummaryFileApi(AsyncNamespace):
 class AsyncSupplierinvoiceSupplierPaymentsSummaryPrintApi(AsyncNamespace):
     """``client.supplierinvoice.supplier_payments.summary.print``: operations of the ``supplierinvoice`` module."""
 
-    async def get(self, query: SupplierinvoiceSupplierPaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: SupplierinvoiceSupplierPaymentsSummaryPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /supplier-payments/summary/print`` · ``supplierinvoice:read``"""
-        await self._c._call("supplierinvoice.supplierPayments.summary.print.get", "GET", "/supplier-payments/summary/print", {}, query, None, options, 16)
+        return await self._c._call("supplierinvoice.supplierPayments.summary.print.get", "GET", "/supplier-payments/summary/print", {}, query, None, options, 16)
 
 
 class AsyncSupplierinvoiceSupplierPaymentsSummaryApi(AsyncNamespace):
@@ -2833,7 +2884,10 @@ class AsyncSupplierinvoiceSupplierPaymentsApi(AsyncNamespace):
     """``client.supplierinvoice.supplier_payments``: operations of the ``supplierinvoice`` module."""
 
     async def create(self, body: SupplierinvoiceSupplierPaymentsCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceSupplierPaymentsCreateResult:
-        """``POST /supplier-payments`` · ``supplierinvoice:pay``"""
+        """``POST /supplier-payments`` · ``supplierinvoice:pay``
+
+        In minor units (``Money``): ``entityAmount`` (amount, scale 2), ``allocations[].amount`` (amount, scale 2), ``overpaid`` (amount, scale 2), ``credits[].amount`` (amount, scale 2).
+        """
         return await self._c._call("supplierinvoice.supplierPayments.create", "POST", "/supplier-payments", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -2929,7 +2983,10 @@ class AsyncSupplierinvoiceTemplatesApi(AsyncNamespace):
     """``client.supplierinvoice.templates``: operations of the ``supplierinvoice`` module."""
 
     async def create(self, body: SupplierinvoiceTemplatesCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesCreateResult:
-        """``POST /supplier-invoice-templates`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoice-templates`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("supplierinvoice.templates.create", "POST", "/supplier-invoice-templates", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesDeleteResult:
@@ -2961,7 +3018,10 @@ class AsyncSupplierinvoiceTemplatesApi(AsyncNamespace):
         return AsyncSupplierinvoiceTemplatesImportApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: SupplierinvoiceTemplatesLineDefaultsBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesLineDefaultsResult:
-        """``POST /supplier-invoice-templates/{id}/line-defaults`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoice-templates/{id}/line-defaults`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("supplierinvoice.templates.lineDefaults", "POST", "/supplier-invoice-templates/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     async def list(self, query: SupplierinvoiceTemplatesListQuery | None = None, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesListResult:
@@ -2982,7 +3042,10 @@ class AsyncSupplierinvoiceTemplatesApi(AsyncNamespace):
         return AsyncSupplierinvoiceTemplatesProjectLinksApi(self._c)
 
     async def update(self, id: PathParam, body: SupplierinvoiceTemplatesUpdateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceTemplatesUpdateResult:
-        """``PATCH /supplier-invoice-templates/{id}`` · ``supplierinvoice:write``"""
+        """``PATCH /supplier-invoice-templates/{id}`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("supplierinvoice.templates.update", "PATCH", "/supplier-invoice-templates/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -3039,7 +3102,10 @@ class AsyncSupplierinvoiceApi(AsyncNamespace):
         return AsyncSupplierinvoiceConvertCreditApi(self._c)
 
     async def create(self, body: SupplierinvoiceCreateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceCreateResult:
-        """``POST /supplier-invoices`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoices`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``declared.net`` (amount, scale 2), ``declared.vat`` (amount, scale 2), ``declared.gross`` (amount, scale 2), ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("supplierinvoice.create", "POST", "/supplier-invoices", {}, None, body, options, 1)
 
     @cached_property
@@ -3109,7 +3175,10 @@ class AsyncSupplierinvoiceApi(AsyncNamespace):
         return AsyncSupplierinvoiceImportPaymentsApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: SupplierinvoiceLineDefaultsBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceLineDefaultsResult:
-        """``POST /supplier-invoices/{id}/line-defaults`` · ``supplierinvoice:write``"""
+        """``POST /supplier-invoices/{id}/line-defaults`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("supplierinvoice.lineDefaults", "POST", "/supplier-invoices/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -3190,7 +3259,10 @@ class AsyncSupplierinvoiceApi(AsyncNamespace):
         return await self._c._call("supplierinvoice.unconvertCredit", "POST", "/supplier-invoices/{id}/unconvert-credit", {"id": id}, None, None, options, 0)
 
     async def update(self, id: PathParam, body: SupplierinvoiceUpdateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceUpdateResult:
-        """``PATCH /supplier-invoices/{id}`` · ``supplierinvoice:write``"""
+        """``PATCH /supplier-invoices/{id}`` · ``supplierinvoice:write``
+
+        In minor units (``Money``): ``declared.net`` (amount, scale 2), ``declared.vat`` (amount, scale 2), ``declared.gross`` (amount, scale 2), ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("supplierinvoice.update", "PATCH", "/supplier-invoices/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: SupplierinvoiceValidateBody, **options: Unpack[RequestOptions]) -> SupplierinvoiceValidateResult:

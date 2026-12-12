@@ -585,9 +585,9 @@ class EcmFilesContentApi(SyncNamespace):
 class EcmFilesPreviewApi(SyncNamespace):
     """``client.ecm.files.preview``: operations of the ``ecm`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /ecm/files/{id}/preview`` · ``ecm:read``, ``ecm:own``"""
-        self._c._call("ecm.files.preview.get", "GET", "/ecm/files/{id}/preview", {"id": id}, None, None, options, 0)
+        return self._c._call("ecm.files.preview.get", "GET", "/ecm/files/{id}/preview", {"id": id}, None, None, options, 0)
 
 
 class EcmFilesVersionsContentApi(SyncNamespace):
@@ -812,9 +812,9 @@ class AsyncEcmFilesContentApi(AsyncNamespace):
 class AsyncEcmFilesPreviewApi(AsyncNamespace):
     """``client.ecm.files.preview``: operations of the ``ecm`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /ecm/files/{id}/preview`` · ``ecm:read``, ``ecm:own``"""
-        await self._c._call("ecm.files.preview.get", "GET", "/ecm/files/{id}/preview", {"id": id}, None, None, options, 0)
+        return await self._c._call("ecm.files.preview.get", "GET", "/ecm/files/{id}/preview", {"id": id}, None, None, options, 0)
 
 
 class AsyncEcmFilesVersionsContentApi(AsyncNamespace):

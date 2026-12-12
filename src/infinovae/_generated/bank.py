@@ -69,7 +69,7 @@ class BankAccountsBalanceCheckGetResultDataAgreedStatement(TypedDict):
 
 class BankAccountsBalanceCheckGetResultDataAgreed(TypedDict):
     day: str
-    bank: int
+    bank: int  # money, in minor units at scale 2
     source: Literal["sync", "statement"]
     provider: str
     statement: BankAccountsBalanceCheckGetResultDataAgreedStatement | None
@@ -91,19 +91,19 @@ class BankAccountsBalanceCheckGetResultDataAlikeItemStatementsItem(TypedDict):
 
 class BankAccountsBalanceCheckGetResultDataAlikeItem(TypedDict):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     statements: list[BankAccountsBalanceCheckGetResultDataAlikeItemStatementsItem]
 
 
 class BankAccountsBalanceCheckGetResultData(TypedDict):
     day: str
-    bank: int
+    bank: int  # money, in minor units at scale 2
     source: Literal["sync", "statement"]
     provider: str
     statement: BankAccountsBalanceCheckGetResultDataStatement | None
-    books: int
-    gap: int
+    books: int  # money, in minor units at scale 2
+    gap: int  # money, in minor units at scale 2
     lines: int
     firstLine: str | None
     lastLine: str | None
@@ -142,7 +142,7 @@ class BankAccountsCreateBody(TypedDict, total=False):
     notes: str
     accountingAccount: str
     entity: str
-    openingBalance: int
+    openingBalance: int  # money, in minor units at scale 2
     openingDate: str | None
 
 
@@ -159,7 +159,7 @@ class BankAccountsEntriesCreateBodySource(TypedDict):
 
 class BankAccountsEntriesCreateBody(TypedDict):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: NotRequired[str]
     party: NotRequired[str | None]
@@ -265,7 +265,7 @@ class BankAccountsReferencesListResultDataItem(TypedDict):
     isDefault: bool
     isEnabled: bool
     entity: str
-    openingBalance: int
+    openingBalance: int  # money, in minor units at scale 2
     openingDate: str | None
     last4: str
 
@@ -326,17 +326,17 @@ class BankAccountsStatsBalancesListResultDataItemAccountsItem(TypedDict):
     id: str
     label: str
     kind: str
-    balance: int
+    balance: int  # money, in minor units at scale 2
 
 
 class BankAccountsStatsBalancesListResultDataItemMonthsItem(TypedDict):
     month: str
-    balance: int | None
+    balance: int | None  # money, in minor units at scale 2
 
 
 class BankAccountsStatsBalancesListResultDataItem(TypedDict):
     currency: str
-    balance: int
+    balance: int  # money, in minor units at scale 2
     accounts: list[BankAccountsStatsBalancesListResultDataItemAccountsItem]
     months: list[BankAccountsStatsBalancesListResultDataItemMonthsItem]
 
@@ -369,7 +369,7 @@ class BankAccountsUpdateBody(TypedDict, total=False):
     isEnabled: bool
     notes: str
     accountingAccount: str
-    openingBalance: int
+    openingBalance: int  # money, in minor units at scale 2
     openingDate: str | None
 
 
@@ -430,7 +430,7 @@ class BankCardsCyclesGetResultDataOpenItemEntriesItemSource(TypedDict):
 class BankCardsCyclesGetResultDataOpenItemEntriesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -446,7 +446,7 @@ BankCardsCyclesGetResultDataOpenItem = TypedDict(
         "from": "str",
         "closes": "str",
         "debit": "str",
-        "total": "int",
+        "total": "int",  # money, in minor units at scale 2
         "count": "int",
         "closed": "bool",
         "entries": "list[BankCardsCyclesGetResultDataOpenItemEntriesItem]",
@@ -463,7 +463,7 @@ class BankCardsCyclesGetResultDataSettlementsItemStatement(TypedDict):
 class BankCardsCyclesGetResultDataSettlementsItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     count: int
     closes: str
     entry: str | None
@@ -473,7 +473,7 @@ class BankCardsCyclesGetResultDataSettlementsItem(TypedDict):
 class BankCardsCyclesGetResultData(TypedDict):
     card: BankCard
     current: BankCardsCyclesGetResultDataCurrent
-    outstanding: int
+    outstanding: int  # money, in minor units at scale 2
     open: list[BankCardsCyclesGetResultDataOpenItem]
     settlements: list[BankCardsCyclesGetResultDataSettlementsItem]
 
@@ -496,8 +496,8 @@ BankCardsEntriesListQuery = TypedDict(
 BankCardsEntriesListResultMetaTotals = TypedDict(
     "BankCardsEntriesListResultMetaTotals",
     {
-        "out": "int",
-        "in": "int",
+        "out": "int",  # money, in minor units at scale 2
+        "in": "int",  # money, in minor units at scale 2
         "count": "int",
     },
 )
@@ -532,7 +532,7 @@ class BankCardsListResult(TypedDict):
 
 class BankCardsSettlementsCreateBody(TypedDict):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     closes: NotRequired[str]
     entries: NotRequired[list[str]]
 
@@ -556,7 +556,7 @@ class BankCardsSettlementsCreateResultDataOpenItemEntriesItemSource(TypedDict):
 class BankCardsSettlementsCreateResultDataOpenItemEntriesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -572,7 +572,7 @@ BankCardsSettlementsCreateResultDataOpenItem = TypedDict(
         "from": "str",
         "closes": "str",
         "debit": "str",
-        "total": "int",
+        "total": "int",  # money, in minor units at scale 2
         "count": "int",
         "closed": "bool",
         "entries": "list[BankCardsSettlementsCreateResultDataOpenItemEntriesItem]",
@@ -589,7 +589,7 @@ class BankCardsSettlementsCreateResultDataSettlementsItemStatement(TypedDict):
 class BankCardsSettlementsCreateResultDataSettlementsItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     count: int
     closes: str
     entry: str | None
@@ -599,7 +599,7 @@ class BankCardsSettlementsCreateResultDataSettlementsItem(TypedDict):
 class BankCardsSettlementsCreateResultData(TypedDict):
     card: BankCard
     current: BankCardsSettlementsCreateResultDataCurrent
-    outstanding: int
+    outstanding: int  # money, in minor units at scale 2
     open: list[BankCardsSettlementsCreateResultDataOpenItem]
     settlements: list[BankCardsSettlementsCreateResultDataSettlementsItem]
 
@@ -664,7 +664,7 @@ class BankChequeDepositsCreateBody(TypedDict):
 class BankChequeDepositsCreateResultDataChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -680,7 +680,7 @@ class BankChequeDepositsCreateResultData(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -697,7 +697,7 @@ class BankChequeDepositsCreateResult(TypedDict):
 class BankChequeDepositsGetResultDataChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -713,7 +713,7 @@ class BankChequeDepositsGetResultData(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -746,7 +746,7 @@ class BankChequeDepositsListQuery(TypedDict, total=False):
 class BankChequeDepositsListResultDataItemChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -762,7 +762,7 @@ class BankChequeDepositsListResultDataItem(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -788,7 +788,7 @@ class BankChequeDepositsListResult(TypedDict):
 class BankChequeDepositsListItemChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -804,7 +804,7 @@ class BankChequeDepositsListItem(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -825,7 +825,7 @@ class BankChequeDepositsPendingListQuery(TypedDict):
 class BankChequeDepositsPendingListResultDataItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -846,7 +846,7 @@ class BankChequeDepositsReopenBody(TypedDict):
 class BankChequeDepositsReopenResultDataChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -862,7 +862,7 @@ class BankChequeDepositsReopenResultData(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -886,7 +886,7 @@ class BankChequeDepositsUpdateBody(TypedDict):
 class BankChequeDepositsUpdateResultDataChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -902,7 +902,7 @@ class BankChequeDepositsUpdateResultData(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -923,7 +923,7 @@ class BankChequeDepositsValidateBody(TypedDict):
 class BankChequeDepositsValidateResultDataChequesItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     reference: str
     counterparty: str
     issuerBank: str
@@ -939,7 +939,7 @@ class BankChequeDepositsValidateResultData(TypedDict):
     status: Literal["draft", "validated"]
     account: str
     date: str
-    total: int
+    total: int  # money, in minor units at scale 2
     count: int
     note: str
     takenOver: bool
@@ -1020,7 +1020,7 @@ class BankEntriesListResult(TypedDict):
 
 class BankEntriesUpdateBody(TypedDict, total=False):
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     party: str | None
@@ -1140,7 +1140,7 @@ class BankStatementsLinesOpenEntriesListResultDataItemSource(TypedDict):
 class BankStatementsLinesOpenEntriesListResultDataItem(TypedDict):
     id: str
     date: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     label: str
     counterparty: str
     reference: str
@@ -1173,8 +1173,8 @@ BankTransfersCreateBody = TypedDict(
         "from": "str",
         "to": "str",
         "date": "str",
-        "amount": "int",
-        "received": "NotRequired[int | None]",
+        "amount": "int",  # money, in minor units at scale 2
+        "received": "NotRequired[int | None]",  # money, in minor units at scale 2
         "label": "NotRequired[str]",
         "reference": "NotRequired[str]",
     },
@@ -1232,7 +1232,10 @@ class BankAccountsEntriesApi(SyncNamespace):
     """``client.bank.accounts.entries``: operations of the ``bank`` module."""
 
     def create(self, id: PathParam, body: BankAccountsEntriesCreateBody, **options: Unpack[RequestOptions]) -> BankAccountsEntriesCreateResult:
-        """``POST /bank-accounts/{id}/entries`` · ``bank:write``"""
+        """``POST /bank-accounts/{id}/entries`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("bank.accounts.entries.create", "POST", "/bank-accounts/{id}/entries", {"id": id}, None, body, options, 1)
 
     def list(self, id: PathParam, query: BankAccountsEntriesListQuery | None = None, **options: Unpack[RequestOptions]) -> BankAccountsEntriesListResult:
@@ -1306,7 +1309,10 @@ class BankAccountsApi(SyncNamespace):
         return BankAccountsBalanceCheckApi(self._c)
 
     def create(self, body: BankAccountsCreateBody, **options: Unpack[RequestOptions]) -> BankAccountsCreateResult:
-        """``POST /bank-accounts`` · ``bank:write``"""
+        """``POST /bank-accounts`` · ``bank:write``
+
+        In minor units (``Money``): ``openingBalance`` (amount, scale 2).
+        """
         return self._c._call("bank.accounts.create", "POST", "/bank-accounts", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -1347,7 +1353,10 @@ class BankAccountsApi(SyncNamespace):
         return BankAccountsStatsApi(self._c)
 
     def update(self, id: PathParam, body: BankAccountsUpdateBody, **options: Unpack[RequestOptions]) -> BankAccountsUpdateResult:
-        """``PATCH /bank-accounts/{id}`` · ``bank:write``"""
+        """``PATCH /bank-accounts/{id}`` · ``bank:write``
+
+        In minor units (``Money``): ``openingBalance`` (amount, scale 2).
+        """
         return self._c._call("bank.accounts.update", "PATCH", "/bank-accounts/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -1386,7 +1395,10 @@ class BankCardsSettlementsApi(SyncNamespace):
     """``client.bank.cards.settlements``: operations of the ``bank`` module."""
 
     def create(self, id: PathParam, body: BankCardsSettlementsCreateBody, **options: Unpack[RequestOptions]) -> BankCardsSettlementsCreateResult:
-        """``POST /bank-cards/{id}/settlements`` · ``bank:write``"""
+        """``POST /bank-cards/{id}/settlements`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("bank.cards.settlements.create", "POST", "/bank-cards/{id}/settlements", {"id": id}, None, body, options, 1)
 
 
@@ -1674,7 +1686,10 @@ class BankEntriesApi(SyncNamespace):
         return self._c._call("bank.entries.list", "GET", "/bank-entries", {}, query, None, options, 16)
 
     def update(self, id: PathParam, body: BankEntriesUpdateBody, **options: Unpack[RequestOptions]) -> BankEntriesUpdateResult:
-        """``PATCH /bank-entries/{id}`` · ``bank:write``"""
+        """``PATCH /bank-entries/{id}`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("bank.entries.update", "PATCH", "/bank-entries/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -1812,7 +1827,10 @@ class BankTransfersApi(SyncNamespace):
     """``client.bank.transfers``: operations of the ``bank`` module."""
 
     def create(self, body: BankTransfersCreateBody, **options: Unpack[RequestOptions]) -> BankTransfersCreateResult:
-        """``POST /bank-transfers`` · ``bank:write``"""
+        """``POST /bank-transfers`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``received`` (amount, scale 2).
+        """
         return self._c._call("bank.transfers.create", "POST", "/bank-transfers", {}, None, body, options, 1)
 
 
@@ -1891,7 +1909,10 @@ class AsyncBankAccountsEntriesApi(AsyncNamespace):
     """``client.bank.accounts.entries``: operations of the ``bank`` module."""
 
     async def create(self, id: PathParam, body: BankAccountsEntriesCreateBody, **options: Unpack[RequestOptions]) -> BankAccountsEntriesCreateResult:
-        """``POST /bank-accounts/{id}/entries`` · ``bank:write``"""
+        """``POST /bank-accounts/{id}/entries`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("bank.accounts.entries.create", "POST", "/bank-accounts/{id}/entries", {"id": id}, None, body, options, 1)
 
     async def list(self, id: PathParam, query: BankAccountsEntriesListQuery | None = None, **options: Unpack[RequestOptions]) -> BankAccountsEntriesListResult:
@@ -1965,7 +1986,10 @@ class AsyncBankAccountsApi(AsyncNamespace):
         return AsyncBankAccountsBalanceCheckApi(self._c)
 
     async def create(self, body: BankAccountsCreateBody, **options: Unpack[RequestOptions]) -> BankAccountsCreateResult:
-        """``POST /bank-accounts`` · ``bank:write``"""
+        """``POST /bank-accounts`` · ``bank:write``
+
+        In minor units (``Money``): ``openingBalance`` (amount, scale 2).
+        """
         return await self._c._call("bank.accounts.create", "POST", "/bank-accounts", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -2006,7 +2030,10 @@ class AsyncBankAccountsApi(AsyncNamespace):
         return AsyncBankAccountsStatsApi(self._c)
 
     async def update(self, id: PathParam, body: BankAccountsUpdateBody, **options: Unpack[RequestOptions]) -> BankAccountsUpdateResult:
-        """``PATCH /bank-accounts/{id}`` · ``bank:write``"""
+        """``PATCH /bank-accounts/{id}`` · ``bank:write``
+
+        In minor units (``Money``): ``openingBalance`` (amount, scale 2).
+        """
         return await self._c._call("bank.accounts.update", "PATCH", "/bank-accounts/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -2045,7 +2072,10 @@ class AsyncBankCardsSettlementsApi(AsyncNamespace):
     """``client.bank.cards.settlements``: operations of the ``bank`` module."""
 
     async def create(self, id: PathParam, body: BankCardsSettlementsCreateBody, **options: Unpack[RequestOptions]) -> BankCardsSettlementsCreateResult:
-        """``POST /bank-cards/{id}/settlements`` · ``bank:write``"""
+        """``POST /bank-cards/{id}/settlements`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("bank.cards.settlements.create", "POST", "/bank-cards/{id}/settlements", {"id": id}, None, body, options, 1)
 
 
@@ -2333,7 +2363,10 @@ class AsyncBankEntriesApi(AsyncNamespace):
         return await self._c._call("bank.entries.list", "GET", "/bank-entries", {}, query, None, options, 16)
 
     async def update(self, id: PathParam, body: BankEntriesUpdateBody, **options: Unpack[RequestOptions]) -> BankEntriesUpdateResult:
-        """``PATCH /bank-entries/{id}`` · ``bank:write``"""
+        """``PATCH /bank-entries/{id}`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("bank.entries.update", "PATCH", "/bank-entries/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -2471,7 +2504,10 @@ class AsyncBankTransfersApi(AsyncNamespace):
     """``client.bank.transfers``: operations of the ``bank`` module."""
 
     async def create(self, body: BankTransfersCreateBody, **options: Unpack[RequestOptions]) -> BankTransfersCreateResult:
-        """``POST /bank-transfers`` · ``bank:write``"""
+        """``POST /bank-transfers`` · ``bank:write``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2), ``received`` (amount, scale 2).
+        """
         return await self._c._call("bank.transfers.create", "POST", "/bank-transfers", {}, None, body, options, 1)
 
 

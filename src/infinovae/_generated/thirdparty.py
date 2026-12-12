@@ -1960,9 +1960,9 @@ class ThirdpartyContactsExportDataApi(SyncNamespace):
 class ThirdpartyContactsImageFallbackApi(SyncNamespace):
     """``client.thirdparty.contacts.image.fallback``: operations of the ``thirdparty`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /contacts/{id}/image/fallback`` · ``thirdparty:read``"""
-        self._c._call("thirdparty.contacts.image.fallback.get", "GET", "/contacts/{id}/image/fallback", {"id": id}, None, None, options, 0)
+        return self._c._call("thirdparty.contacts.image.fallback.get", "GET", "/contacts/{id}/image/fallback", {"id": id}, None, None, options, 0)
 
 
 class ThirdpartyContactsImageApi(SyncNamespace):
@@ -2411,12 +2411,12 @@ class ThirdpartyCustomersContactsApi(SyncNamespace):
 class ThirdpartyCustomersExportApi(SyncNamespace):
     """``client.thirdparty.customers.export``: operations of the ``thirdparty`` module."""
 
-    def get(self, query: ThirdpartyCustomersExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: ThirdpartyCustomersExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /customers/export`` · ``thirdparty:export``
 
         Not a paged list: answered whole.
         """
-        self._c._call("thirdparty.customers.export.get", "GET", "/customers/export", {}, query, None, options, 24)
+        return self._c._call("thirdparty.customers.export.get", "GET", "/customers/export", {}, query, None, options, 24)
 
 
 class ThirdpartyCustomersExportDataFieldsApi(SyncNamespace):
@@ -2904,9 +2904,9 @@ class AsyncThirdpartyContactsExportDataApi(AsyncNamespace):
 class AsyncThirdpartyContactsImageFallbackApi(AsyncNamespace):
     """``client.thirdparty.contacts.image.fallback``: operations of the ``thirdparty`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /contacts/{id}/image/fallback`` · ``thirdparty:read``"""
-        await self._c._call("thirdparty.contacts.image.fallback.get", "GET", "/contacts/{id}/image/fallback", {"id": id}, None, None, options, 0)
+        return await self._c._call("thirdparty.contacts.image.fallback.get", "GET", "/contacts/{id}/image/fallback", {"id": id}, None, None, options, 0)
 
 
 class AsyncThirdpartyContactsImageApi(AsyncNamespace):
@@ -3355,12 +3355,12 @@ class AsyncThirdpartyCustomersContactsApi(AsyncNamespace):
 class AsyncThirdpartyCustomersExportApi(AsyncNamespace):
     """``client.thirdparty.customers.export``: operations of the ``thirdparty`` module."""
 
-    async def get(self, query: ThirdpartyCustomersExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: ThirdpartyCustomersExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /customers/export`` · ``thirdparty:export``
 
         Not a paged list: answered whole.
         """
-        await self._c._call("thirdparty.customers.export.get", "GET", "/customers/export", {}, query, None, options, 24)
+        return await self._c._call("thirdparty.customers.export.get", "GET", "/customers/export", {}, query, None, options, 24)
 
 
 class AsyncThirdpartyCustomersExportDataFieldsApi(AsyncNamespace):

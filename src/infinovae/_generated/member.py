@@ -875,12 +875,12 @@ class MemberAttachmentsApi(SyncNamespace):
 class MemberCardsApi(SyncNamespace):
     """``client.member.cards``: operations of the ``member`` module."""
 
-    def get(self, query: MemberCardsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: MemberCardsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /members/cards`` · ``member:read``
 
         Not a paged list: answered whole.
         """
-        self._c._call("member.cards.get", "GET", "/members/cards", {}, query, None, options, 24)
+        return self._c._call("member.cards.get", "GET", "/members/cards", {}, query, None, options, 24)
 
 
 class MemberCategoriesApi(SyncNamespace):
@@ -906,12 +906,12 @@ class MemberCategoryUsageApi(SyncNamespace):
 class MemberExportApi(SyncNamespace):
     """``client.member.export``: operations of the ``member`` module."""
 
-    def get(self, query: MemberExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: MemberExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /members/export`` · ``member:export``
 
         Not a paged list: answered whole.
         """
-        self._c._call("member.export.get", "GET", "/members/export", {}, query, None, options, 24)
+        return self._c._call("member.export.get", "GET", "/members/export", {}, query, None, options, 24)
 
 
 class MemberExportDataFieldsApi(SyncNamespace):
@@ -963,12 +963,12 @@ class MemberImportApi(SyncNamespace):
 class MemberLabelsApi(SyncNamespace):
     """``client.member.labels``: operations of the ``member`` module."""
 
-    def get(self, query: MemberLabelsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: MemberLabelsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /members/labels`` · ``member:read``
 
         Not a paged list: answered whole.
         """
-        self._c._call("member.labels.get", "GET", "/members/labels", {}, query, None, options, 24)
+        return self._c._call("member.labels.get", "GET", "/members/labels", {}, query, None, options, 24)
 
 
 class MemberOverviewApi(SyncNamespace):
@@ -1302,12 +1302,12 @@ class AsyncMemberAttachmentsApi(AsyncNamespace):
 class AsyncMemberCardsApi(AsyncNamespace):
     """``client.member.cards``: operations of the ``member`` module."""
 
-    async def get(self, query: MemberCardsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: MemberCardsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /members/cards`` · ``member:read``
 
         Not a paged list: answered whole.
         """
-        await self._c._call("member.cards.get", "GET", "/members/cards", {}, query, None, options, 24)
+        return await self._c._call("member.cards.get", "GET", "/members/cards", {}, query, None, options, 24)
 
 
 class AsyncMemberCategoriesApi(AsyncNamespace):
@@ -1333,12 +1333,12 @@ class AsyncMemberCategoryUsageApi(AsyncNamespace):
 class AsyncMemberExportApi(AsyncNamespace):
     """``client.member.export``: operations of the ``member`` module."""
 
-    async def get(self, query: MemberExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: MemberExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /members/export`` · ``member:export``
 
         Not a paged list: answered whole.
         """
-        await self._c._call("member.export.get", "GET", "/members/export", {}, query, None, options, 24)
+        return await self._c._call("member.export.get", "GET", "/members/export", {}, query, None, options, 24)
 
 
 class AsyncMemberExportDataFieldsApi(AsyncNamespace):
@@ -1390,12 +1390,12 @@ class AsyncMemberImportApi(AsyncNamespace):
 class AsyncMemberLabelsApi(AsyncNamespace):
     """``client.member.labels``: operations of the ``member`` module."""
 
-    async def get(self, query: MemberLabelsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: MemberLabelsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /members/labels`` · ``member:read``
 
         Not a paged list: answered whole.
         """
-        await self._c._call("member.labels.get", "GET", "/members/labels", {}, query, None, options, 24)
+        return await self._c._call("member.labels.get", "GET", "/members/labels", {}, query, None, options, 24)
 
 
 class AsyncMemberOverviewApi(AsyncNamespace):

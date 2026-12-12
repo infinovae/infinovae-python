@@ -34,7 +34,7 @@ class WorkCheckResult(TypedDict):
 
 class WorkExpandBody(TypedDict):
     entity: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     lang: NotRequired[str]
 
 
@@ -43,7 +43,7 @@ class WorkExpandResultDataMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class WorkExpandResultDataMeasure(TypedDict):
@@ -55,7 +55,7 @@ class WorkExpandResultDataComponentsItemMeasureRowsItem(TypedDict):
     name: str
     formula: str
     counted: bool
-    value: int
+    value: int  # quantity, in minor units at scale 3
 
 
 class WorkExpandResultDataComponentsItemMeasure(TypedDict):
@@ -69,18 +69,18 @@ class WorkExpandResultDataComponentsItem(TypedDict):
     ref: str
     label: str
     unit: str
-    perUnit: int
+    perUnit: int  # quantity, in minor units at scale 3
     fixed: bool
     optional: bool
     vatRate: str
     measure: WorkExpandResultDataComponentsItemMeasure | None
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
 
 
 class WorkExpandResultData(TypedDict):
     printMode: Literal["all", "hidePrices", "hideQuantities", "workOnly"]
     priceForced: bool
-    reference: int
+    reference: int  # quantity, in minor units at scale 3
     indivisible: bool
     measure: WorkExpandResultDataMeasure | None
     components: list[WorkExpandResultDataComponentsItem]
@@ -119,9 +119,9 @@ class WorkListResultDataItem(TypedDict):
     pricedIn: str
     pricing: Literal["coefficients", "fixed"]
     lines: int
-    price: int | None
-    dryCost: int | None
-    computed: int | None
+    price: int | None  # money, in minor units at scale 2
+    dryCost: int | None  # money, in minor units at scale 5
+    computed: int | None  # money, in minor units at scale 2
     stale: bool
     unknown: int
     checkedAt: str | None
@@ -151,9 +151,9 @@ class WorkListItem(TypedDict):
     pricedIn: str
     pricing: Literal["coefficients", "fixed"]
     lines: int
-    price: int | None
-    dryCost: int | None
-    computed: int | None
+    price: int | None  # money, in minor units at scale 2
+    dryCost: int | None  # money, in minor units at scale 5
+    computed: int | None  # money, in minor units at scale 2
     stale: bool
     unknown: int
     checkedAt: str | None
@@ -175,14 +175,14 @@ class WorkNeedsGetResultDataNeedsItemSourcesItem(TypedDict):
     kind: Literal["Quote", "Order"]
     document: str
     ref: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class WorkNeedsGetResultDataNeedsItemStock(TypedDict):
-    onHand: int
-    reserved: int
-    available: int
-    incoming: int
+    onHand: int  # quantity, in minor units at scale 3
+    reserved: int  # quantity, in minor units at scale 3
+    available: int  # quantity, in minor units at scale 3
+    incoming: int  # quantity, in minor units at scale 3
 
 
 class WorkNeedsGetResultDataNeedsItem(TypedDict):
@@ -190,24 +190,24 @@ class WorkNeedsGetResultDataNeedsItem(TypedDict):
     ref: str
     label: str
     unit: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     sources: list[WorkNeedsGetResultDataNeedsItemSourcesItem]
     stock: WorkNeedsGetResultDataNeedsItemStock | None
-    shortfall: int | None
+    shortfall: int | None  # quantity, in minor units at scale 3
 
 
 class WorkNeedsGetResultDataLabourItemSourcesItem(TypedDict):
     kind: Literal["Quote", "Order"]
     document: str
     ref: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class WorkNeedsGetResultDataLabourItem(TypedDict):
     qualification: str
     label: str
     unit: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     sources: list[WorkNeedsGetResultDataLabourItemSourcesItem]
 
 
@@ -215,7 +215,7 @@ class WorkNeedsGetResultDataEquipmentItemSourcesItem(TypedDict):
     kind: Literal["Quote", "Order"]
     document: str
     ref: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class WorkNeedsGetResultDataEquipmentItem(TypedDict):
@@ -223,7 +223,7 @@ class WorkNeedsGetResultDataEquipmentItem(TypedDict):
     ref: str
     label: str
     unit: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     sources: list[WorkNeedsGetResultDataEquipmentItemSourcesItem]
 
 
@@ -252,23 +252,23 @@ class WorkPricingGetResultDataLinesItem(TypedDict):
     label: str
     qualification: str
     unit: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     fixed: bool
     loss: int
     optional: bool
     isWork: bool
-    typedCost: int | None
-    unitCost: int | None
+    typedCost: int | None  # money, in minor units at scale 5
+    unitCost: int | None  # money, in minor units at scale 5
     source: Literal["typed", "qualification", "work", "cost", "average", "supplier"] | None
-    cost: int | None
+    cost: int | None  # money, in minor units at scale 5
     vatRate: str
 
 
 class WorkPricingGetResultDataNatures(TypedDict):
-    supply: int
-    labour: int
-    equipment: int
-    subcontract: int
+    supply: int  # money, in minor units at scale 5
+    labour: int  # money, in minor units at scale 5
+    equipment: int  # money, in minor units at scale 5
+    subcontract: int  # money, in minor units at scale 5
 
 
 class WorkPricingGetResultDataCoefficients(TypedDict):
@@ -319,21 +319,21 @@ class WorkPricingGetResultData(TypedDict):
     label: str
     unit: str
     pricing: Literal["coefficients", "fixed"]
-    reference: int
+    reference: int  # quantity, in minor units at scale 3
     indivisible: bool
     lines: list[WorkPricingGetResultDataLinesItem]
     natures: WorkPricingGetResultDataNatures
-    dryCost: int
-    optionsCost: int
+    dryCost: int  # money, in minor units at scale 5
+    optionsCost: int  # money, in minor units at scale 5
     unknown: int
     coefficients: WorkPricingGetResultDataCoefficients
     factor: int
     sets: WorkPricingGetResultDataSets
     byNature: bool
-    computed: int
-    price: int
+    computed: int  # money, in minor units at scale 2
+    price: int  # money, in minor units at scale 2
     stale: bool
-    margin: int
+    margin: int  # money, in minor units at scale 2
     markRate: int | None
 
 
@@ -381,7 +381,7 @@ class WorkRatesGetResultDataOwnNatures(TypedDict):
 
 class WorkRatesGetResultDataOwnHourlyItem(TypedDict):
     qualification: str
-    hourlyCost: int
+    hourlyCost: int  # money, in minor units at scale 2
 
 
 class WorkRatesGetResultDataOwn(TypedDict):
@@ -426,7 +426,7 @@ class WorkRatesGetResultDataDefaultsNatures(TypedDict):
 class WorkRatesGetResultDataDefaultsQualificationsItem(TypedDict):
     code: str
     label: str
-    hourlyCost: int
+    hourlyCost: int  # money, in minor units at scale 2
 
 
 class WorkRatesGetResultDataDefaults(TypedDict):
@@ -479,7 +479,7 @@ class WorkRatesUpdateBodyRatesNatures(TypedDict, total=False):
 
 class WorkRatesUpdateBodyRatesHourlyItem(TypedDict):
     qualification: str
-    hourlyCost: int
+    hourlyCost: int  # money, in minor units at scale 2
 
 
 class WorkRatesUpdateBodyRates(TypedDict):
@@ -530,7 +530,7 @@ class WorkRatesUpdateResultDataNatures(TypedDict):
 
 class WorkRatesUpdateResultDataHourlyItem(TypedDict):
     qualification: str
-    hourlyCost: int
+    hourlyCost: int  # money, in minor units at scale 2
 
 
 class WorkRatesUpdateResultData(TypedDict):
@@ -587,13 +587,13 @@ class WorkRequoteBody(TypedDict):
 
 class WorkRequoteResultDataItemComponentsItem(TypedDict):
     key: str
-    unitPrice: int | None
+    unitPrice: int | None  # money, in minor units at scale 5
 
 
 class WorkRequoteResultDataItem(TypedDict):
     key: str
     skipped: Literal["forced", "fixed", "unknown", "gone"] | None
-    price: int | None
+    price: int | None  # money, in minor units at scale 5
     components: list[WorkRequoteResultDataItemComponentsItem]
 
 
@@ -614,30 +614,30 @@ WorkSalesGetQuery = TypedDict(
 class WorkSalesGetResultDataNaturesItemRowsItem(TypedDict):
     label: str
     unit: str
-    quantity: int
-    net: int
-    cost: int | None
-    margin: int | None
+    quantity: int  # quantity, in minor units at scale 3
+    net: int  # money, in minor units at scale 2
+    cost: int | None  # money, in minor units at scale 2
+    margin: int | None  # money, in minor units at scale 2
 
 
 class WorkSalesGetResultDataNaturesItem(TypedDict):
     nature: Literal["supply", "labour", "equipment", "subcontract"]
-    net: int
-    cost: int | None
-    margin: int | None
+    net: int  # money, in minor units at scale 2
+    cost: int | None  # money, in minor units at scale 2
+    margin: int | None  # money, in minor units at scale 2
     rows: list[WorkSalesGetResultDataNaturesItemRowsItem]
 
 
 class WorkSalesGetResultDataTotal(TypedDict):
-    net: int
-    cost: int | None
-    margin: int | None
+    net: int  # money, in minor units at scale 2
+    cost: int | None  # money, in minor units at scale 2
+    margin: int | None  # money, in minor units at scale 2
 
 
 class WorkSalesGetResultDataOthers(TypedDict):
-    net: int
-    cost: int | None
-    margin: int | None
+    net: int  # money, in minor units at scale 2
+    cost: int | None  # money, in minor units at scale 2
+    margin: int | None  # money, in minor units at scale 2
     unknown: int
 
 
@@ -647,7 +647,7 @@ class WorkSalesGetResultData(TypedDict):
     costsShown: bool
     natures: list[WorkSalesGetResultDataNaturesItem]
     total: WorkSalesGetResultDataTotal
-    unsplit: int
+    unsplit: int  # money, in minor units at scale 2
     others: WorkSalesGetResultDataOthers
     skipped: int
 
@@ -696,8 +696,8 @@ class WorkUsesChangeBody(TypedDict):
 
 class WorkUsesChangeResultDataWorksItemLinesItem(TypedDict):
     id: str
-    before: int
-    after: int
+    before: int  # quantity, in minor units at scale 3
+    after: int  # quantity, in minor units at scale 3
     measured: bool
 
 
@@ -709,11 +709,11 @@ class WorkUsesChangeResultDataWorksItem(TypedDict):
     outcome: Literal["ready", "nothing", "unwritable", "self", "failed"]
     code: str
     lines: list[WorkUsesChangeResultDataWorksItemLinesItem]
-    price: int
-    computedBefore: int
-    computedAfter: int
+    price: int  # money, in minor units at scale 2
+    computedBefore: int  # money, in minor units at scale 2
+    computedAfter: int  # money, in minor units at scale 2
     incomplete: bool
-    priceSet: int | None
+    priceSet: int | None  # money, in minor units at scale 2
 
 
 class WorkUsesChangeResultDataRecalculated(TypedDict):
@@ -743,10 +743,10 @@ class WorkUsesGetResultDataWorksItem(TypedDict):
     label: str
     unit: str
     pricing: Literal["coefficients", "fixed"]
-    quantity: int
-    reference: int
-    price: int
-    computed: int
+    quantity: int  # quantity, in minor units at scale 3
+    reference: int  # quantity, in minor units at scale 3
+    price: int  # money, in minor units at scale 2
+    computed: int  # money, in minor units at scale 2
     writable: bool
 
 
@@ -754,7 +754,7 @@ class WorkUsesGetResultDataKitsItem(TypedDict):
     id: str
     ref: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class WorkUsesGetResultData(TypedDict):
@@ -811,7 +811,10 @@ class WorkRatesApi(SyncNamespace):
         return self._c._call("work.rates.get", "GET", "/work-rates", {}, query, None, options, 16)
 
     def update(self, body: WorkRatesUpdateBody, **options: Unpack[RequestOptions]) -> WorkRatesUpdateResult:
-        """``PUT /work-rates`` · ``work:read``"""
+        """``PUT /work-rates`` · ``work:read``
+
+        In minor units (``Money``): ``rates.hourly[].hourlyCost`` (amount, scale 2).
+        """
         return self._c._call("work.rates.update", "PUT", "/work-rates", {}, None, body, options, 1)
 
 
@@ -851,7 +854,10 @@ class WorkApi(SyncNamespace):
         return self._c._call("work.check", "POST", "/works/check", {}, None, body, options, 1)
 
     def expand(self, id: PathParam, body: WorkExpandBody, **options: Unpack[RequestOptions]) -> WorkExpandResult:
-        """``POST /works/{id}/expand`` · ``work:read``"""
+        """``POST /works/{id}/expand`` · ``work:read``
+
+        In minor units (``Money``): ``unitPrice`` (amount, scale 5).
+        """
         return self._c._call("work.expand", "POST", "/works/{id}/expand", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -954,7 +960,10 @@ class AsyncWorkRatesApi(AsyncNamespace):
         return await self._c._call("work.rates.get", "GET", "/work-rates", {}, query, None, options, 16)
 
     async def update(self, body: WorkRatesUpdateBody, **options: Unpack[RequestOptions]) -> WorkRatesUpdateResult:
-        """``PUT /work-rates`` · ``work:read``"""
+        """``PUT /work-rates`` · ``work:read``
+
+        In minor units (``Money``): ``rates.hourly[].hourlyCost`` (amount, scale 2).
+        """
         return await self._c._call("work.rates.update", "PUT", "/work-rates", {}, None, body, options, 1)
 
 
@@ -994,7 +1003,10 @@ class AsyncWorkApi(AsyncNamespace):
         return await self._c._call("work.check", "POST", "/works/check", {}, None, body, options, 1)
 
     async def expand(self, id: PathParam, body: WorkExpandBody, **options: Unpack[RequestOptions]) -> WorkExpandResult:
-        """``POST /works/{id}/expand`` · ``work:read``"""
+        """``POST /works/{id}/expand`` · ``work:read``
+
+        In minor units (``Money``): ``unitPrice`` (amount, scale 5).
+        """
         return await self._c._call("work.expand", "POST", "/works/{id}/expand", {"id": id}, None, body, options, 1)
 
     @cached_property

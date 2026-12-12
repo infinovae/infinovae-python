@@ -42,9 +42,9 @@ class LandedcostCreateBodyReceptionsItem(TypedDict):
 class LandedcostCreateBodyChargesItem(TypedDict, total=False):
     label: str
     kind: Literal["freight", "customs", "insurance", "handling", "other"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
-    original: int
+    original: int  # money, in minor units at scale 2
     rate: int | None
     method: Literal["value", "quantity", "weight", "volume", "equal"]
     supplierInvoice: str | None
@@ -129,9 +129,9 @@ class LandedcostUpdateBodyReceptionsItem(TypedDict):
 class LandedcostUpdateBodyChargesItem(TypedDict, total=False):
     label: str
     kind: Literal["freight", "customs", "insurance", "handling", "other"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     currency: str
-    original: int
+    original: int  # money, in minor units at scale 2
     rate: int | None
     method: Literal["value", "quantity", "weight", "volume", "equal"]
     supplierInvoice: str | None
@@ -246,7 +246,10 @@ class LandedcostApi(SyncNamespace):
         return self._c._call("landedcost.cancel", "POST", "/landed-costs/{id}/cancel", {"id": id}, None, body, options, 1)
 
     def create(self, body: LandedcostCreateBody, **options: Unpack[RequestOptions]) -> LandedcostCreateResult:
-        """``POST /landed-costs`` · ``landedcost:write``"""
+        """``POST /landed-costs`` · ``landedcost:write``
+
+        In minor units (``Money``): ``charges[].amount`` (amount, scale 2), ``charges[].original`` (amount, scale 2).
+        """
         return self._c._call("landedcost.create", "POST", "/landed-costs", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -284,7 +287,10 @@ class LandedcostApi(SyncNamespace):
         return LandedcostSharesApi(self._c)
 
     def update(self, id: PathParam, body: LandedcostUpdateBody, **options: Unpack[RequestOptions]) -> LandedcostUpdateResult:
-        """``PATCH /landed-costs/{id}`` · ``landedcost:write``"""
+        """``PATCH /landed-costs/{id}`` · ``landedcost:write``
+
+        In minor units (``Money``): ``charges[].amount`` (amount, scale 2), ``charges[].original`` (amount, scale 2).
+        """
         return self._c._call("landedcost.update", "PATCH", "/landed-costs/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: LandedcostValidateBody, **options: Unpack[RequestOptions]) -> LandedcostValidateResult:
@@ -380,7 +386,10 @@ class AsyncLandedcostApi(AsyncNamespace):
         return await self._c._call("landedcost.cancel", "POST", "/landed-costs/{id}/cancel", {"id": id}, None, body, options, 1)
 
     async def create(self, body: LandedcostCreateBody, **options: Unpack[RequestOptions]) -> LandedcostCreateResult:
-        """``POST /landed-costs`` · ``landedcost:write``"""
+        """``POST /landed-costs`` · ``landedcost:write``
+
+        In minor units (``Money``): ``charges[].amount`` (amount, scale 2), ``charges[].original`` (amount, scale 2).
+        """
         return await self._c._call("landedcost.create", "POST", "/landed-costs", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -418,7 +427,10 @@ class AsyncLandedcostApi(AsyncNamespace):
         return AsyncLandedcostSharesApi(self._c)
 
     async def update(self, id: PathParam, body: LandedcostUpdateBody, **options: Unpack[RequestOptions]) -> LandedcostUpdateResult:
-        """``PATCH /landed-costs/{id}`` · ``landedcost:write``"""
+        """``PATCH /landed-costs/{id}`` · ``landedcost:write``
+
+        In minor units (``Money``): ``charges[].amount`` (amount, scale 2), ``charges[].original`` (amount, scale 2).
+        """
         return await self._c._call("landedcost.update", "PATCH", "/landed-costs/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: LandedcostValidateBody, **options: Unpack[RequestOptions]) -> LandedcostValidateResult:

@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._types import PathParam, RequestOptions, UploadFile
 from ._schemas import (
@@ -191,9 +192,9 @@ class DocumentlayoutDefaultApi(SyncNamespace):
 class DocumentlayoutOfficeExampleApi(SyncNamespace):
     """``client.documentlayout.office.example``: operations of the ``documentlayout`` module."""
 
-    def get(self, query: DocumentlayoutOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: DocumentlayoutOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /document-layouts/office/example`` · ``documentlayout:read``"""
-        self._c._call("documentlayout.office.example.get", "GET", "/document-layouts/office/example", {}, query, None, options, 16)
+        return self._c._call("documentlayout.office.example.get", "GET", "/document-layouts/office/example", {}, query, None, options, 16)
 
 
 class DocumentlayoutOfficeStatusApi(SyncNamespace):
@@ -228,9 +229,9 @@ class DocumentlayoutOfficeApi(SyncNamespace):
         """``client.documentlayout.office.example``."""
         return DocumentlayoutOfficeExampleApi(self._c)
 
-    def get(self, id: PathParam, query: DocumentlayoutOfficeGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: DocumentlayoutOfficeGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /document-layouts/{id}/office`` · ``documentlayout:read``"""
-        self._c._call("documentlayout.office.get", "GET", "/document-layouts/{id}/office", {"id": id}, query, None, options, 16)
+        return self._c._call("documentlayout.office.get", "GET", "/document-layouts/{id}/office", {"id": id}, query, None, options, 16)
 
     @cached_property
     def status(self) -> DocumentlayoutOfficeStatusApi:
@@ -305,9 +306,9 @@ class AsyncDocumentlayoutDefaultApi(AsyncNamespace):
 class AsyncDocumentlayoutOfficeExampleApi(AsyncNamespace):
     """``client.documentlayout.office.example``: operations of the ``documentlayout`` module."""
 
-    async def get(self, query: DocumentlayoutOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: DocumentlayoutOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /document-layouts/office/example`` · ``documentlayout:read``"""
-        await self._c._call("documentlayout.office.example.get", "GET", "/document-layouts/office/example", {}, query, None, options, 16)
+        return await self._c._call("documentlayout.office.example.get", "GET", "/document-layouts/office/example", {}, query, None, options, 16)
 
 
 class AsyncDocumentlayoutOfficeStatusApi(AsyncNamespace):
@@ -342,9 +343,9 @@ class AsyncDocumentlayoutOfficeApi(AsyncNamespace):
         """``client.documentlayout.office.example``."""
         return AsyncDocumentlayoutOfficeExampleApi(self._c)
 
-    async def get(self, id: PathParam, query: DocumentlayoutOfficeGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: DocumentlayoutOfficeGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /document-layouts/{id}/office`` · ``documentlayout:read``"""
-        await self._c._call("documentlayout.office.get", "GET", "/document-layouts/{id}/office", {"id": id}, query, None, options, 16)
+        return await self._c._call("documentlayout.office.get", "GET", "/document-layouts/{id}/office", {"id": id}, query, None, options, 16)
 
     @cached_property
     def status(self) -> AsyncDocumentlayoutOfficeStatusApi:

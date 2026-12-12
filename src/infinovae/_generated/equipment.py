@@ -643,9 +643,9 @@ class EquipmentImportApi(SyncNamespace):
 class EquipmentLabelsApi(SyncNamespace):
     """``client.equipment.labels``: operations of the ``equipment`` module."""
 
-    def get(self, query: EquipmentLabelsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: EquipmentLabelsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipments/labels`` · ``equipment:write``"""
-        self._c._call("equipment.labels.get", "GET", "/equipments/labels", {}, query, None, options, 16)
+        return self._c._call("equipment.labels.get", "GET", "/equipments/labels", {}, query, None, options, 16)
 
 
 class EquipmentRecordLabelsApi(SyncNamespace):
@@ -983,9 +983,9 @@ class AsyncEquipmentImportApi(AsyncNamespace):
 class AsyncEquipmentLabelsApi(AsyncNamespace):
     """``client.equipment.labels``: operations of the ``equipment`` module."""
 
-    async def get(self, query: EquipmentLabelsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: EquipmentLabelsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipments/labels`` · ``equipment:write``"""
-        await self._c._call("equipment.labels.get", "GET", "/equipments/labels", {}, query, None, options, 16)
+        return await self._c._call("equipment.labels.get", "GET", "/equipments/labels", {}, query, None, options, 16)
 
 
 class AsyncEquipmentRecordLabelsApi(AsyncNamespace):

@@ -2442,9 +2442,9 @@ class CmmsEquipmentInspectionsAttachmentsApi(SyncNamespace):
 class CmmsEquipmentInspectionsCertificateApi(SyncNamespace):
     """``client.cmms.equipment_inspections.certificate``: operations of the ``cmms`` module."""
 
-    def get(self, id: PathParam, query: CmmsEquipmentInspectionsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: CmmsEquipmentInspectionsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipment-inspections/{id}/certificate`` · ``equipment:read``"""
-        self._c._call("cmms.equipmentInspections.certificate.get", "GET", "/equipment-inspections/{id}/certificate", {"id": id}, query, None, options, 16)
+        return self._c._call("cmms.equipmentInspections.certificate.get", "GET", "/equipment-inspections/{id}/certificate", {"id": id}, query, None, options, 16)
 
 
 class CmmsEquipmentInspectionsExportDataFieldsApi(SyncNamespace):
@@ -2556,9 +2556,9 @@ class CmmsEquipmentInspectionsRecordLabelsApi(SyncNamespace):
 class CmmsEquipmentInspectionsRegisterApi(SyncNamespace):
     """``client.cmms.equipment_inspections.register``: operations of the ``cmms`` module."""
 
-    def get(self, query: CmmsEquipmentInspectionsRegisterGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: CmmsEquipmentInspectionsRegisterGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipment-inspections/register`` · ``equipment:read``"""
-        self._c._call("cmms.equipmentInspections.register.get", "GET", "/equipment-inspections/register", {}, query, None, options, 16)
+        return self._c._call("cmms.equipmentInspections.register.get", "GET", "/equipment-inspections/register", {}, query, None, options, 16)
 
 
 class CmmsEquipmentInspectionsRoundsApi(SyncNamespace):
@@ -2683,9 +2683,9 @@ class CmmsEquipmentsByRequestTokenApi(SyncNamespace):
 class CmmsEquipmentsConsumptionExportApi(SyncNamespace):
     """``client.cmms.equipments.consumption.export``: operations of the ``cmms`` module."""
 
-    def get(self, query: CmmsEquipmentsConsumptionExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: CmmsEquipmentsConsumptionExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipments/consumption/export`` · ``equipment:read``"""
-        self._c._call("cmms.equipments.consumption.export.get", "GET", "/equipments/consumption/export", {}, query, None, options, 16)
+        return self._c._call("cmms.equipments.consumption.export.get", "GET", "/equipments/consumption/export", {}, query, None, options, 16)
 
 
 class CmmsEquipmentsConsumptionApi(SyncNamespace):
@@ -2855,9 +2855,9 @@ class CmmsEquipmentsReadingsApi(SyncNamespace):
 class CmmsEquipmentsReliabilityExportApi(SyncNamespace):
     """``client.cmms.equipments.reliability.export``: operations of the ``cmms`` module."""
 
-    def get(self, query: CmmsEquipmentsReliabilityExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: CmmsEquipmentsReliabilityExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipments/reliability/export`` · ``equipment:read``"""
-        self._c._call("cmms.equipments.reliability.export.get", "GET", "/equipments/reliability/export", {}, query, None, options, 16)
+        return self._c._call("cmms.equipments.reliability.export.get", "GET", "/equipments/reliability/export", {}, query, None, options, 16)
 
 
 class CmmsEquipmentsReliabilityApi(SyncNamespace):
@@ -3454,9 +3454,9 @@ class AsyncCmmsEquipmentInspectionsAttachmentsApi(AsyncNamespace):
 class AsyncCmmsEquipmentInspectionsCertificateApi(AsyncNamespace):
     """``client.cmms.equipment_inspections.certificate``: operations of the ``cmms`` module."""
 
-    async def get(self, id: PathParam, query: CmmsEquipmentInspectionsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: CmmsEquipmentInspectionsCertificateGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipment-inspections/{id}/certificate`` · ``equipment:read``"""
-        await self._c._call("cmms.equipmentInspections.certificate.get", "GET", "/equipment-inspections/{id}/certificate", {"id": id}, query, None, options, 16)
+        return await self._c._call("cmms.equipmentInspections.certificate.get", "GET", "/equipment-inspections/{id}/certificate", {"id": id}, query, None, options, 16)
 
 
 class AsyncCmmsEquipmentInspectionsExportDataFieldsApi(AsyncNamespace):
@@ -3568,9 +3568,9 @@ class AsyncCmmsEquipmentInspectionsRecordLabelsApi(AsyncNamespace):
 class AsyncCmmsEquipmentInspectionsRegisterApi(AsyncNamespace):
     """``client.cmms.equipment_inspections.register``: operations of the ``cmms`` module."""
 
-    async def get(self, query: CmmsEquipmentInspectionsRegisterGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: CmmsEquipmentInspectionsRegisterGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipment-inspections/register`` · ``equipment:read``"""
-        await self._c._call("cmms.equipmentInspections.register.get", "GET", "/equipment-inspections/register", {}, query, None, options, 16)
+        return await self._c._call("cmms.equipmentInspections.register.get", "GET", "/equipment-inspections/register", {}, query, None, options, 16)
 
 
 class AsyncCmmsEquipmentInspectionsRoundsApi(AsyncNamespace):
@@ -3695,9 +3695,9 @@ class AsyncCmmsEquipmentsByRequestTokenApi(AsyncNamespace):
 class AsyncCmmsEquipmentsConsumptionExportApi(AsyncNamespace):
     """``client.cmms.equipments.consumption.export``: operations of the ``cmms`` module."""
 
-    async def get(self, query: CmmsEquipmentsConsumptionExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: CmmsEquipmentsConsumptionExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipments/consumption/export`` · ``equipment:read``"""
-        await self._c._call("cmms.equipments.consumption.export.get", "GET", "/equipments/consumption/export", {}, query, None, options, 16)
+        return await self._c._call("cmms.equipments.consumption.export.get", "GET", "/equipments/consumption/export", {}, query, None, options, 16)
 
 
 class AsyncCmmsEquipmentsConsumptionApi(AsyncNamespace):
@@ -3867,9 +3867,9 @@ class AsyncCmmsEquipmentsReadingsApi(AsyncNamespace):
 class AsyncCmmsEquipmentsReliabilityExportApi(AsyncNamespace):
     """``client.cmms.equipments.reliability.export``: operations of the ``cmms`` module."""
 
-    async def get(self, query: CmmsEquipmentsReliabilityExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: CmmsEquipmentsReliabilityExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /equipments/reliability/export`` · ``equipment:read``"""
-        await self._c._call("cmms.equipments.reliability.export.get", "GET", "/equipments/reliability/export", {}, query, None, options, 16)
+        return await self._c._call("cmms.equipments.reliability.export.get", "GET", "/equipments/reliability/export", {}, query, None, options, 16)
 
 
 class AsyncCmmsEquipmentsReliabilityApi(AsyncNamespace):

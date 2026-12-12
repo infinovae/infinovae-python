@@ -3142,12 +3142,12 @@ class FleetVehicleCostsAttachmentsApi(SyncNamespace):
 class FleetVehicleCostsExportApi(SyncNamespace):
     """``client.fleet.vehicle_costs.export``: operations of the ``fleet`` module."""
 
-    def get(self, query: FleetVehicleCostsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: FleetVehicleCostsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /vehicle-costs/export`` · ``fleet:export``
 
         Not a paged list: answered whole.
         """
-        self._c._call("fleet.vehicleCosts.export.get", "GET", "/vehicle-costs/export", {}, query, None, options, 24)
+        return self._c._call("fleet.vehicleCosts.export.get", "GET", "/vehicle-costs/export", {}, query, None, options, 24)
 
 
 class FleetVehicleCostsExportDataFieldsApi(SyncNamespace):
@@ -4174,9 +4174,9 @@ class FleetVehiclesImportApi(SyncNamespace):
 class FleetVehiclesLabelsApi(SyncNamespace):
     """``client.fleet.vehicles.labels``: operations of the ``fleet`` module."""
 
-    def get(self, query: FleetVehiclesLabelsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: FleetVehiclesLabelsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /vehicles/labels`` · ``fleet:manage``"""
-        self._c._call("fleet.vehicles.labels.get", "GET", "/vehicles/labels", {}, query, None, options, 16)
+        return self._c._call("fleet.vehicles.labels.get", "GET", "/vehicles/labels", {}, query, None, options, 16)
 
 
 class FleetVehiclesPeopleApi(SyncNamespace):
@@ -4747,12 +4747,12 @@ class AsyncFleetVehicleCostsAttachmentsApi(AsyncNamespace):
 class AsyncFleetVehicleCostsExportApi(AsyncNamespace):
     """``client.fleet.vehicle_costs.export``: operations of the ``fleet`` module."""
 
-    async def get(self, query: FleetVehicleCostsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: FleetVehicleCostsExportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /vehicle-costs/export`` · ``fleet:export``
 
         Not a paged list: answered whole.
         """
-        await self._c._call("fleet.vehicleCosts.export.get", "GET", "/vehicle-costs/export", {}, query, None, options, 24)
+        return await self._c._call("fleet.vehicleCosts.export.get", "GET", "/vehicle-costs/export", {}, query, None, options, 24)
 
 
 class AsyncFleetVehicleCostsExportDataFieldsApi(AsyncNamespace):
@@ -5779,9 +5779,9 @@ class AsyncFleetVehiclesImportApi(AsyncNamespace):
 class AsyncFleetVehiclesLabelsApi(AsyncNamespace):
     """``client.fleet.vehicles.labels``: operations of the ``fleet`` module."""
 
-    async def get(self, query: FleetVehiclesLabelsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: FleetVehiclesLabelsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /vehicles/labels`` · ``fleet:manage``"""
-        await self._c._call("fleet.vehicles.labels.get", "GET", "/vehicles/labels", {}, query, None, options, 16)
+        return await self._c._call("fleet.vehicles.labels.get", "GET", "/vehicles/labels", {}, query, None, options, 16)
 
 
 class AsyncFleetVehiclesPeopleApi(AsyncNamespace):

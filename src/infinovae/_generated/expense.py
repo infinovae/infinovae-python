@@ -30,7 +30,7 @@ from ._schemas import (
 
 class ExpenseLimitsCreateBody(TypedDict):
     entity: NotRequired[str]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     type: NotRequired[str]
     period: NotRequired[Literal["line", "day", "month", "year"]]
     mode: NotRequired[Literal["warn", "block"]]
@@ -43,7 +43,7 @@ class ExpenseLimitsCreateResultData(TypedDict):
     entity: str
     type: str
     period: Literal["line", "day", "month", "year"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     mode: Literal["warn", "block"]
     note: str
     isActive: bool
@@ -63,7 +63,7 @@ class ExpenseLimitsListResultDataItem(TypedDict):
     entity: str
     type: str
     period: Literal["line", "day", "month", "year"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     mode: Literal["warn", "block"]
     note: str
     isActive: bool
@@ -76,7 +76,7 @@ class ExpenseLimitsListResult(TypedDict):
 
 class ExpenseLimitsUpdateBody(TypedDict):
     version: int
-    amount: NotRequired[int]
+    amount: NotRequired[int]  # money, in minor units at scale 2
     type: NotRequired[str]
     period: NotRequired[Literal["line", "day", "month", "year"]]
     mode: NotRequired[Literal["warn", "block"]]
@@ -89,7 +89,7 @@ class ExpenseLimitsUpdateResultData(TypedDict):
     entity: str
     type: str
     period: Literal["line", "day", "month", "year"]
-    amount: int
+    amount: int  # money, in minor units at scale 2
     mode: Literal["warn", "block"]
     note: str
     isActive: bool
@@ -107,8 +107,8 @@ class ExpenseMileageScalesCopyBody(TypedDict):
 
 class ExpenseMileageScalesCopyResultDataItemBracketsItem(TypedDict):
     upTo: int | None
-    perKm: int
-    fixed: int
+    perKm: int  # money, in minor units at scale 5
+    fixed: int  # money, in minor units at scale 2
 
 
 class ExpenseMileageScalesCopyResultDataItem(TypedDict):
@@ -136,8 +136,8 @@ class ExpenseMileageScalesListQuery(TypedDict):
 
 class ExpenseMileageScalesListResultDataItemBracketsItem(TypedDict):
     upTo: int | None
-    perKm: int
-    fixed: int
+    perKm: int  # money, in minor units at scale 5
+    fixed: int  # money, in minor units at scale 2
 
 
 class ExpenseMileageScalesListResultDataItem(TypedDict):
@@ -160,8 +160,8 @@ class ExpenseMileageScalesListResult(TypedDict):
 
 class ExpenseMileageScalesUpdateBodyBracketsItem(TypedDict):
     upTo: int | None
-    perKm: int
-    fixed: int
+    perKm: int  # money, in minor units at scale 5
+    fixed: int  # money, in minor units at scale 2
 
 
 class ExpenseMileageScalesUpdateBody(TypedDict):
@@ -179,8 +179,8 @@ class ExpenseMileageScalesUpdateBody(TypedDict):
 
 class ExpenseMileageScalesUpdateResultDataBracketsItem(TypedDict):
     upTo: int | None
-    perKm: int
-    fixed: int
+    perKm: int  # money, in minor units at scale 5
+    fixed: int  # money, in minor units at scale 2
 
 
 class ExpenseMileageScalesUpdateResultData(TypedDict):
@@ -323,7 +323,7 @@ class ExpenseReportsCreateBodyLinesItem(TypedDict):
     km: NotRequired[int]
     vehicle: NotRequired[str]
     odometer: NotRequired[int | None]
-    litres: NotRequired[int | None]
+    litres: NotRequired[int | None]  # quantity, in minor units at scale 3
     regularize: NotRequired[int]
 
 
@@ -396,7 +396,7 @@ class ExpenseReportsLinesBodyLinesItem(TypedDict):
     km: NotRequired[int]
     vehicle: NotRequired[str]
     odometer: NotRequired[int | None]
-    litres: NotRequired[int | None]
+    litres: NotRequired[int | None]  # quantity, in minor units at scale 3
     regularize: NotRequired[int]
 
 
@@ -563,42 +563,42 @@ class ExpenseReportsStatsGetQuery(TypedDict, total=False):
 
 class ExpenseReportsStatsGetResultDataStatusesValue(TypedDict):
     count: int
-    total: int
+    total: int  # money, in minor units at scale 2
 
 
 class ExpenseReportsStatsGetResultDataToApprove(TypedDict):
     count: int
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class ExpenseReportsStatsGetResultDataToPay(TypedDict):
     count: int
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class ExpenseReportsStatsGetResultDataMonthsItem(TypedDict):
     month: str
-    spent: int
-    submitted: int
+    spent: int  # money, in minor units at scale 2
+    submitted: int  # money, in minor units at scale 2
 
 
 class ExpenseReportsStatsGetResultDataKindsItem(TypedDict):
     type: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     count: int
 
 
 class ExpenseReportsStatsGetResultDataEmployeesItem(TypedDict):
     id: str
     label: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class ExpenseReportsStatsGetResultData(TypedDict):
     statuses: dict[str, ExpenseReportsStatsGetResultDataStatusesValue]
     toApprove: ExpenseReportsStatsGetResultDataToApprove
     toPay: ExpenseReportsStatsGetResultDataToPay
-    paid: int
+    paid: int  # money, in minor units at scale 2
     km: int
     months: list[ExpenseReportsStatsGetResultDataMonthsItem]
     kinds: list[ExpenseReportsStatsGetResultDataKindsItem]
@@ -634,7 +634,7 @@ class ExpenseReportsUpdateBodyLinesItem(TypedDict):
     km: NotRequired[int]
     vehicle: NotRequired[str]
     odometer: NotRequired[int | None]
-    litres: NotRequired[int | None]
+    litres: NotRequired[int | None]  # quantity, in minor units at scale 3
     regularize: NotRequired[int]
 
 
@@ -696,11 +696,11 @@ class ExpenseVehiclesUsageGetQuery(TypedDict, total=False):
 class ExpenseVehiclesUsageGetResultDataYearsItem(TypedDict):
     year: int
     km: int
-    counted: int
-    due: int | None
+    counted: int  # money, in minor units at scale 2
+    due: int | None  # money, in minor units at scale 2
     scaleYear: int | None
     scaleLabel: str
-    difference: int | None
+    difference: int | None  # money, in minor units at scale 2
 
 
 class ExpenseVehiclesUsageGetResultDataTripsItem(TypedDict):
@@ -710,7 +710,7 @@ class ExpenseVehiclesUsageGetResultDataTripsItem(TypedDict):
     status: str
     date: str
     km: int
-    amount: int
+    amount: int  # money, in minor units at scale 2
     description: str
 
 
@@ -729,7 +729,10 @@ class ExpenseLimitsApi(SyncNamespace):
     """``client.expense.limits``: operations of the ``expense`` module."""
 
     def create(self, body: ExpenseLimitsCreateBody, **options: Unpack[RequestOptions]) -> ExpenseLimitsCreateResult:
-        """``POST /expense-limits`` · ``expense:configure``"""
+        """``POST /expense-limits`` · ``expense:configure``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("expense.limits.create", "POST", "/expense-limits", {}, None, body, options, 1)
 
     def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -741,7 +744,10 @@ class ExpenseLimitsApi(SyncNamespace):
         return self._c._call("expense.limits.list", "GET", "/expense-limits", {}, query, None, options, 16)
 
     def update(self, id: PathParam, body: ExpenseLimitsUpdateBody, **options: Unpack[RequestOptions]) -> ExpenseLimitsUpdateResult:
-        """``PATCH /expense-limits/{id}`` · ``expense:configure``"""
+        """``PATCH /expense-limits/{id}`` · ``expense:configure``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return self._c._call("expense.limits.update", "PATCH", "/expense-limits/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -761,7 +767,10 @@ class ExpenseMileageScalesApi(SyncNamespace):
         return self._c._call("expense.mileageScales.list", "GET", "/mileage-scales", {}, query, None, options, 16)
 
     def update(self, body: ExpenseMileageScalesUpdateBody, **options: Unpack[RequestOptions]) -> ExpenseMileageScalesUpdateResult:
-        """``PUT /mileage-scales`` · ``expense:configure``"""
+        """``PUT /mileage-scales`` · ``expense:configure``
+
+        In minor units (``Money``): ``brackets[].perKm`` (amount, scale 5), ``brackets[].fixed`` (amount, scale 2).
+        """
         return self._c._call("expense.mileageScales.update", "PUT", "/mileage-scales", {}, None, body, options, 1)
 
 
@@ -915,7 +924,7 @@ class ExpenseReportsLinesApi(SyncNamespace):
     def __call__(self, id: PathParam, body: ExpenseReportsLinesBody, **options: Unpack[RequestOptions]) -> ExpenseReportsLinesResult:
         """``POST /expense-reports/{id}/lines`` · ``expense:write``
 
-        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2).
+        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2), ``lines[].litres`` (quantity, scale 3).
         """
         return self._c._call("expense.reports.lines", "POST", "/expense-reports/{id}/lines", {"id": id}, None, body, options, 1)
 
@@ -1062,7 +1071,7 @@ class ExpenseReportsApi(SyncNamespace):
     def create(self, body: ExpenseReportsCreateBody, **options: Unpack[RequestOptions]) -> ExpenseReportsCreateResult:
         """``POST /expense-reports`` · ``expense:write``
 
-        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2).
+        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2), ``lines[].litres`` (quantity, scale 3).
         """
         return self._c._call("expense.reports.create", "POST", "/expense-reports", {}, None, body, options, 1)
 
@@ -1150,7 +1159,7 @@ class ExpenseReportsApi(SyncNamespace):
     def update(self, id: PathParam, body: ExpenseReportsUpdateBody, **options: Unpack[RequestOptions]) -> ExpenseReportsUpdateResult:
         """``PATCH /expense-reports/{id}`` · ``expense:write``
 
-        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2).
+        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2), ``lines[].litres`` (quantity, scale 3).
         """
         return self._c._call("expense.reports.update", "PATCH", "/expense-reports/{id}", {"id": id}, None, body, options, 1)
 
@@ -1208,7 +1217,10 @@ class AsyncExpenseLimitsApi(AsyncNamespace):
     """``client.expense.limits``: operations of the ``expense`` module."""
 
     async def create(self, body: ExpenseLimitsCreateBody, **options: Unpack[RequestOptions]) -> ExpenseLimitsCreateResult:
-        """``POST /expense-limits`` · ``expense:configure``"""
+        """``POST /expense-limits`` · ``expense:configure``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("expense.limits.create", "POST", "/expense-limits", {}, None, body, options, 1)
 
     async def delete(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
@@ -1220,7 +1232,10 @@ class AsyncExpenseLimitsApi(AsyncNamespace):
         return await self._c._call("expense.limits.list", "GET", "/expense-limits", {}, query, None, options, 16)
 
     async def update(self, id: PathParam, body: ExpenseLimitsUpdateBody, **options: Unpack[RequestOptions]) -> ExpenseLimitsUpdateResult:
-        """``PATCH /expense-limits/{id}`` · ``expense:configure``"""
+        """``PATCH /expense-limits/{id}`` · ``expense:configure``
+
+        In minor units (``Money``): ``amount`` (amount, scale 2).
+        """
         return await self._c._call("expense.limits.update", "PATCH", "/expense-limits/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -1240,7 +1255,10 @@ class AsyncExpenseMileageScalesApi(AsyncNamespace):
         return await self._c._call("expense.mileageScales.list", "GET", "/mileage-scales", {}, query, None, options, 16)
 
     async def update(self, body: ExpenseMileageScalesUpdateBody, **options: Unpack[RequestOptions]) -> ExpenseMileageScalesUpdateResult:
-        """``PUT /mileage-scales`` · ``expense:configure``"""
+        """``PUT /mileage-scales`` · ``expense:configure``
+
+        In minor units (``Money``): ``brackets[].perKm`` (amount, scale 5), ``brackets[].fixed`` (amount, scale 2).
+        """
         return await self._c._call("expense.mileageScales.update", "PUT", "/mileage-scales", {}, None, body, options, 1)
 
 
@@ -1394,7 +1412,7 @@ class AsyncExpenseReportsLinesApi(AsyncNamespace):
     async def __call__(self, id: PathParam, body: ExpenseReportsLinesBody, **options: Unpack[RequestOptions]) -> ExpenseReportsLinesResult:
         """``POST /expense-reports/{id}/lines`` · ``expense:write``
 
-        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2).
+        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2), ``lines[].litres`` (quantity, scale 3).
         """
         return await self._c._call("expense.reports.lines", "POST", "/expense-reports/{id}/lines", {"id": id}, None, body, options, 1)
 
@@ -1541,7 +1559,7 @@ class AsyncExpenseReportsApi(AsyncNamespace):
     async def create(self, body: ExpenseReportsCreateBody, **options: Unpack[RequestOptions]) -> ExpenseReportsCreateResult:
         """``POST /expense-reports`` · ``expense:write``
 
-        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2).
+        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2), ``lines[].litres`` (quantity, scale 3).
         """
         return await self._c._call("expense.reports.create", "POST", "/expense-reports", {}, None, body, options, 1)
 
@@ -1629,7 +1647,7 @@ class AsyncExpenseReportsApi(AsyncNamespace):
     async def update(self, id: PathParam, body: ExpenseReportsUpdateBody, **options: Unpack[RequestOptions]) -> ExpenseReportsUpdateResult:
         """``PATCH /expense-reports/{id}`` · ``expense:write``
 
-        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2).
+        In minor units (``Money``): ``lines[].amount`` (amount, scale 2), ``lines[].originalAmount`` (amount, scale 2), ``lines[].vat`` (amount, scale 2), ``lines[].litres`` (quantity, scale 3).
         """
         return await self._c._call("expense.reports.update", "PATCH", "/expense-reports/{id}", {"id": id}, None, body, options, 1)
 

@@ -726,9 +726,9 @@ class LeaveRequestsRecordLabelsApi(SyncNamespace):
 class LeaveRequestsStatementExportApi(SyncNamespace):
     """``client.leave.requests.statement.export``: operations of the ``leave`` module."""
 
-    def get(self, query: LeaveRequestsStatementExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: LeaveRequestsStatementExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /leave-requests/statement/export`` · ``leave:readAll``"""
-        self._c._call("leave.requests.statement.export.get", "GET", "/leave-requests/statement/export", {}, query, None, options, 16)
+        return self._c._call("leave.requests.statement.export.get", "GET", "/leave-requests/statement/export", {}, query, None, options, 16)
 
 
 class LeaveRequestsStatementApi(SyncNamespace):
@@ -1082,9 +1082,9 @@ class AsyncLeaveRequestsRecordLabelsApi(AsyncNamespace):
 class AsyncLeaveRequestsStatementExportApi(AsyncNamespace):
     """``client.leave.requests.statement.export``: operations of the ``leave`` module."""
 
-    async def get(self, query: LeaveRequestsStatementExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: LeaveRequestsStatementExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /leave-requests/statement/export`` · ``leave:readAll``"""
-        await self._c._call("leave.requests.statement.export.get", "GET", "/leave-requests/statement/export", {}, query, None, options, 16)
+        return await self._c._call("leave.requests.statement.export.get", "GET", "/leave-requests/statement/export", {}, query, None, options, 16)
 
 
 class AsyncLeaveRequestsStatementApi(AsyncNamespace):

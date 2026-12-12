@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._pager import AsyncPager, Pager
 from .._types import PathParam, RequestOptions
@@ -233,7 +234,7 @@ class PosCashiersPinUpdateBody(TypedDict):
 class PosDepositsKeepCreateBody(TypedDict):
     session: str
     product: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class PosDepositsKeepCreateResult(TypedDict):
@@ -243,7 +244,7 @@ class PosDepositsKeepCreateResult(TypedDict):
 class PosDepositsRefundCreateBody(TypedDict):
     session: str
     product: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     method: str
 
 
@@ -1347,7 +1348,7 @@ class PosTerminalsCatalogueListResultDataItem(TypedDict):
     tare: int
     variantCount: int
     attributes: list[PosTerminalsCatalogueListResultDataItemAttributesItem]
-    stock: int | None
+    stock: int | None  # quantity, in minor units at scale 3
 
 
 class PosTerminalsCatalogueListResultMeta(TypedDict):
@@ -1455,7 +1456,7 @@ class PosTerminalsDepositsListResultDataItem(TypedDict):
     id: str
     ref: str
     label: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     outstanding: int
 
 
@@ -1529,7 +1530,7 @@ class PosTerminalsExpiringListResultDataItem(TypedDict):
     lot: str
     date: str
     daysLeft: int
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     expired: bool
     markdown: int
 
@@ -1922,9 +1923,9 @@ class PosTicketsItemsBody(TypedDict, total=False):
     version: int
     product: str
     barcode: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     label: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     vatRate: str
     course: int
     seller: str
@@ -2029,7 +2030,7 @@ class PosTicketsListResultDataItemKitchenItem(TypedDict):
     id: str
     line: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     note: str
     course: int
     station: str | None
@@ -2045,7 +2046,7 @@ class PosTicketsListResultDataItemReturnOf(TypedDict):
 
 class PosTicketsListResultDataItemExchangeOf(TypedDict):
     ticket: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     invoiceRef: str
 
 
@@ -2059,31 +2060,31 @@ class PosTicketsListResultDataItemLinesItem(TypedDict):
     product: str | None
     productRef: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vat: PosTicketsListResultDataItemLinesItemVat
-    amount: int
-    net: int
-    eco: int
+    amount: int  # money, in minor units at scale 2
+    net: int  # money, in minor units at scale 2
+    eco: int  # money, in minor units at scale 2
     priceSet: bool
 
 
 class PosTicketsListResultDataItemCheckoutPaymentsItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     giftCard: NotRequired[str]
 
 
 class PosTicketsListResultDataItemCheckoutSharesItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsListResultDataItemCheckoutTip(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsListResultDataItemCheckoutCredit(TypedDict):
@@ -2092,12 +2093,12 @@ class PosTicketsListResultDataItemCheckoutCredit(TypedDict):
 
 
 class PosTicketsListResultDataItemCheckoutExchange(TypedDict):
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsListResultDataItemCheckout(TypedDict):
     payments: list[PosTicketsListResultDataItemCheckoutPaymentsItem]
-    change: int
+    change: int  # money, in minor units at scale 2
     shares: list[PosTicketsListResultDataItemCheckoutSharesItem]
     tip: PosTicketsListResultDataItemCheckoutTip | None
     invoice: str | None
@@ -2154,7 +2155,7 @@ class PosTicketsListResultDataItem(TypedDict):
     emails: list[PosTicketsListResultDataItemEmailsItem]
     version: int
     sessionRef: str
-    returned: int
+    returned: int  # money, in minor units at scale 2
     cancelledAt: str | None
 
 
@@ -2224,7 +2225,7 @@ class PosTicketsListItemKitchenItem(TypedDict):
     id: str
     line: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     note: str
     course: int
     station: str | None
@@ -2240,7 +2241,7 @@ class PosTicketsListItemReturnOf(TypedDict):
 
 class PosTicketsListItemExchangeOf(TypedDict):
     ticket: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     invoiceRef: str
 
 
@@ -2254,31 +2255,31 @@ class PosTicketsListItemLinesItem(TypedDict):
     product: str | None
     productRef: str
     label: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     unit: str
-    unitPrice: int
+    unitPrice: int  # money, in minor units at scale 5
     discount: int
     vat: PosTicketsListItemLinesItemVat
-    amount: int
-    net: int
-    eco: int
+    amount: int  # money, in minor units at scale 2
+    net: int  # money, in minor units at scale 2
+    eco: int  # money, in minor units at scale 2
     priceSet: bool
 
 
 class PosTicketsListItemCheckoutPaymentsItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     giftCard: NotRequired[str]
 
 
 class PosTicketsListItemCheckoutSharesItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsListItemCheckoutTip(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsListItemCheckoutCredit(TypedDict):
@@ -2287,12 +2288,12 @@ class PosTicketsListItemCheckoutCredit(TypedDict):
 
 
 class PosTicketsListItemCheckoutExchange(TypedDict):
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsListItemCheckout(TypedDict):
     payments: list[PosTicketsListItemCheckoutPaymentsItem]
-    change: int
+    change: int  # money, in minor units at scale 2
     shares: list[PosTicketsListItemCheckoutSharesItem]
     tip: PosTicketsListItemCheckoutTip | None
     invoice: str | None
@@ -2349,7 +2350,7 @@ class PosTicketsListItem(TypedDict):
     emails: list[PosTicketsListItemEmailsItem]
     version: int
     sessionRef: str
-    returned: int
+    returned: int  # money, in minor units at scale 2
     cancelledAt: str | None
 
 
@@ -2364,18 +2365,18 @@ class PosTicketsMergeResult(TypedDict):
 
 class PosTicketsPayBodyPaymentsItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
     giftCard: NotRequired[str]
 
 
 class PosTicketsPayBodyTip(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsPayBodySharesItem(TypedDict):
     method: str
-    amount: int
+    amount: int  # money, in minor units at scale 2
 
 
 class PosTicketsPayBody(TypedDict):
@@ -2431,7 +2432,7 @@ class PosTicketsReceiptGetQuery(TypedDict, total=False):
 
 class PosTicketsSplitBodyLinesItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class PosTicketsSplitBody(TypedDict):
@@ -2454,8 +2455,8 @@ class PosTicketsSplitResult(TypedDict):
 
 class PosTicketsUpdateBodyLinesItem(TypedDict):
     id: str
-    quantity: int
-    unitPrice: NotRequired[int]
+    quantity: int  # quantity, in minor units at scale 3
+    unitPrice: NotRequired[int]  # money, in minor units at scale 5
     discount: NotRequired[int]
 
 
@@ -2572,7 +2573,10 @@ class PosDepositsKeepApi(SyncNamespace):
     """``client.pos.deposits.keep``: operations of the ``pos`` module."""
 
     def create(self, body: PosDepositsKeepCreateBody, **options: Unpack[RequestOptions]) -> PosDepositsKeepCreateResult:
-        """``POST /pos/deposits/keep`` · ``pos:refund``"""
+        """``POST /pos/deposits/keep`` · ``pos:refund``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("pos.deposits.keep.create", "POST", "/pos/deposits/keep", {}, None, body, options, 1)
 
 
@@ -2580,7 +2584,10 @@ class PosDepositsRefundApi(SyncNamespace):
     """``client.pos.deposits.refund``: operations of the ``pos`` module."""
 
     def create(self, body: PosDepositsRefundCreateBody, **options: Unpack[RequestOptions]) -> PosDepositsRefundCreateResult:
-        """``POST /pos/deposits/refund`` · ``pos:refund``"""
+        """``POST /pos/deposits/refund`` · ``pos:refund``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("pos.deposits.refund.create", "POST", "/pos/deposits/refund", {}, None, body, options, 1)
 
 
@@ -2647,9 +2654,9 @@ class PosDevicesApi(SyncNamespace):
 class PosFloorsQrApi(SyncNamespace):
     """``client.pos.floors.qr``: operations of the ``pos`` module."""
 
-    def get(self, id: PathParam, query: PosFloorsQrGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: PosFloorsQrGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/floors/{id}/qr`` · ``pos:manage``"""
-        self._c._call("pos.floors.qr.get", "GET", "/pos/floors/{id}/qr", {"id": id}, query, None, options, 16)
+        return self._c._call("pos.floors.qr.get", "GET", "/pos/floors/{id}/qr", {"id": id}, query, None, options, 16)
 
 
 class PosFloorsApi(SyncNamespace):
@@ -2828,9 +2835,9 @@ class PosSessionsTipsApi(SyncNamespace):
 class PosSessionsZApi(SyncNamespace):
     """``client.pos.sessions.z``: operations of the ``pos`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/sessions/{id}/z`` · ``pos:read``"""
-        self._c._call("pos.sessions.z.get", "GET", "/pos/sessions/{id}/z", {"id": id}, None, None, options, 0)
+        return self._c._call("pos.sessions.z.get", "GET", "/pos/sessions/{id}/z", {"id": id}, None, None, options, 0)
 
 
 class PosSessionsApi(SyncNamespace):
@@ -3119,9 +3126,9 @@ class PosTicketsBillApi(SyncNamespace):
         """``POST /pos/tickets/{id}/bill`` · ``pos:sell``"""
         return self._c._call("pos.tickets.bill.create", "POST", "/pos/tickets/{id}/bill", {"id": id}, None, body, options, 1)
 
-    def get(self, id: PathParam, query: PosTicketsBillGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: PosTicketsBillGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/tickets/{id}/bill`` · ``pos:sell``"""
-        self._c._call("pos.tickets.bill.get", "GET", "/pos/tickets/{id}/bill", {"id": id}, query, None, options, 16)
+        return self._c._call("pos.tickets.bill.get", "GET", "/pos/tickets/{id}/bill", {"id": id}, query, None, options, 16)
 
 
 class PosTicketsCardsApi(SyncNamespace):
@@ -3179,9 +3186,9 @@ class PosTicketsPrintApi(SyncNamespace):
 class PosTicketsReceiptApi(SyncNamespace):
     """``client.pos.tickets.receipt``: operations of the ``pos`` module."""
 
-    def get(self, id: PathParam, query: PosTicketsReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: PosTicketsReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/tickets/{id}/receipt`` · ``pos:sell``"""
-        self._c._call("pos.tickets.receipt.get", "GET", "/pos/tickets/{id}/receipt", {"id": id}, query, None, options, 16)
+        return self._c._call("pos.tickets.receipt.get", "GET", "/pos/tickets/{id}/receipt", {"id": id}, query, None, options, 16)
 
 
 class PosTicketsApi(SyncNamespace):
@@ -3228,7 +3235,10 @@ class PosTicketsApi(SyncNamespace):
         return self._c._call("pos.tickets.get", "GET", "/pos/tickets/{id}", {"id": id}, None, None, options, 0)
 
     def items(self, id: PathParam, body: PosTicketsItemsBody, **options: Unpack[RequestOptions]) -> PosTicketsItemsResult:
-        """``POST /pos/tickets/{id}/items`` · ``pos:sell``"""
+        """``POST /pos/tickets/{id}/items`` · ``pos:sell``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3), ``unitPrice`` (amount, scale 5).
+        """
         return self._c._call("pos.tickets.items", "POST", "/pos/tickets/{id}/items", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -3252,7 +3262,10 @@ class PosTicketsApi(SyncNamespace):
         return self._c._call("pos.tickets.merge", "POST", "/pos/tickets/{id}/merge", {"id": id}, None, body, options, 1)
 
     def pay(self, id: PathParam, body: PosTicketsPayBody, **options: Unpack[RequestOptions]) -> PosTicketsPayResult:
-        """``POST /pos/tickets/{id}/pay`` · ``pos:sell``"""
+        """``POST /pos/tickets/{id}/pay`` · ``pos:sell``
+
+        In minor units (``Money``): ``payments[].amount`` (amount, scale 2), ``tip.amount`` (amount, scale 2), ``shares[].amount`` (amount, scale 2).
+        """
         return self._c._call("pos.tickets.pay", "POST", "/pos/tickets/{id}/pay", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -3270,11 +3283,17 @@ class PosTicketsApi(SyncNamespace):
         return PosTicketsReceiptApi(self._c)
 
     def split(self, id: PathParam, body: PosTicketsSplitBody, **options: Unpack[RequestOptions]) -> PosTicketsSplitResult:
-        """``POST /pos/tickets/{id}/split`` · ``pos:sell``"""
+        """``POST /pos/tickets/{id}/split`` · ``pos:sell``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return self._c._call("pos.tickets.split", "POST", "/pos/tickets/{id}/split", {"id": id}, None, body, options, 1)
 
     def update(self, id: PathParam, body: PosTicketsUpdateBody, **options: Unpack[RequestOptions]) -> PosTicketsUpdateResult:
-        """``PATCH /pos/tickets/{id}`` · ``pos:sell``"""
+        """``PATCH /pos/tickets/{id}`` · ``pos:sell``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5).
+        """
         return self._c._call("pos.tickets.update", "PATCH", "/pos/tickets/{id}", {"id": id}, None, body, options, 1)
 
 
@@ -3433,7 +3452,10 @@ class AsyncPosDepositsKeepApi(AsyncNamespace):
     """``client.pos.deposits.keep``: operations of the ``pos`` module."""
 
     async def create(self, body: PosDepositsKeepCreateBody, **options: Unpack[RequestOptions]) -> PosDepositsKeepCreateResult:
-        """``POST /pos/deposits/keep`` · ``pos:refund``"""
+        """``POST /pos/deposits/keep`` · ``pos:refund``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("pos.deposits.keep.create", "POST", "/pos/deposits/keep", {}, None, body, options, 1)
 
 
@@ -3441,7 +3463,10 @@ class AsyncPosDepositsRefundApi(AsyncNamespace):
     """``client.pos.deposits.refund``: operations of the ``pos`` module."""
 
     async def create(self, body: PosDepositsRefundCreateBody, **options: Unpack[RequestOptions]) -> PosDepositsRefundCreateResult:
-        """``POST /pos/deposits/refund`` · ``pos:refund``"""
+        """``POST /pos/deposits/refund`` · ``pos:refund``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("pos.deposits.refund.create", "POST", "/pos/deposits/refund", {}, None, body, options, 1)
 
 
@@ -3508,9 +3533,9 @@ class AsyncPosDevicesApi(AsyncNamespace):
 class AsyncPosFloorsQrApi(AsyncNamespace):
     """``client.pos.floors.qr``: operations of the ``pos`` module."""
 
-    async def get(self, id: PathParam, query: PosFloorsQrGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: PosFloorsQrGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/floors/{id}/qr`` · ``pos:manage``"""
-        await self._c._call("pos.floors.qr.get", "GET", "/pos/floors/{id}/qr", {"id": id}, query, None, options, 16)
+        return await self._c._call("pos.floors.qr.get", "GET", "/pos/floors/{id}/qr", {"id": id}, query, None, options, 16)
 
 
 class AsyncPosFloorsApi(AsyncNamespace):
@@ -3689,9 +3714,9 @@ class AsyncPosSessionsTipsApi(AsyncNamespace):
 class AsyncPosSessionsZApi(AsyncNamespace):
     """``client.pos.sessions.z``: operations of the ``pos`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/sessions/{id}/z`` · ``pos:read``"""
-        await self._c._call("pos.sessions.z.get", "GET", "/pos/sessions/{id}/z", {"id": id}, None, None, options, 0)
+        return await self._c._call("pos.sessions.z.get", "GET", "/pos/sessions/{id}/z", {"id": id}, None, None, options, 0)
 
 
 class AsyncPosSessionsApi(AsyncNamespace):
@@ -3980,9 +4005,9 @@ class AsyncPosTicketsBillApi(AsyncNamespace):
         """``POST /pos/tickets/{id}/bill`` · ``pos:sell``"""
         return await self._c._call("pos.tickets.bill.create", "POST", "/pos/tickets/{id}/bill", {"id": id}, None, body, options, 1)
 
-    async def get(self, id: PathParam, query: PosTicketsBillGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: PosTicketsBillGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/tickets/{id}/bill`` · ``pos:sell``"""
-        await self._c._call("pos.tickets.bill.get", "GET", "/pos/tickets/{id}/bill", {"id": id}, query, None, options, 16)
+        return await self._c._call("pos.tickets.bill.get", "GET", "/pos/tickets/{id}/bill", {"id": id}, query, None, options, 16)
 
 
 class AsyncPosTicketsCardsApi(AsyncNamespace):
@@ -4040,9 +4065,9 @@ class AsyncPosTicketsPrintApi(AsyncNamespace):
 class AsyncPosTicketsReceiptApi(AsyncNamespace):
     """``client.pos.tickets.receipt``: operations of the ``pos`` module."""
 
-    async def get(self, id: PathParam, query: PosTicketsReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: PosTicketsReceiptGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /pos/tickets/{id}/receipt`` · ``pos:sell``"""
-        await self._c._call("pos.tickets.receipt.get", "GET", "/pos/tickets/{id}/receipt", {"id": id}, query, None, options, 16)
+        return await self._c._call("pos.tickets.receipt.get", "GET", "/pos/tickets/{id}/receipt", {"id": id}, query, None, options, 16)
 
 
 class AsyncPosTicketsApi(AsyncNamespace):
@@ -4089,7 +4114,10 @@ class AsyncPosTicketsApi(AsyncNamespace):
         return await self._c._call("pos.tickets.get", "GET", "/pos/tickets/{id}", {"id": id}, None, None, options, 0)
 
     async def items(self, id: PathParam, body: PosTicketsItemsBody, **options: Unpack[RequestOptions]) -> PosTicketsItemsResult:
-        """``POST /pos/tickets/{id}/items`` · ``pos:sell``"""
+        """``POST /pos/tickets/{id}/items`` · ``pos:sell``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3), ``unitPrice`` (amount, scale 5).
+        """
         return await self._c._call("pos.tickets.items", "POST", "/pos/tickets/{id}/items", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -4113,7 +4141,10 @@ class AsyncPosTicketsApi(AsyncNamespace):
         return await self._c._call("pos.tickets.merge", "POST", "/pos/tickets/{id}/merge", {"id": id}, None, body, options, 1)
 
     async def pay(self, id: PathParam, body: PosTicketsPayBody, **options: Unpack[RequestOptions]) -> PosTicketsPayResult:
-        """``POST /pos/tickets/{id}/pay`` · ``pos:sell``"""
+        """``POST /pos/tickets/{id}/pay`` · ``pos:sell``
+
+        In minor units (``Money``): ``payments[].amount`` (amount, scale 2), ``tip.amount`` (amount, scale 2), ``shares[].amount`` (amount, scale 2).
+        """
         return await self._c._call("pos.tickets.pay", "POST", "/pos/tickets/{id}/pay", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -4131,11 +4162,17 @@ class AsyncPosTicketsApi(AsyncNamespace):
         return AsyncPosTicketsReceiptApi(self._c)
 
     async def split(self, id: PathParam, body: PosTicketsSplitBody, **options: Unpack[RequestOptions]) -> PosTicketsSplitResult:
-        """``POST /pos/tickets/{id}/split`` · ``pos:sell``"""
+        """``POST /pos/tickets/{id}/split`` · ``pos:sell``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return await self._c._call("pos.tickets.split", "POST", "/pos/tickets/{id}/split", {"id": id}, None, body, options, 1)
 
     async def update(self, id: PathParam, body: PosTicketsUpdateBody, **options: Unpack[RequestOptions]) -> PosTicketsUpdateResult:
-        """``PATCH /pos/tickets/{id}`` · ``pos:sell``"""
+        """``PATCH /pos/tickets/{id}`` · ``pos:sell``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5).
+        """
         return await self._c._call("pos.tickets.update", "PATCH", "/pos/tickets/{id}", {"id": id}, None, body, options, 1)
 
 

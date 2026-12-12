@@ -1498,9 +1498,9 @@ class SalaryEmployeesApi(SyncNamespace):
 class SalaryExportApi(SyncNamespace):
     """``client.salary.export``: operations of the ``salary`` module."""
 
-    def get(self, query: SalaryExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: SalaryExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /salaries/export`` · ``salary:readAll``"""
-        self._c._call("salary.export.get", "GET", "/salaries/export", {}, query, None, options, 16)
+        return self._c._call("salary.export.get", "GET", "/salaries/export", {}, query, None, options, 16)
 
 
 class SalaryExportDataFieldsApi(SyncNamespace):
@@ -1947,9 +1947,9 @@ class AsyncSalaryEmployeesApi(AsyncNamespace):
 class AsyncSalaryExportApi(AsyncNamespace):
     """``client.salary.export``: operations of the ``salary`` module."""
 
-    async def get(self, query: SalaryExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: SalaryExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /salaries/export`` · ``salary:readAll``"""
-        await self._c._call("salary.export.get", "GET", "/salaries/export", {}, query, None, options, 16)
+        return await self._c._call("salary.export.get", "GET", "/salaries/export", {}, query, None, options, 16)
 
 
 class AsyncSalaryExportDataFieldsApi(AsyncNamespace):

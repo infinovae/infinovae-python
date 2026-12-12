@@ -9,6 +9,7 @@ from typing import Literal
 
 from typing_extensions import NotRequired, TypedDict, Unpack
 
+from .._files import File
 from .._namespace import AsyncNamespace, SyncNamespace
 from .._pager import AsyncPager, Pager
 from .._types import PathParam, RequestOptions
@@ -899,9 +900,9 @@ class StatusMaintenancesApi(SyncNamespace):
 class StatusPagePreviewApi(SyncNamespace):
     """``client.status.page.preview``: operations of the ``status`` module."""
 
-    def get(self, query: StatusPagePreviewGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: StatusPagePreviewGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /status/page/preview`` · ``status:read``"""
-        self._c._call("status.page.preview.get", "GET", "/status/page/preview", {}, query, None, options, 16)
+        return self._c._call("status.page.preview.get", "GET", "/status/page/preview", {}, query, None, options, 16)
 
 
 class StatusPageApi(SyncNamespace):
@@ -1233,9 +1234,9 @@ class AsyncStatusMaintenancesApi(AsyncNamespace):
 class AsyncStatusPagePreviewApi(AsyncNamespace):
     """``client.status.page.preview``: operations of the ``status`` module."""
 
-    async def get(self, query: StatusPagePreviewGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: StatusPagePreviewGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /status/page/preview`` · ``status:read``"""
-        await self._c._call("status.page.preview.get", "GET", "/status/page/preview", {}, query, None, options, 16)
+        return await self._c._call("status.page.preview.get", "GET", "/status/page/preview", {}, query, None, options, 16)
 
 
 class AsyncStatusPageApi(AsyncNamespace):

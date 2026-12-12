@@ -890,9 +890,9 @@ class RecruitmentCandidatesAttachmentsApi(SyncNamespace):
 class RecruitmentCandidatesExportApi(SyncNamespace):
     """``client.recruitment.candidates.export``: operations of the ``recruitment`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /candidates/{id}/export`` · ``recruitment:screen``"""
-        self._c._call("recruitment.candidates.export.get", "GET", "/candidates/{id}/export", {"id": id}, None, None, options, 0)
+        return self._c._call("recruitment.candidates.export.get", "GET", "/candidates/{id}/export", {"id": id}, None, None, options, 0)
 
 
 class RecruitmentCandidatesSimilarApi(SyncNamespace):
@@ -1245,9 +1245,9 @@ class AsyncRecruitmentCandidatesAttachmentsApi(AsyncNamespace):
 class AsyncRecruitmentCandidatesExportApi(AsyncNamespace):
     """``client.recruitment.candidates.export``: operations of the ``recruitment`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /candidates/{id}/export`` · ``recruitment:screen``"""
-        await self._c._call("recruitment.candidates.export.get", "GET", "/candidates/{id}/export", {"id": id}, None, None, options, 0)
+        return await self._c._call("recruitment.candidates.export.get", "GET", "/candidates/{id}/export", {"id": id}, None, None, options, 0)
 
 
 class AsyncRecruitmentCandidatesSimilarApi(AsyncNamespace):

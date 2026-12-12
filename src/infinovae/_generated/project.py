@@ -1885,9 +1885,9 @@ class ProjectTimesheetMonthApi(SyncNamespace):
 class ProjectTimesheetPayrollApi(SyncNamespace):
     """``client.project.timesheet.payroll``: operations of the ``project`` module."""
 
-    def get(self, query: ProjectTimesheetPayrollGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: ProjectTimesheetPayrollGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /timesheet/payroll`` · ``project:approve``"""
-        self._c._call("project.timesheet.payroll.get", "GET", "/timesheet/payroll", {}, query, None, options, 16)
+        return self._c._call("project.timesheet.payroll.get", "GET", "/timesheet/payroll", {}, query, None, options, 16)
 
 
 class ProjectTimesheetTasksApi(SyncNamespace):
@@ -2605,9 +2605,9 @@ class AsyncProjectTimesheetMonthApi(AsyncNamespace):
 class AsyncProjectTimesheetPayrollApi(AsyncNamespace):
     """``client.project.timesheet.payroll``: operations of the ``project`` module."""
 
-    async def get(self, query: ProjectTimesheetPayrollGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: ProjectTimesheetPayrollGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /timesheet/payroll`` · ``project:approve``"""
-        await self._c._call("project.timesheet.payroll.get", "GET", "/timesheet/payroll", {}, query, None, options, 16)
+        return await self._c._call("project.timesheet.payroll.get", "GET", "/timesheet/payroll", {}, query, None, options, 16)
 
 
 class AsyncProjectTimesheetTasksApi(AsyncNamespace):

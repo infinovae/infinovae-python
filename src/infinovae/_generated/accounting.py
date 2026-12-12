@@ -3518,9 +3518,9 @@ class AccountingExportFormatsApi(SyncNamespace):
 class AccountingFecApi(SyncNamespace):
     """``client.accounting.fec``: operations of the ``accounting`` module."""
 
-    def get(self, query: AccountingFecGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AccountingFecGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/fec`` · ``accounting:read``"""
-        self._c._call("accounting.fec.get", "GET", "/accounting/fec", {}, query, None, options, 16)
+        return self._c._call("accounting.fec.get", "GET", "/accounting/fec", {}, query, None, options, 16)
 
 
 class AccountingFundsCerFinancedApi(SyncNamespace):
@@ -3555,9 +3555,9 @@ class AccountingFundsChangesApi(SyncNamespace):
 class AccountingFundsDepositApi(SyncNamespace):
     """``client.accounting.funds.deposit``: operations of the ``accounting`` module."""
 
-    def get(self, query: AccountingFundsDepositGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AccountingFundsDepositGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/deposit`` · ``accounting:read``"""
-        self._c._call("accounting.funds.deposit.get", "GET", "/accounting/funds/deposit", {}, query, None, options, 16)
+        return self._c._call("accounting.funds.deposit.get", "GET", "/accounting/funds/deposit", {}, query, None, options, 16)
 
 
 class AccountingFundsLucrativityReviewApi(SyncNamespace):
@@ -3584,9 +3584,9 @@ class AccountingFundsLucrativityApi(SyncNamespace):
 class AccountingFundsPublicationsDocumentApi(SyncNamespace):
     """``client.accounting.funds.publications.document``: operations of the ``accounting`` module."""
 
-    def get(self, id: PathParam, query: AccountingFundsPublicationsDocumentGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: AccountingFundsPublicationsDocumentGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/publications/{id}/document`` · ``accounting:read``"""
-        self._c._call("accounting.funds.publications.document.get", "GET", "/accounting/funds/publications/{id}/document", {"id": id}, query, None, options, 16)
+        return self._c._call("accounting.funds.publications.document.get", "GET", "/accounting/funds/publications/{id}/document", {"id": id}, query, None, options, 16)
 
 
 class AccountingFundsPublicationsApi(SyncNamespace):
@@ -3605,17 +3605,17 @@ class AccountingFundsPublicationsApi(SyncNamespace):
 class AccountingFundsReportApi(SyncNamespace):
     """``client.accounting.funds.report``: operations of the ``accounting`` module."""
 
-    def get(self, id: PathParam, query: AccountingFundsReportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, query: AccountingFundsReportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/{id}/report`` · ``accounting:read``"""
-        self._c._call("accounting.funds.report.get", "GET", "/accounting/funds/{id}/report", {"id": id}, query, None, options, 16)
+        return self._c._call("accounting.funds.report.get", "GET", "/accounting/funds/{id}/report", {"id": id}, query, None, options, 16)
 
 
 class AccountingFundsStatementsApi(SyncNamespace):
     """``client.accounting.funds.statements``: operations of the ``accounting`` module."""
 
-    def get(self, query: AccountingFundsStatementsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AccountingFundsStatementsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/statements`` · ``accounting:read``"""
-        self._c._call("accounting.funds.statements.get", "GET", "/accounting/funds/statements", {}, query, None, options, 16)
+        return self._c._call("accounting.funds.statements.get", "GET", "/accounting/funds/statements", {}, query, None, options, 16)
 
 
 class AccountingFundsThresholdsApi(SyncNamespace):
@@ -3831,9 +3831,9 @@ class AccountingMicroDeclarationsCsvApi(SyncNamespace):
 class AccountingMicroPrintApi(SyncNamespace):
     """``client.accounting.micro.print``: operations of the ``accounting`` module."""
 
-    def get(self, query: AccountingMicroPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AccountingMicroPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/micro/print`` · ``accounting:read``"""
-        self._c._call("accounting.micro.print.get", "GET", "/accounting/micro/print", {}, query, None, options, 16)
+        return self._c._call("accounting.micro.print.get", "GET", "/accounting/micro/print", {}, query, None, options, 16)
 
 
 class AccountingMicroPurchasesApi(SyncNamespace):
@@ -3974,9 +3974,9 @@ class AccountingOpeningApi(SyncNamespace):
 class AccountingPrintApi(SyncNamespace):
     """``client.accounting.print``: operations of the ``accounting`` module."""
 
-    def get(self, query: AccountingPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AccountingPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/print`` · ``accounting:read``"""
-        self._c._call("accounting.print.get", "GET", "/accounting/print", {}, query, None, options, 16)
+        return self._c._call("accounting.print.get", "GET", "/accounting/print", {}, query, None, options, 16)
 
 
 class AccountingStatementsApi(SyncNamespace):
@@ -4010,9 +4010,9 @@ class AccountingYearsApprovalApi(SyncNamespace):
 class AccountingYearsArchiveApi(SyncNamespace):
     """``client.accounting.years.archive``: operations of the ``accounting`` module."""
 
-    def get(self, query: AccountingYearsArchiveGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: AccountingYearsArchiveGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/years/archive`` · ``accounting:read``"""
-        self._c._call("accounting.years.archive.get", "GET", "/accounting/years/archive", {}, query, None, options, 16)
+        return self._c._call("accounting.years.archive.get", "GET", "/accounting/years/archive", {}, query, None, options, 16)
 
 
 class AccountingYearsApi(SyncNamespace):
@@ -4438,9 +4438,9 @@ class AsyncAccountingExportFormatsApi(AsyncNamespace):
 class AsyncAccountingFecApi(AsyncNamespace):
     """``client.accounting.fec``: operations of the ``accounting`` module."""
 
-    async def get(self, query: AccountingFecGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AccountingFecGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/fec`` · ``accounting:read``"""
-        await self._c._call("accounting.fec.get", "GET", "/accounting/fec", {}, query, None, options, 16)
+        return await self._c._call("accounting.fec.get", "GET", "/accounting/fec", {}, query, None, options, 16)
 
 
 class AsyncAccountingFundsCerFinancedApi(AsyncNamespace):
@@ -4475,9 +4475,9 @@ class AsyncAccountingFundsChangesApi(AsyncNamespace):
 class AsyncAccountingFundsDepositApi(AsyncNamespace):
     """``client.accounting.funds.deposit``: operations of the ``accounting`` module."""
 
-    async def get(self, query: AccountingFundsDepositGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AccountingFundsDepositGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/deposit`` · ``accounting:read``"""
-        await self._c._call("accounting.funds.deposit.get", "GET", "/accounting/funds/deposit", {}, query, None, options, 16)
+        return await self._c._call("accounting.funds.deposit.get", "GET", "/accounting/funds/deposit", {}, query, None, options, 16)
 
 
 class AsyncAccountingFundsLucrativityReviewApi(AsyncNamespace):
@@ -4504,9 +4504,9 @@ class AsyncAccountingFundsLucrativityApi(AsyncNamespace):
 class AsyncAccountingFundsPublicationsDocumentApi(AsyncNamespace):
     """``client.accounting.funds.publications.document``: operations of the ``accounting`` module."""
 
-    async def get(self, id: PathParam, query: AccountingFundsPublicationsDocumentGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: AccountingFundsPublicationsDocumentGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/publications/{id}/document`` · ``accounting:read``"""
-        await self._c._call("accounting.funds.publications.document.get", "GET", "/accounting/funds/publications/{id}/document", {"id": id}, query, None, options, 16)
+        return await self._c._call("accounting.funds.publications.document.get", "GET", "/accounting/funds/publications/{id}/document", {"id": id}, query, None, options, 16)
 
 
 class AsyncAccountingFundsPublicationsApi(AsyncNamespace):
@@ -4525,17 +4525,17 @@ class AsyncAccountingFundsPublicationsApi(AsyncNamespace):
 class AsyncAccountingFundsReportApi(AsyncNamespace):
     """``client.accounting.funds.report``: operations of the ``accounting`` module."""
 
-    async def get(self, id: PathParam, query: AccountingFundsReportGetQuery | None = None, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, query: AccountingFundsReportGetQuery | None = None, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/{id}/report`` · ``accounting:read``"""
-        await self._c._call("accounting.funds.report.get", "GET", "/accounting/funds/{id}/report", {"id": id}, query, None, options, 16)
+        return await self._c._call("accounting.funds.report.get", "GET", "/accounting/funds/{id}/report", {"id": id}, query, None, options, 16)
 
 
 class AsyncAccountingFundsStatementsApi(AsyncNamespace):
     """``client.accounting.funds.statements``: operations of the ``accounting`` module."""
 
-    async def get(self, query: AccountingFundsStatementsGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AccountingFundsStatementsGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/funds/statements`` · ``accounting:read``"""
-        await self._c._call("accounting.funds.statements.get", "GET", "/accounting/funds/statements", {}, query, None, options, 16)
+        return await self._c._call("accounting.funds.statements.get", "GET", "/accounting/funds/statements", {}, query, None, options, 16)
 
 
 class AsyncAccountingFundsThresholdsApi(AsyncNamespace):
@@ -4751,9 +4751,9 @@ class AsyncAccountingMicroDeclarationsCsvApi(AsyncNamespace):
 class AsyncAccountingMicroPrintApi(AsyncNamespace):
     """``client.accounting.micro.print``: operations of the ``accounting`` module."""
 
-    async def get(self, query: AccountingMicroPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AccountingMicroPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/micro/print`` · ``accounting:read``"""
-        await self._c._call("accounting.micro.print.get", "GET", "/accounting/micro/print", {}, query, None, options, 16)
+        return await self._c._call("accounting.micro.print.get", "GET", "/accounting/micro/print", {}, query, None, options, 16)
 
 
 class AsyncAccountingMicroPurchasesApi(AsyncNamespace):
@@ -4894,9 +4894,9 @@ class AsyncAccountingOpeningApi(AsyncNamespace):
 class AsyncAccountingPrintApi(AsyncNamespace):
     """``client.accounting.print``: operations of the ``accounting`` module."""
 
-    async def get(self, query: AccountingPrintGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AccountingPrintGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/print`` · ``accounting:read``"""
-        await self._c._call("accounting.print.get", "GET", "/accounting/print", {}, query, None, options, 16)
+        return await self._c._call("accounting.print.get", "GET", "/accounting/print", {}, query, None, options, 16)
 
 
 class AsyncAccountingStatementsApi(AsyncNamespace):
@@ -4930,9 +4930,9 @@ class AsyncAccountingYearsApprovalApi(AsyncNamespace):
 class AsyncAccountingYearsArchiveApi(AsyncNamespace):
     """``client.accounting.years.archive``: operations of the ``accounting`` module."""
 
-    async def get(self, query: AccountingYearsArchiveGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: AccountingYearsArchiveGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /accounting/years/archive`` · ``accounting:read``"""
-        await self._c._call("accounting.years.archive.get", "GET", "/accounting/years/archive", {}, query, None, options, 16)
+        return await self._c._call("accounting.years.archive.get", "GET", "/accounting/years/archive", {}, query, None, options, 16)
 
 
 class AsyncAccountingYearsApi(AsyncNamespace):

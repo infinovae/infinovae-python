@@ -80,9 +80,9 @@ class AppearanceSignInVideosApi(SyncNamespace):
         """``POST /appearance/sign-in/videos`` · ``module:write``"""
         return self._c._call("appearance.signIn.videos.create", "POST", "/appearance/sign-in/videos", {}, None, body, options, 2)
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /appearance/sign-in/videos/{id}`` · ``module:read``"""
-        self._c._call("appearance.signIn.videos.get", "GET", "/appearance/sign-in/videos/{id}", {"id": id}, None, None, options, 0)
+        return self._c._call("appearance.signIn.videos.get", "GET", "/appearance/sign-in/videos/{id}", {"id": id}, None, None, options, 0)
 
 
 class AppearanceSignInWallpaperApi(SyncNamespace):
@@ -178,9 +178,9 @@ class AsyncAppearanceSignInVideosApi(AsyncNamespace):
         """``POST /appearance/sign-in/videos`` · ``module:write``"""
         return await self._c._call("appearance.signIn.videos.create", "POST", "/appearance/sign-in/videos", {}, None, body, options, 2)
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /appearance/sign-in/videos/{id}`` · ``module:read``"""
-        await self._c._call("appearance.signIn.videos.get", "GET", "/appearance/sign-in/videos/{id}", {"id": id}, None, None, options, 0)
+        return await self._c._call("appearance.signIn.videos.get", "GET", "/appearance/sign-in/videos/{id}", {"id": id}, None, None, options, 0)
 
 
 class AsyncAppearanceSignInWallpaperApi(AsyncNamespace):

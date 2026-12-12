@@ -126,9 +126,9 @@ class IntraeuDeclarationsCsvApi(SyncNamespace):
 class IntraeuDeclarationsFilesApi(SyncNamespace):
     """``client.intraeu.declarations.files``: operations of the ``intraeu`` module."""
 
-    def get(self, id: PathParam, format: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, format: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /intraeu/declarations/{id}/files/{format}`` · ``intraeu:read``"""
-        self._c._call("intraeu.declarations.files.get", "GET", "/intraeu/declarations/{id}/files/{format}", {"id": id, "format": format}, None, None, options, 0)
+        return self._c._call("intraeu.declarations.files.get", "GET", "/intraeu/declarations/{id}/files/{format}", {"id": id, "format": format}, None, None, options, 0)
 
 
 class IntraeuDeclarationsApi(SyncNamespace):
@@ -210,9 +210,9 @@ class AsyncIntraeuDeclarationsCsvApi(AsyncNamespace):
 class AsyncIntraeuDeclarationsFilesApi(AsyncNamespace):
     """``client.intraeu.declarations.files``: operations of the ``intraeu`` module."""
 
-    async def get(self, id: PathParam, format: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, format: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /intraeu/declarations/{id}/files/{format}`` · ``intraeu:read``"""
-        await self._c._call("intraeu.declarations.files.get", "GET", "/intraeu/declarations/{id}/files/{format}", {"id": id, "format": format}, None, None, options, 0)
+        return await self._c._call("intraeu.declarations.files.get", "GET", "/intraeu/declarations/{id}/files/{format}", {"id": id, "format": format}, None, None, options, 0)
 
 
 class AsyncIntraeuDeclarationsApi(AsyncNamespace):

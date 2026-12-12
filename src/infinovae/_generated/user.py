@@ -341,9 +341,9 @@ class UserExportDataApi(SyncNamespace):
 class UserImageFallbackApi(SyncNamespace):
     """``client.user.image.fallback``: operations of the ``user`` module."""
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /users/{id}/image/fallback`` · ``user:read``"""
-        self._c._call("user.image.fallback.get", "GET", "/users/{id}/image/fallback", {"id": id}, None, None, options, 0)
+        return self._c._call("user.image.fallback.get", "GET", "/users/{id}/image/fallback", {"id": id}, None, None, options, 0)
 
 
 class UserImageApi(SyncNamespace):
@@ -572,9 +572,9 @@ class AsyncUserExportDataApi(AsyncNamespace):
 class AsyncUserImageFallbackApi(AsyncNamespace):
     """``client.user.image.fallback``: operations of the ``user`` module."""
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /users/{id}/image/fallback`` · ``user:read``"""
-        await self._c._call("user.image.fallback.get", "GET", "/users/{id}/image/fallback", {"id": id}, None, None, options, 0)
+        return await self._c._call("user.image.fallback.get", "GET", "/users/{id}/image/fallback", {"id": id}, None, None, options, 0)
 
 
 class AsyncUserImageApi(AsyncNamespace):

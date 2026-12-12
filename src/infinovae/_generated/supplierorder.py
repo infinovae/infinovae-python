@@ -222,7 +222,7 @@ class SupplierorderExportDataFieldsListResult(TypedDict):
 class SupplierorderFromCustomerOrderCreateBodyLinesItem(TypedDict):
     line: str
     supplier: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderFromCustomerOrderCreateBody(TypedDict):
@@ -244,7 +244,7 @@ class SupplierorderFromNeedsCreateBodyOrigin(TypedDict):
 class SupplierorderFromNeedsCreateBodyLinesItem(TypedDict):
     product: str
     supplier: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderFromNeedsCreateBody(TypedDict):
@@ -295,7 +295,7 @@ class SupplierorderImportReceptionsColumnsGetQuery(TypedDict, total=False):
 class SupplierorderLineDefaultsBody(TypedDict, total=False):
     product: str
     productKind: Literal["product", "service"]
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderLineDefaultsResult(TypedDict):
@@ -336,7 +336,7 @@ class SupplierorderListResultDataItemSuppliesItem(TypedDict):
     ref: str
     line: str
     supplierLine: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderListResultDataItemDeliverTo(TypedDict):
@@ -357,12 +357,12 @@ class SupplierorderListResultDataItemOrigin(TypedDict):
 
 class SupplierorderListResultDataItemReceivedItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderListResultDataItemReceptionsItemLinesItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     lot: str
     eatBy: str | None
     sellBy: str | None
@@ -434,8 +434,8 @@ class SupplierorderListResultDataItem(TypedDict):
     createdAt: str
     printLayout: str | None
     version: int
-    billedNet: int
-    unbilledNet: int | None
+    billedNet: int  # money, in minor units at scale 2
+    unbilledNet: int | None  # money, in minor units at scale 2
 
 
 class SupplierorderListResultMeta(TypedDict):
@@ -456,7 +456,7 @@ class SupplierorderListItemSuppliesItem(TypedDict):
     ref: str
     line: str
     supplierLine: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderListItemDeliverTo(TypedDict):
@@ -477,12 +477,12 @@ class SupplierorderListItemOrigin(TypedDict):
 
 class SupplierorderListItemReceivedItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
 
 
 class SupplierorderListItemReceptionsItemLinesItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     lot: str
     eatBy: str | None
     sellBy: str | None
@@ -554,8 +554,8 @@ class SupplierorderListItem(TypedDict):
     createdAt: str
     printLayout: str | None
     version: int
-    billedNet: int
-    unbilledNet: int | None
+    billedNet: int  # money, in minor units at scale 2
+    unbilledNet: int | None  # money, in minor units at scale 2
 
 
 class SupplierorderOrderBody(TypedDict):
@@ -639,7 +639,7 @@ class SupplierorderProjectLinksListResult(TypedDict):
 
 class SupplierorderReceptionsBodyLinesItem(TypedDict):
     line: str
-    quantity: int
+    quantity: int  # quantity, in minor units at scale 3
     lot: NotRequired[str]
     eatBy: NotRequired[str | None]
     sellBy: NotRequired[str | None]
@@ -685,8 +685,8 @@ class SupplierorderReceptionsListResultDataItemLinesItem(TypedDict):
     product: str | None
     productRef: str
     label: str
-    quantity: int
-    unitCost: int | None
+    quantity: int  # quantity, in minor units at scale 3
+    unitCost: int | None  # money, in minor units at scale 5
 
 
 class SupplierorderReceptionsListResultDataItem(TypedDict):
@@ -788,8 +788,8 @@ class SupplierorderStatsMonthlyListQuery(TypedDict, total=False):
 
 class SupplierorderStatsMonthlyListResultDataItemMonthsItem(TypedDict):
     month: str
-    net: int
-    previous: int
+    net: int  # money, in minor units at scale 2
+    previous: int  # money, in minor units at scale 2
     count: int
     previousCount: int
 
@@ -816,8 +816,8 @@ class SupplierorderSummariesListResultDataItem(TypedDict):
     supplierLabel: str
     date: str
     currency: str
-    net: int
-    entityNet: int
+    net: int  # money, in minor units at scale 2
+    entityNet: int  # money, in minor units at scale 2
     project: str | None
     billed: bool
 
@@ -838,8 +838,8 @@ class SupplierorderSuppliesListResultMeta(TypedDict):
 class SupplierorderSuppliesListResultDataItemSuppliesItem(TypedDict):
     line: str
     supplierLine: str
-    quantity: int
-    unitCost: int | None
+    quantity: int  # quantity, in minor units at scale 3
+    unitCost: int | None  # money, in minor units at scale 5
 
 
 class SupplierorderSuppliesListResultDataItem(TypedDict):
@@ -849,7 +849,7 @@ class SupplierorderSuppliesListResultDataItem(TypedDict):
     supplier: str
     supplierLabel: str
     currency: str
-    net: int
+    net: int  # money, in minor units at scale 2
     deliveredToCustomer: bool
     supplies: list[SupplierorderSuppliesListResultDataItemSuppliesItem]
 
@@ -1007,7 +1007,10 @@ class SupplierorderFromCustomerOrderApi(SyncNamespace):
     """``client.supplierorder.from_customer_order``: operations of the ``supplierorder`` module."""
 
     def create(self, body: SupplierorderFromCustomerOrderCreateBody, **options: Unpack[RequestOptions]) -> SupplierorderFromCustomerOrderCreateResult:
-        """``POST /supplier-orders/from-customer-order`` · ``supplierorder:write``"""
+        """``POST /supplier-orders/from-customer-order`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return self._c._call("supplierorder.fromCustomerOrder.create", "POST", "/supplier-orders/from-customer-order", {}, None, body, options, 1)
 
 
@@ -1015,7 +1018,10 @@ class SupplierorderFromNeedsApi(SyncNamespace):
     """``client.supplierorder.from_needs``: operations of the ``supplierorder`` module."""
 
     def create(self, body: SupplierorderFromNeedsCreateBody, **options: Unpack[RequestOptions]) -> SupplierorderFromNeedsCreateResult:
-        """``POST /supplier-orders/from-needs`` · ``supplierorder:write``"""
+        """``POST /supplier-orders/from-needs`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return self._c._call("supplierorder.fromNeeds.create", "POST", "/supplier-orders/from-needs", {}, None, body, options, 1)
 
 
@@ -1131,7 +1137,10 @@ class SupplierorderReceptionsApi(SyncNamespace):
     """``client.supplierorder.receptions``: operations of the ``supplierorder`` module."""
 
     def __call__(self, id: PathParam, body: SupplierorderReceptionsBody, **options: Unpack[RequestOptions]) -> SupplierorderReceptionsResult:
-        """``POST /supplier-orders/{id}/receptions`` · ``supplierorder:receive``"""
+        """``POST /supplier-orders/{id}/receptions`` · ``supplierorder:receive``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return self._c._call("supplierorder.receptions", "POST", "/supplier-orders/{id}/receptions", {"id": id}, None, body, options, 1)
 
     def cancel(self, id: PathParam, reception: PathParam, body: SupplierorderReceptionsCancelBody, **options: Unpack[RequestOptions]) -> SupplierorderReceptionsCancelResult:
@@ -1239,7 +1248,10 @@ class SupplierorderApi(SyncNamespace):
         return self._c._call("supplierorder.closeReceived", "POST", "/supplier-orders/{id}/close-received", {"id": id}, None, body, options, 1)
 
     def create(self, body: SupplierorderCreateBody, **options: Unpack[RequestOptions]) -> SupplierorderCreateResult:
-        """``POST /supplier-orders`` · ``supplierorder:write``"""
+        """``POST /supplier-orders`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("supplierorder.create", "POST", "/supplier-orders", {}, None, body, options, 1)
 
     @cached_property
@@ -1295,7 +1307,10 @@ class SupplierorderApi(SyncNamespace):
         return SupplierorderImportReceptionsApi(self._c)
 
     def line_defaults(self, id: PathParam, body: SupplierorderLineDefaultsBody, **options: Unpack[RequestOptions]) -> SupplierorderLineDefaultsResult:
-        """``POST /supplier-orders/{id}/line-defaults`` · ``supplierorder:write``"""
+        """``POST /supplier-orders/{id}/line-defaults`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return self._c._call("supplierorder.lineDefaults", "POST", "/supplier-orders/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1380,7 +1395,10 @@ class SupplierorderApi(SyncNamespace):
         return SupplierorderSuppliesApi(self._c)
 
     def update(self, id: PathParam, body: SupplierorderUpdateBody, **options: Unpack[RequestOptions]) -> SupplierorderUpdateResult:
-        """``PATCH /supplier-orders/{id}`` · ``supplierorder:write``"""
+        """``PATCH /supplier-orders/{id}`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return self._c._call("supplierorder.update", "PATCH", "/supplier-orders/{id}", {"id": id}, None, body, options, 1)
 
     def validate(self, id: PathParam, body: SupplierorderValidateBody, **options: Unpack[RequestOptions]) -> SupplierorderValidateResult:
@@ -1495,7 +1513,10 @@ class AsyncSupplierorderFromCustomerOrderApi(AsyncNamespace):
     """``client.supplierorder.from_customer_order``: operations of the ``supplierorder`` module."""
 
     async def create(self, body: SupplierorderFromCustomerOrderCreateBody, **options: Unpack[RequestOptions]) -> SupplierorderFromCustomerOrderCreateResult:
-        """``POST /supplier-orders/from-customer-order`` · ``supplierorder:write``"""
+        """``POST /supplier-orders/from-customer-order`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return await self._c._call("supplierorder.fromCustomerOrder.create", "POST", "/supplier-orders/from-customer-order", {}, None, body, options, 1)
 
 
@@ -1503,7 +1524,10 @@ class AsyncSupplierorderFromNeedsApi(AsyncNamespace):
     """``client.supplierorder.from_needs``: operations of the ``supplierorder`` module."""
 
     async def create(self, body: SupplierorderFromNeedsCreateBody, **options: Unpack[RequestOptions]) -> SupplierorderFromNeedsCreateResult:
-        """``POST /supplier-orders/from-needs`` · ``supplierorder:write``"""
+        """``POST /supplier-orders/from-needs`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return await self._c._call("supplierorder.fromNeeds.create", "POST", "/supplier-orders/from-needs", {}, None, body, options, 1)
 
 
@@ -1619,7 +1643,10 @@ class AsyncSupplierorderReceptionsApi(AsyncNamespace):
     """``client.supplierorder.receptions``: operations of the ``supplierorder`` module."""
 
     async def __call__(self, id: PathParam, body: SupplierorderReceptionsBody, **options: Unpack[RequestOptions]) -> SupplierorderReceptionsResult:
-        """``POST /supplier-orders/{id}/receptions`` · ``supplierorder:receive``"""
+        """``POST /supplier-orders/{id}/receptions`` · ``supplierorder:receive``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3).
+        """
         return await self._c._call("supplierorder.receptions", "POST", "/supplier-orders/{id}/receptions", {"id": id}, None, body, options, 1)
 
     async def cancel(self, id: PathParam, reception: PathParam, body: SupplierorderReceptionsCancelBody, **options: Unpack[RequestOptions]) -> SupplierorderReceptionsCancelResult:
@@ -1727,7 +1754,10 @@ class AsyncSupplierorderApi(AsyncNamespace):
         return await self._c._call("supplierorder.closeReceived", "POST", "/supplier-orders/{id}/close-received", {"id": id}, None, body, options, 1)
 
     async def create(self, body: SupplierorderCreateBody, **options: Unpack[RequestOptions]) -> SupplierorderCreateResult:
-        """``POST /supplier-orders`` · ``supplierorder:write``"""
+        """``POST /supplier-orders`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("supplierorder.create", "POST", "/supplier-orders", {}, None, body, options, 1)
 
     @cached_property
@@ -1783,7 +1813,10 @@ class AsyncSupplierorderApi(AsyncNamespace):
         return AsyncSupplierorderImportReceptionsApi(self._c)
 
     async def line_defaults(self, id: PathParam, body: SupplierorderLineDefaultsBody, **options: Unpack[RequestOptions]) -> SupplierorderLineDefaultsResult:
-        """``POST /supplier-orders/{id}/line-defaults`` · ``supplierorder:write``"""
+        """``POST /supplier-orders/{id}/line-defaults`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``quantity`` (quantity, scale 3).
+        """
         return await self._c._call("supplierorder.lineDefaults", "POST", "/supplier-orders/{id}/line-defaults", {"id": id}, None, body, options, 1)
 
     @cached_property
@@ -1868,7 +1901,10 @@ class AsyncSupplierorderApi(AsyncNamespace):
         return AsyncSupplierorderSuppliesApi(self._c)
 
     async def update(self, id: PathParam, body: SupplierorderUpdateBody, **options: Unpack[RequestOptions]) -> SupplierorderUpdateResult:
-        """``PATCH /supplier-orders/{id}`` · ``supplierorder:write``"""
+        """``PATCH /supplier-orders/{id}`` · ``supplierorder:write``
+
+        In minor units (``Money``): ``lines[].quantity`` (quantity, scale 3), ``lines[].unitPrice`` (amount, scale 5), ``lines[].rental.base`` (amount, scale 5), ``lines[].work.reference`` (quantity, scale 3), ``lines[].work.perUnit`` (quantity, scale 3), ``lines[].eco.perUnit`` (quantity, scale 3), ``lines[].eco.amount`` (amount, scale 5), ``lines[].cost.unitCost`` (amount, scale 5).
+        """
         return await self._c._call("supplierorder.update", "PATCH", "/supplier-orders/{id}", {"id": id}, None, body, options, 1)
 
     async def validate(self, id: PathParam, body: SupplierorderValidateBody, **options: Unpack[RequestOptions]) -> SupplierorderValidateResult:

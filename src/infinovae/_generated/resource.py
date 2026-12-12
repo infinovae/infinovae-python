@@ -762,9 +762,9 @@ class ResourceBookingsAboutApi(SyncNamespace):
 class ResourceBookingsExportApi(SyncNamespace):
     """``client.resource.bookings.export``: operations of the ``resource`` module."""
 
-    def get(self, query: ResourceBookingsExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: ResourceBookingsExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /resource-bookings/export`` · ``resource:read``"""
-        self._c._call("resource.bookings.export.get", "GET", "/resource-bookings/export", {}, query, None, options, 16)
+        return self._c._call("resource.bookings.export.get", "GET", "/resource-bookings/export", {}, query, None, options, 16)
 
 
 class ResourceBookingsForApi(SyncNamespace):
@@ -1079,9 +1079,9 @@ class AsyncResourceBookingsAboutApi(AsyncNamespace):
 class AsyncResourceBookingsExportApi(AsyncNamespace):
     """``client.resource.bookings.export``: operations of the ``resource`` module."""
 
-    async def get(self, query: ResourceBookingsExportGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: ResourceBookingsExportGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /resource-bookings/export`` · ``resource:read``"""
-        await self._c._call("resource.bookings.export.get", "GET", "/resource-bookings/export", {}, query, None, options, 16)
+        return await self._c._call("resource.bookings.export.get", "GET", "/resource-bookings/export", {}, query, None, options, 16)
 
 
 class AsyncResourceBookingsForApi(AsyncNamespace):

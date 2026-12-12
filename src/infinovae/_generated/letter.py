@@ -733,9 +733,9 @@ class LetterRecordLabelsApi(SyncNamespace):
 class LetterTemplatesOfficeExampleApi(SyncNamespace):
     """``client.letter.templates.office.example``: operations of the ``letter`` module."""
 
-    def get(self, query: LetterTemplatesOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> None:
+    def get(self, query: LetterTemplatesOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /letter-templates/office/example`` · ``letter:read``"""
-        self._c._call("letter.templates.office.example.get", "GET", "/letter-templates/office/example", {}, query, None, options, 16)
+        return self._c._call("letter.templates.office.example.get", "GET", "/letter-templates/office/example", {}, query, None, options, 16)
 
 
 class LetterTemplatesOfficeStatusApi(SyncNamespace):
@@ -762,9 +762,9 @@ class LetterTemplatesOfficeApi(SyncNamespace):
         """``client.letter.templates.office.example``."""
         return LetterTemplatesOfficeExampleApi(self._c)
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /letter-templates/{id}/office`` · ``letter:read``"""
-        self._c._call("letter.templates.office.get", "GET", "/letter-templates/{id}/office", {"id": id}, None, None, options, 0)
+        return self._c._call("letter.templates.office.get", "GET", "/letter-templates/{id}/office", {"id": id}, None, None, options, 0)
 
     @cached_property
     def status(self) -> LetterTemplatesOfficeStatusApi:
@@ -954,9 +954,9 @@ class AsyncLetterRecordLabelsApi(AsyncNamespace):
 class AsyncLetterTemplatesOfficeExampleApi(AsyncNamespace):
     """``client.letter.templates.office.example``: operations of the ``letter`` module."""
 
-    async def get(self, query: LetterTemplatesOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, query: LetterTemplatesOfficeExampleGetQuery, **options: Unpack[RequestOptions]) -> File:
         """``GET /letter-templates/office/example`` · ``letter:read``"""
-        await self._c._call("letter.templates.office.example.get", "GET", "/letter-templates/office/example", {}, query, None, options, 16)
+        return await self._c._call("letter.templates.office.example.get", "GET", "/letter-templates/office/example", {}, query, None, options, 16)
 
 
 class AsyncLetterTemplatesOfficeStatusApi(AsyncNamespace):
@@ -983,9 +983,9 @@ class AsyncLetterTemplatesOfficeApi(AsyncNamespace):
         """``client.letter.templates.office.example``."""
         return AsyncLetterTemplatesOfficeExampleApi(self._c)
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /letter-templates/{id}/office`` · ``letter:read``"""
-        await self._c._call("letter.templates.office.get", "GET", "/letter-templates/{id}/office", {"id": id}, None, None, options, 0)
+        return await self._c._call("letter.templates.office.get", "GET", "/letter-templates/{id}/office", {"id": id}, None, None, options, 0)
 
     @cached_property
     def status(self) -> AsyncLetterTemplatesOfficeStatusApi:

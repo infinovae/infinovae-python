@@ -1147,9 +1147,9 @@ class WebsiteModelApi(SyncNamespace):
         """``POST /websites/{id}/model`` · ``website:write``"""
         return self._c._call("website.model", "POST", "/websites/{id}/model", {"id": id}, None, body, options, 1)
 
-    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> str:
         """``GET /websites/{id}/model`` · ``website:read``"""
-        self._c._call("website.model.get", "GET", "/websites/{id}/model", {"id": id}, None, None, options, 0)
+        return self._c._call("website.model.get", "GET", "/websites/{id}/model", {"id": id}, None, None, options, 0)
 
     def undo(self, id: PathParam, body: WebsiteModelUndoBody, **options: Unpack[RequestOptions]) -> WebsiteModelUndoResult:
         """``POST /websites/{id}/model/undo`` · ``website:write``"""
@@ -1240,9 +1240,9 @@ class WebsiteRecordLabelsApi(SyncNamespace):
 class WebsiteStockThumbApi(SyncNamespace):
     """``client.website.stock.thumb``: operations of the ``website`` module."""
 
-    def get(self, image: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, image: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /website-stock/{image}/thumb`` · ``website:read``"""
-        self._c._call("website.stock.thumb.get", "GET", "/website-stock/{image}/thumb", {"image": image}, None, None, options, 0)
+        return self._c._call("website.stock.thumb.get", "GET", "/website-stock/{image}/thumb", {"image": image}, None, None, options, 0)
 
 
 class WebsiteStockApi(SyncNamespace):
@@ -1320,9 +1320,9 @@ class WebsiteTemplatesPictureApi(SyncNamespace):
 class WebsiteTemplatesPicturesApi(SyncNamespace):
     """``client.website.templates.pictures``: operations of the ``website`` module."""
 
-    def get(self, id: PathParam, picture: PathParam, **options: Unpack[RequestOptions]) -> None:
+    def get(self, id: PathParam, picture: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /website-templates/{id}/pictures/{picture}`` · ``website:read``"""
-        self._c._call("website.templates.pictures.get", "GET", "/website-templates/{id}/pictures/{picture}", {"id": id, "picture": picture}, None, None, options, 0)
+        return self._c._call("website.templates.pictures.get", "GET", "/website-templates/{id}/pictures/{picture}", {"id": id, "picture": picture}, None, None, options, 0)
 
     def list(self, id: PathParam, **options: Unpack[RequestOptions]) -> WebsiteTemplatesPicturesListResult:
         """``GET /website-templates/{id}/pictures`` · ``website:read``"""
@@ -1576,9 +1576,9 @@ class AsyncWebsiteModelApi(AsyncNamespace):
         """``POST /websites/{id}/model`` · ``website:write``"""
         return await self._c._call("website.model", "POST", "/websites/{id}/model", {"id": id}, None, body, options, 1)
 
-    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, **options: Unpack[RequestOptions]) -> str:
         """``GET /websites/{id}/model`` · ``website:read``"""
-        await self._c._call("website.model.get", "GET", "/websites/{id}/model", {"id": id}, None, None, options, 0)
+        return await self._c._call("website.model.get", "GET", "/websites/{id}/model", {"id": id}, None, None, options, 0)
 
     async def undo(self, id: PathParam, body: WebsiteModelUndoBody, **options: Unpack[RequestOptions]) -> WebsiteModelUndoResult:
         """``POST /websites/{id}/model/undo`` · ``website:write``"""
@@ -1669,9 +1669,9 @@ class AsyncWebsiteRecordLabelsApi(AsyncNamespace):
 class AsyncWebsiteStockThumbApi(AsyncNamespace):
     """``client.website.stock.thumb``: operations of the ``website`` module."""
 
-    async def get(self, image: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, image: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /website-stock/{image}/thumb`` · ``website:read``"""
-        await self._c._call("website.stock.thumb.get", "GET", "/website-stock/{image}/thumb", {"image": image}, None, None, options, 0)
+        return await self._c._call("website.stock.thumb.get", "GET", "/website-stock/{image}/thumb", {"image": image}, None, None, options, 0)
 
 
 class AsyncWebsiteStockApi(AsyncNamespace):
@@ -1749,9 +1749,9 @@ class AsyncWebsiteTemplatesPictureApi(AsyncNamespace):
 class AsyncWebsiteTemplatesPicturesApi(AsyncNamespace):
     """``client.website.templates.pictures``: operations of the ``website`` module."""
 
-    async def get(self, id: PathParam, picture: PathParam, **options: Unpack[RequestOptions]) -> None:
+    async def get(self, id: PathParam, picture: PathParam, **options: Unpack[RequestOptions]) -> File:
         """``GET /website-templates/{id}/pictures/{picture}`` · ``website:read``"""
-        await self._c._call("website.templates.pictures.get", "GET", "/website-templates/{id}/pictures/{picture}", {"id": id, "picture": picture}, None, None, options, 0)
+        return await self._c._call("website.templates.pictures.get", "GET", "/website-templates/{id}/pictures/{picture}", {"id": id, "picture": picture}, None, None, options, 0)
 
     async def list(self, id: PathParam, **options: Unpack[RequestOptions]) -> WebsiteTemplatesPicturesListResult:
         """``GET /website-templates/{id}/pictures`` · ``website:read``"""
