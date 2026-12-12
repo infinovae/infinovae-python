@@ -31,7 +31,7 @@ jobs:
       - name: The lowest dependencies
         if: matrix.python == '3.10'
         run: |
-          pip install "httpx==0.27.0" "anyio==4.0.0" "typing_extensions==4.7.0"
+          pip install "httpx==0.27.0" "anyio==4.0.0" "typing_extensions==4.10.0"
           # FastAPI needs a newer anyio: its example is checked above.
           pytest --ignore tests/test_examples.py
       - run: python -m build
