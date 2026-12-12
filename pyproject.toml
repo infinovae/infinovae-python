@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infinovae"
+dynamic = ["version"]
+description = "Python client for the Infinovae REST API: every operation as a method, sync and async, retries, idempotency, pagination, files, money and webhook verification."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Régis Houssin" }]
+requires-python = ">=3.10"
+keywords = ["infinovae", "erp", "api", "sdk", "client", "openapi", "httpx", "asyncio"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+    "Topic :: Office/Business",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.27,<1",
+    "anyio>=4",
+    "typing_extensions>=4.7",
+]
+
+[project.optional-dependencies]
+format = ["babel>=2.12"]
+
+[project.urls]
+Homepage = "https://github.com/infinovae/infinovae-python"
+Source = "https://github.com/infinovae/infinovae-python"
+Issues = "https://github.com/infinovae/infinovae-python/issues"
+Documentation = "https://doc.infinovae.net/en/api/"
+Changelog = "https://github.com/infinovae/infinovae-python/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "respx>=0.22",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "babel>=2.12",
+    "flask>=3",
+    "fastapi>=0.115",
+    "build>=1.2",
+]
+
+[tool.hatch.version]
+path = "src/infinovae/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "scripts", "tests", "examples", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/infinovae"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: against a running Infinovae (INFINOVAE_URL, INFINOVAE_TOKEN)"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/infinovae", "tests", "examples", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["infinovae._generated.*"]
+# The generated methods return what the client answers, typed `Any` there.
+warn_return_any = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["src/infinovae/_generated", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "PT", "S", "N", "C4", "PIE", "RET"]
+ignore = [
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004", "PLC0415",
+    "PLR0917", "RUF001", "RUF002", "RUF003", "UP007", "S101", "N818",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "PLR2004", "N802", "SIM117", "B017", "PT011", "PT018", "UP012"]
+"examples/*" = ["T201", "S104", "S113"]
+"scripts/*" = ["S", "PLW2901", "C901", "E501", "RUF005", "N806"]
