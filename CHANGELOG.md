@@ -1,0 +1,27 @@
+# Changelog
+
+The version of this library is the version of Infinovae whose public
+contract it was generated from.
+
+## 0.49.0
+
+First release, generated from Infinovae 0.49.0's public contract.
+
+- Every public operation (4,276 in 126 modules) as a method named after its
+  `operationId` in snake_case: `client.invoice.validate(id, body)`, with
+  `TypedDict`s for bodies, queries and answers and `Literal`s for
+  enumerations (mypy, pyright, IDEs).
+- Two clients on httpx: `Infinovae` and `AsyncInfinovae` (asyncio or trio).
+- Retries on 429 (honouring `Retry-After`), 503 and network failures, for
+  requests that may be sent twice; an `Idempotency-Key` on every POST.
+- `InfinovaeError` from `application/problem+json`, raised as the subclass
+  of its status (`NotFoundError`, `ConflictError`, `ValidationError`…), with
+  `is_not_found()`, `is_conflict()`, `is_validation()`, `is_rate_limited()`.
+- The token's rate from `X-RateLimit-*` (`client.rate_limit`).
+- Pagers beside paged lists: `for invoice in client.invoice.list_all()`,
+  `async for` with `AsyncInfinovae`.
+- Files: downloads as `File` (file name from `Content-Disposition`),
+  uploads from bytes, a path, an open file or an `Upload`.
+- `Money`, `to_minor()`, `from_minor()`: amounts in minor units from
+  strings, integers or `Decimal`s, never floats.
+- `verify_webhook()` and `sign_webhook()`.

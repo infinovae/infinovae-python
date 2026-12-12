@@ -1,0 +1,54 @@
+# Publishes infinovae to PyPI when a tag v<version> is pushed.
+#
+# Uses PyPI's trusted publishing: no token is stored. It needs, once, by the
+# maintainer:
+# - the GitHub environment "pypi" (Settings › Environments), limited to tags v*;
+# - on pypi.org, a trusted publisher for the project "infinovae" (or a pending
+#   publisher before the first release): owner infinovae, repository
+#   infinovae-python, workflow release.yml, environment pypi.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e . --group dev
+      - name: The tag is the package's version
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/infinovae/_version.py)
+          test "v${version}" = "${GITHUB_REF_NAME}"
+      - run: ruff check .
+      - run: mypy
+      - run: pytest
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/infinovae
+    permissions:
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
