@@ -3,6 +3,10 @@
 The version of this library is the version of Infinovae whose public
 contract it was generated from.
 
+## 0.74.0 — 2026-12-25
+
+Generated from Infinovae 0.74.0's public contract.
+
 ## 0.73.0 — 2026-12-24
 
 Generated from Infinovae 0.73.0's public contract.
